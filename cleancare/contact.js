@@ -1,6 +1,7 @@
 (()=>{'use strict';const f=document.getElementById('ct-form');if(!f)return;
 const LEAD_URL='https://script.google.com/macros/s/AKfycbyIwcLKFORf3M9rwjf-pfr3R4gt4gN6p6nrjN4m10eVHKCkB6t7oPF8Jgoi6tWGvyUP/exec',T0=Date.now();
 const r=document.getElementById('result'),m=document.getElementById('message'),e=document.getElementById('email'),st=document.getElementById('status');const q=new URLSearchParams(location.search).get('service');if(q){const c=f.querySelector('input[value="'+q+'"]');if(c)c.checked=true}
+if(/\/cleancare\/aircon\.html/.test(document.referrer)&&(!q||q==='aircon')){const a=f.querySelector('input[value="aircon"]');if(a&&q==='aircon')a.checked=false;const b=f.querySelector('input[value="business-aircon"]');if(b)b.checked=true;const d=document.getElementById('detail');if(d)d.placeholder='例：オフィスの天井カセット形 3 台。メーカー・型式と、作業できる曜日や時間帯。'}
 const P=new URLSearchParams(location.search);let pl=P.get('place');if(!pl&&/care-facility/.test(document.referrer))pl='care';if(pl){const o=[...document.getElementById('place').options].find(o=>o.dataset.k===pl);if(o)o.selected=true;if(pl==='care'){const c=f.querySelector('input[value="care"]');if(c)c.checked=true;const d=document.getElementById('detail');if(d)d.placeholder='例：特別養護老人ホーム 2 階の共用部(約40坪)と浴室・トイレ。月 2 回の定期清掃で検討しています。';}}
 const additionalMenus=new Set(['mirror-polish','tar-removal','screen-replacement']);
 const picked=()=>[...f.querySelectorAll('input[name=menu]:checked')].map(i=>i.dataset.name+(additionalMenus.has(i.value)?'（ほかのクリーニングと同時のみ）':''));
