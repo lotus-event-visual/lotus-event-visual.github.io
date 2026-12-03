@@ -197,6 +197,39 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 @media (max-width:640px){.hyr{grid-template-columns:minmax(0,1fr);row-gap:2px;padding:10px 12px}.hyr .hm{text-align:left}}
 
 @media (min-width:720px){a.box.wide{grid-column:1/-1}}
+
+/* 役ごとの覚える順番 */
+.jb-top{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.jb-map{padding:8px 6px 4px}
+.jb-map svg{max-width:520px}
+.jb-pulse{transform-box:fill-box;transform-origin:center;animation:jbp 2.2s ease-out infinite}
+@keyframes jbp{0%{opacity:.9;transform:scale(.8)}100%{opacity:0;transform:scale(1.25)}}
+.jb-cnt .s{font-size:12px;color:var(--text);line-height:1.5;margin-top:2px}
+@media(min-width:720px){.jb-top{grid-template-columns:minmax(0,1fr) 15em;align-items:stretch}.jb-cnt{display:flex;flex-direction:column;justify-content:center}}
+.jb{display:grid;gap:12px}
+@media(min-width:960px){.jb{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}}
+.jbs{background:var(--panel);border:1px solid var(--rule);border-top:2px solid var(--c);border-radius:14px;padding:12px 12px 8px;min-width:0}
+.jbs.now{box-shadow:0 0 0 1px var(--c),0 0 22px -10px var(--c)}
+.jbh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:6px}
+.jbno{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c);color:var(--ink);font-size:15px}
+.jbh b{display:block;font-size:16px;font-weight:900;line-height:1.35}
+.jba{display:block;font-size:12px;color:var(--muted);line-height:1.5}
+.jbc{font-size:12px;color:var(--muted);white-space:nowrap}
+.jbl{list-style:none;margin:0;padding:0;display:grid}
+.jbi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:9px 0;border-top:1px solid var(--rule)}
+.jbk{width:34px;height:34px;flex:none;border-radius:50%;border:2px solid var(--rule);background:transparent;color:transparent;display:grid;place-items:center;cursor:pointer;padding:0;margin-top:1px}
+.jbk svg{width:18px;height:18px}
+.jbk:hover{border-color:var(--c)}
+.jbi.done .jbk{background:var(--ready);border-color:var(--ready);color:var(--ink)}
+.jbi.nx .jbk{border-color:var(--c)}
+.jbt{text-decoration:none;color:var(--text);min-width:0;display:block}
+.jbt .tt{display:block;font-weight:700;font-size:15px;line-height:1.45}
+.jbt .ts{display:block;font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:2px}
+.jbt:hover .tt{text-decoration:underline;text-underline-offset:3px}
+.jbi.done .tt{color:var(--muted)}
+.nxb{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:900;color:var(--ink);background:var(--c);border-radius:999px;padding:1px 7px;vertical-align:2px;white-space:nowrap}
+.jbp{font-size:11px;font-weight:700;color:var(--c);border:1px solid var(--rule);border-radius:999px;padding:2px 8px;white-space:nowrap;margin-top:4px}
+@media(prefers-reduced-motion:reduce){.jb-pulse{animation:none}}
 </style>
 </head>
 <body>
@@ -220,6 +253,21 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
   <a class="box c-g" href="kimari.html"><span class="tag">決まり</span><h3>現場の決まり</h3><p>遅れ・破損・異常の時、報告の宛先、守秘、持ち物。7枚の札で引く。</p><span class="btn ghost">開く</span></a>
   <a class="box c-v" href="ugoki.html"><span class="tag">動き</span><h3>動きのマニュアル</h3><p>作業スタッフ・倉庫・チーフの動き方と、写真で覚える現場の細かい所。</p><span class="btn ghost">開く</span></a>
   <a class="box c-a wide" href="kizai.html"><span class="tag">機材</span><h3>機材マニュアル</h3><p>機材ごとの仕様・つなぎ方・注意。</p><span class="btn ghost">開く</span></a>
+</section>
+
+<section class="sec" id="junban">
+  <h2><i>順</i>役ごとの覚える順番</h2>
+  <p class="mut">自分の役を選んで、上から順に。できたら丸を押す(この端末に記録)。行を押すと、そのページの場所が開きます。</p>
+  <div class="seg" id="jb-seg" role="group" aria-label="役を選ぶ">
+    <button type="button" data-jb="staff" aria-pressed="true">作業スタッフ</button>
+    <button type="button" data-jb="ware" aria-pressed="false">倉庫</button>
+    <button type="button" data-jb="chief" aria-pressed="false">チーフ</button>
+  </div>
+  <div class="jb-top">
+    <div class="fig jb-map" id="jb-map" role="img" aria-label="覚える順番の路線図"></div>
+    <div class="tile jb-cnt"><div class="k">できた</div><div class="v" id="jb-n">0<small> / 0</small></div><div class="s" id="jb-nx">次にやること:—</div></div>
+  </div>
+  <div class="jb" id="jb"></div>
 </section>
 
 <section class="sec">
@@ -423,6 +471,116 @@ LK.tree($('#stage'),show);
   }
   document.querySelectorAll('[data-hy]').forEach(function(b){b.addEventListener('click',function(){draw(b.dataset.hy)})});
   draw('staff');
+})();
+
+/* 役ごとの覚える順番(入口の路線図とチェック) */
+(function(){
+  var box=document.getElementById('jb'),map=document.getElementById('jb-map');if(!box||!map)return;
+  var E=LK.esc;
+  var PG={'kata.html':'型','tachimawari.html':'報告','gijutsu.html':'技術','kimari.html':'決まり','ugoki.html':'動き','kizai.html':'機材'};
+  var COL={staff:'var(--lotus)',ware:'var(--cyan)',chief:'var(--amber)'};
+  var R={
+   staff:[
+    {n:'はじめの1日',a:'技術より先に、本気と立ち振る舞い',i:[
+     ['返事と挨拶で、本気を見せる','技術はあとから付く。返事・挨拶・自分の状況を言うのは今日からできる','ugoki.html#st0'],
+     ['集合の20分前に着く','着いたら自分から挨拶。チーフに今日の持ち場を聞く','ugoki.html#st1'],
+     ['指示は復唱してから動く','何を・いくつ・どこへ・どこまでを言い返す。「分かりました」だけで動かない','kata.html#t-shiji'],
+     ['分からない時は、手を止めて聞く','「ここまでは分かりました、ここが分かりません」。知ったふりをしない','kata.html#t-wakaranai'],
+     ['手が空いたら、自分から次を聞く','「終わりました、次どこへ行きますか」。黙って立っていない','kata.html#t-teaki']]},
+    {n:'1か月',a:'運ぶ・組む・つなぐ・バラすの基本',i:[
+     ['運ぶ・置く・しまう','言われた物を迷わず出して、決まった場所へ戻す(ステップ1)','gijutsu.html#dan'],
+     ['線と電源の名前と向き','名前で呼び分けて、向きを間違えず奥まで挿す(ステップ2・3か月までに)','gijutsu.html#dan'],
+     ['溜め場を作る','置ける場所ではなく「10分後に誰がどこで使うか」で置く','ugoki.html#st3'],
+     ['3段組んだら点灯チェック','全部組むまで待たない。NGは分けて、症状をバミる','ugoki.html#st6'],
+     ['撤去は「動かします」から','最後は工具・金具の置き忘れと、周りの掃除まで','ugoki.html#st8']]},
+    {n:'3か月',a:'現場の種類ごとの扱いと、トラブルの初報',i:[
+     ['吊り・自立・床、それぞれの組み方','吊りは外す前に毎回、自分の目でロック。分からなければ止めて責任者へ。自立は1段ずつ水平と通り。床はセンターと基準列','ugoki.html#st11'],
+     ['配線は撤去まで考えて這わせる','引く前にルートと長さ。面ごとに順番に','ugoki.html#st15'],
+     ['画面の異常は、まず初報','危ない作業を止める。時刻・場所・症状・今の影響を責任者へ。勝手に再起動しない','kata.html#t-gamen'],
+     ['症状からトラブルを引く','物理から見る。経路を1本ずつ替える。交換は最後','gijutsu.html#trouble'],
+     ['外注さん・バイトさんに先に教える','始まる前に、金具・向き・完成形・危ない所を見せる','ugoki.html#st4']]}
+   ],
+   ware:[
+    {n:'はじめの1日',a:'流して返す連絡と、NGを混ぜないこと',i:[
+     ['倉庫の連絡は「流して、返す」','動かした・終わった・閉めたを、聞かれる前に流す','ugoki.html#wt0'],
+     ['動かしたら、置場と時刻を流す','物は決まった場所へ戻す。置き場所を聞かれて答えられるように','ugoki.html#wt1'],
+     ['NGを見つけたら、すぐ分ける','すぐ責任者へ言う。正常品と混ぜない。赤字で書いて写真を添える','kata.html#t-kowashita'],
+     ['引き継ぐ時の言い方','終わったこと・残り・NG・置き場所で伝える','kata.html#t-souko'],
+     ['困ったら抱え込まない','倉庫の責任者へ。「できません」で終わらせない','ugoki.html#wt5']]},
+    {n:'1か月',a:'照合して出す・積み図どおりに積む',i:[
+     ['運ぶ・置く・しまう','言われた物を迷わず出して、決まった場所へ戻す(ステップ1)','gijutsu.html#dan'],
+     ['ピックリストで照合して詰める','現場で出す順に詰める。要る時は仮組みして映るか確かめる','ugoki.html#wt4'],
+     ['積み図を頭に入れてから積む','ゲートは必ず声を出してから動かす','ugoki.html#wt2'],
+     ['積み込みが終わったら送る','車の番号・積み図どおりか・忘れ物なし。探しそうな物の場所まで','kata.html#t-tsumikomi'],
+     ['NGの報告の型','機材番号・症状・試したこと・結果','tachimawari.html#g-souko']]},
+    {n:'3か月',a:'メンテと、現場のトラブルを倉庫で再現',i:[
+     ['メンテ・修理の補助','症状と範囲を書いて、次の担当へ渡す','ugoki.html#wt3'],
+     ['現場のトラブルを倉庫で再現する','再現できたら、直し方まで残す','gijutsu.html#trouble'],
+     ['よく出るタイルを1枚ずつ','ロック・モジュール交換・ケース入れまで(ステップ4)','gijutsu.html#dan'],
+     ['よく出る機材から、扱いを覚える','重さ・電源・つなぎ方を、機材ごとに','kizai.html']]}
+   ],
+   chief:[
+    {n:'まず',a:'心構えと段取り。未確定を残さない',i:[
+     ['現場の空気はチーフの声で決まる','指示は具体的に、注意は合格条件まで、返事は期限つきで','ugoki.html#ct0'],
+     ['現場情報をそろえる','作業範囲、会場のルールと入り方','ugoki.html#ct1'],
+     ['図面で、施工順とケーブルルートを伝える','数量のためではなく、人に順番を伝えるために描く','ugoki.html#ct2'],
+     ['何人要るかを出し、一人ずつに仕事を渡す','担当・持ち場・終わったら次、まで渡す','ugoki.html#ct6'],
+     ['前日の最終確認','安全の条件が分からなければ、止めて相談する','ugoki.html#ct5']]},
+    {n:'次に',a:'先方とのやり取りと、会社への報告',i:[
+     ['先に段取りを合わせる相手','舞監・鳶・他セクション・電源と、順番と取り合いを先に合わせる','ugoki.html#ct8'],
+     ['映像会社が上にいる時','主催・制作と直接決めず、まず映像会社の担当を通す','ugoki.html#ct9'],
+     ['先方に聞かれた時','推測で答えない。確かめて、必ず戻って答える','kata.html#t-kikareta'],
+     ['会社へは、現場の状態で送る','いまどうか・予定どおり終わるか・何が要るか','tachimawari.html#g-owari'],
+     ['その場で決めてはいけないこと','人員・機材・時間・作業範囲・安全の範囲などは、会社に確かめてから','ugoki.html#st10']]},
+    {n:'その先',a:'止めるかの判断と、人を育てる',i:[
+     ['止めるか続けるかを決めて、切り分ける','止めるか続けるかは責任者と決める。物理から見て、交換は最後','gijutsu.html#kiriwake'],
+     ['遅れそうな時点で組み替える','遅れてからではなく、人と順番を先に変える','kata.html#t-owaranai'],
+     ['人を育てる','注意は次の合格条件まで言う。人格は否定しない','ugoki.html#ct11'],
+     ['計算と資料','図面から機材・ケーブル・電源の数を出し、積み図とリストを作る(ステップ10)','gijutsu.html#dan']]}
+   ]
+  };
+  var KEY='lotus-junban-v1',done={},cur='staff';
+  try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){done={}}
+  try{var c0=localStorage.getItem(KEY+'-role');if(R[c0])cur=c0}catch(e){}
+  var hm=(location.hash||'').match(/^#junban-(staff|ware|chief)$/);if(hm)cur=hm[1];
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(done));localStorage.setItem(KEY+'-role',cur)}catch(e){}}
+  function key(r,s,j){return r+'-'+s+'-'+j}
+  function stat(r){var t=0,d=0,nx=null,st=[];R[r].forEach(function(s,si){var sd=0;s.i.forEach(function(x,j){t++;if(done[key(r,si,j)]){d++;sd++}else if(!nx)nx={s:si,j:j}});st.push([sd,s.i.length])});return {t:t,d:d,nx:nx,st:st}}
+  function drawMap(r,S){
+    var c=COL[r],W=340,xs=[50,170,290],h='<svg viewBox="0 0 '+W+' 118" aria-hidden="true" font-family="inherit">';
+    h+='<path d="M50 46H290" stroke="var(--rule)" stroke-width="6" stroke-linecap="round"/>';
+    var reach=S.nx?S.nx.s:2,full=S.nx?xs[reach]:290;
+    if(full>50)h+='<path d="M50 46H'+full+'" stroke="'+c+'" stroke-width="6" stroke-linecap="round" opacity=".85"/>';
+    h+='<path class="fl" pathLength="100" d="M50 46H290" stroke="'+c+'" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".9"/>';
+    R[r].forEach(function(s,si){
+      var x=xs[si],sd=S.st[si][0],sn=S.st[si][1],ok=sd===sn,now=S.nx&&S.nx.s===si,rr=17,C=2*Math.PI*rr,f=sn?sd/sn:0;
+      if(now)h+='<circle cx="'+x+'" cy="46" r="24" fill="none" stroke="'+c+'" stroke-width="1.5" class="jb-pulse"/>';
+      h+='<circle cx="'+x+'" cy="46" r="'+rr+'" fill="var(--panel-2)" stroke="var(--rule)" stroke-width="5"/>';
+      if(f>0)h+='<circle cx="'+x+'" cy="46" r="'+rr+'" fill="none" stroke="'+(ok?'var(--ready)':c)+'" stroke-width="5" stroke-dasharray="'+(C*f).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 '+x+' 46)" stroke-linecap="round"/>';
+      h+='<text x="'+x+'" y="52" text-anchor="middle" font-size="16" font-weight="900" fill="'+(ok?'var(--ready)':'var(--text)')+'">'+(ok?'✓':(si+1))+'</text>';
+      h+='<text x="'+x+'" y="90" text-anchor="middle" font-size="14" font-weight="900" fill="'+(now?c:'var(--text)')+'">'+E(s.n)+'</text>';
+      h+='<text x="'+x+'" y="109" text-anchor="middle" font-size="13" fill="var(--muted)" class="led">'+sd+' / '+sn+'</text>';
+    });
+    h+='</svg>';map.innerHTML=h;
+    map.setAttribute('aria-label','覚える順番の路線図。'+R[r].map(function(s,si){return s.n+' '+S.st[si][0]+'/'+S.st[si][1]}).join('、'));
+  }
+  function draw(){
+    var r=cur,c=COL[r],S=stat(r);
+    document.querySelectorAll('[data-jb]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.jb===r))});
+    drawMap(r,S);
+    document.getElementById('jb-n').innerHTML=S.d+'<small> / '+S.t+'</small>';
+    document.getElementById('jb-nx').textContent=S.nx?'次にやること:'+R[r][S.nx.s].i[S.nx.j][0]:'ぜんぶできた。次は後輩に教える番';
+    box.style.setProperty('--c',c);
+    box.innerHTML=R[r].map(function(s,si){
+      return '<div class="jbs'+(S.nx&&S.nx.s===si?' now':'')+'" style="--c:'+c+'"><div class="jbh"><span class="jbno led">'+(si+1)+'</span><span><b>'+E(s.n)+'</b><span class="jba">'+E(s.a)+'</span></span><span class="jbc led">'+S.st[si][0]+' / '+S.st[si][1]+'</span></div><ol class="jbl">'+
+      s.i.map(function(x,j){var k=key(r,si,j),d=!!done[k],nx=S.nx&&S.nx.s===si&&S.nx.j===j,pg=PG[x[2].split('#')[0].split('/').pop()]||'';
+        return '<li class="jbi'+(d?' done':'')+(nx?' nx':'')+'"><button type="button" class="jbk" data-k="'+k+'" aria-pressed="'+d+'" aria-label="'+E(x[0])+'をできたにする"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="jbt" href="'+E(x[2])+'"><span class="tt">'+E(x[0])+(nx?'<span class="nxb">次はこれ</span>':'')+'</span><span class="ts">'+E(x[1])+'</span></a><span class="jbp">'+E(pg)+'</span></li>'}).join('')+'</ol></div>';
+    }).join('');
+  }
+  box.addEventListener('click',function(ev){var b=ev.target.closest('.jbk');if(!b)return;var k=b.dataset.k;if(done[k])delete done[k];else done[k]=1;save();draw()});
+  document.querySelectorAll('[data-jb]').forEach(function(b){b.addEventListener('click',function(){cur=b.dataset.jb;save();draw()})});
+  draw();
+  if(hm){var sec=document.getElementById('junban');if(sec)sec.scrollIntoView()}
 })();
 </script>
 </body>
