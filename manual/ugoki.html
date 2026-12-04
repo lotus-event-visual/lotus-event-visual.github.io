@@ -228,10 +228,54 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
   .ledtbl td.k::before{content:"金具：";font-weight:700}.ledtbl tr.known{background:color-mix(in srgb,var(--tape) 22%,transparent);border-radius:8px}.ledtbl tr.known td{background:none}}
 .box.m2{background:var(--acc-soft);color:var(--ink)}
 .box.m2 b{color:var(--acc)}
+.fj{margin:12px 0 6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fj-h{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.fj-t{font-family:var(--f-display);font-weight:700;font-size:15px;margin-right:auto}
+.fj-c{font-family:var(--f-mono);font-size:12px;color:var(--sub)}
+.fj-play{font:600 13px/1 var(--f-body);color:var(--tape-ink);background:var(--tape);border:0;border-radius:999px;padding:0 14px;min-height:44px;cursor:pointer}
+.fj-b{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:4px 14px;align-items:start;padding:10px 12px 4px}
+.fj svg{display:block;width:100%;height:auto;max-width:440px}
+.fj .fl{stroke:var(--line);stroke-width:2}
+.fj .pipe{fill:var(--sub)}
+.fj .t{fill:url(#fj-dot);stroke:#56646b;stroke-width:1}
+.fj .t.wt{fill:var(--sub);stroke:none}
+.fj .tx{font:700 14px/1 var(--f-body);fill:var(--ink);text-anchor:middle}
+.fj .tx.s{font-size:13px}
+.fj .tx[text-anchor="start"]{text-anchor:start}
+.fj .lv{fill:var(--tape)}.fj .lvt{stroke:var(--tape-ink);stroke-width:1.2}.fj .lvb{fill:#fff;stroke:var(--tape-ink);stroke-width:1.2}
+.fj .gl{stroke:var(--tape);stroke-width:2.5;stroke-dasharray:7 5}
+.fj .ar{stroke:var(--tape);stroke-width:3;fill:none}.fj .arh{fill:var(--tape)}
+.fj .cl{fill:var(--tape);stroke:var(--tape-ink);stroke-width:1}
+.fj .lit rect{fill:#30a46c;opacity:.92;animation:fj-rgb 3.6s steps(1,end) 2}
+.fj-js .lit rect{animation:none}.fj-js g.cur .lit rect{animation:fj-rgb 3.6s steps(1,end) 2}
+@keyframes fj-rgb{0%{fill:#e5484d}33.3%{fill:#30a46c}66.6%{fill:#3e63dd}}
+.fj .ng{fill:none;stroke:#fff;stroke-width:3.5;stroke-dasharray:6 3}
+.fj .ngp{fill:#d93a2b}
+.fj .ngt{font:800 12px/1 var(--f-mono);fill:#fff;text-anchor:middle}
+.fj .bb{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}
+.fj-js g[data-k] .t{opacity:0;transform:translateY(-10px);transform-box:fill-box;transition:opacity .35s ease,transform .35s ease;transition-delay:calc(var(--i,0)*90ms)}
+.fj-js g.on .t{opacity:1;transform:none}
+.fj-js .fjm{opacity:0;transition:opacity .3s ease}
+.fj-js g[data-k] .cl{opacity:0;transition:opacity .3s ease}.fj-js g.on .cl{opacity:1}
+.fj-js g.cur .fjm{opacity:1}
+.fj:not(.fj-js) .fjm{display:none}.fj:not(.fj-js) g[data-k="7"] .fjm{display:inline}
+.fj-steps{list-style:none;margin:0;padding:0;display:grid;gap:2px;counter-reset:none}
+.fj-steps button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:0;border-radius:8px;padding:6px 8px;min-height:44px;cursor:pointer}
+.fj-steps i{flex:0 0 24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 var(--f-mono);font-style:normal;border:1.5px solid var(--line);color:var(--sub);margin-top:1px}
+.fj-steps span{font-size:13px;line-height:1.5;color:var(--sub)}
+.fj-steps b{display:block;font-size:14.5px;color:var(--ink)}
+.fj-steps button.done i{background:var(--acc-soft);border-color:var(--acc);color:var(--acc)}
+.fj-steps button[aria-current]{background:color-mix(in srgb,var(--tape) 22%,transparent)}
+.fj-steps button[aria-current] i{background:var(--tape);border-color:var(--tape);color:var(--tape-ink)}
+.fj-steps li:last-child span{color:var(--safe-ink)}.fj-steps li:last-child b{color:var(--ink)}
+.fj .fj-safe{max-width:none;margin:6px 12px 10px;padding:8px 12px;border-radius:8px;background:var(--safe-bg);color:var(--safe-ink);font-size:13.5px;line-height:1.6}.fj .fj-safe b{margin-right:6px;font-family:var(--f-mono);letter-spacing:.06em}
+.fj-go{display:flex;align-items:center;min-height:44px;padding:0 14px;border-top:1px solid var(--line);font-size:14px;font-weight:700;color:var(--acc);text-decoration:none}
+@media (max-width:560px){.fj{margin-left:-54px}.fj-b{grid-template-columns:minmax(0,1fr);padding:8px 8px 2px}.fj svg{margin:0 auto}}
+@media (prefers-reduced-motion:reduce){.fj *{transition:none!important;animation:none!important}}
 </style>
 
 <div class="wrap">
-<header class="top"><nav id="manual-switch" aria-label="マニュアルと会社サイト" style="padding:6px 16px;background:#17272d;display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap"><a id="manual-company-home" href="/" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 0;color:#d8e3de;text-decoration:underline;text-underline-offset:3px;font:400 12px/1.5 system-ui">← 会社サイトへ戻る</a><a href="kizai.html" style="display:inline-block;padding:9px 15px;border:1px solid #cce0a0;border-radius:6px;color:#f3f6ed;text-decoration:none;font:600 14px/1.5 system-ui">機材マニュアルへ →</a></nav><nav class="mnav" aria-label="マニュアルの目次" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px"><a href="./" style="display:inline-block;padding:6px 11px;border:1px solid #9fb86b;border-radius:999px;background:#fff;color:#22301a;text-decoration:none;font:600 13px/1.4 system-ui">入口</a><a href="kata.html" style="display:inline-block;padding:6px 11px;border:1px solid #9fb86b;border-radius:999px;background:#fff;color:#22301a;text-decoration:none;font:600 13px/1.4 system-ui">そのままやる型</a><a href="tachimawari.html" style="display:inline-block;padding:6px 11px;border:1px solid #9fb86b;border-radius:999px;background:#fff;color:#22301a;text-decoration:none;font:600 13px/1.4 system-ui">立ち回りと報告</a><a href="gijutsu.html" style="display:inline-block;padding:6px 11px;border:1px solid #9fb86b;border-radius:999px;background:#fff;color:#22301a;text-decoration:none;font:600 13px/1.4 system-ui">技術</a><a href="kimari.html" style="display:inline-block;padding:6px 11px;border:1px solid #9fb86b;border-radius:999px;background:#fff;color:#22301a;text-decoration:none;font:600 13px/1.4 system-ui">決まり</a><a href="kizai.html" style="display:inline-block;padding:6px 11px;border:1px solid #9fb86b;border-radius:999px;background:#fff;color:#22301a;text-decoration:none;font:600 13px/1.4 system-ui">機材</a></nav>
+<header class="top"><nav id="manual-switch" aria-label="マニュアルと会社サイト" style="padding:6px 16px;background:#17272d;display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap"><a id="manual-company-home" href="/" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 0;color:#d8e3de;text-decoration:underline;text-underline-offset:3px;font:400 12px/1.5 system-ui">← 会社サイトへ戻る</a><span style="display:inline-flex;flex-wrap:wrap;gap:8px"><a id="manual-junban" href="./#junban" style="display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:9px 15px;border:1px solid #cce0a0;border-radius:6px;color:#f3f6ed;text-decoration:none;font:600 14px/1.5 system-ui">← 役ごとの覚える順番へ</a><a href="kizai.html" style="display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:9px 15px;border:1px solid #cce0a0;border-radius:6px;color:#f3f6ed;text-decoration:none;font:600 14px/1.5 system-ui">機材マニュアルへ →</a></span></nav><nav class="mnav" aria-label="マニュアルの目次" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px"><a href="./" style="display:inline-block;padding:6px 11px;border:1px solid #9fb86b;border-radius:999px;background:#fff;color:#22301a;text-decoration:none;font:600 13px/1.4 system-ui">入口</a><a href="kata.html" style="display:inline-block;padding:6px 11px;border:1px solid #9fb86b;border-radius:999px;background:#fff;color:#22301a;text-decoration:none;font:600 13px/1.4 system-ui">そのままやる型</a><a href="tachimawari.html" style="display:inline-block;padding:6px 11px;border:1px solid #9fb86b;border-radius:999px;background:#fff;color:#22301a;text-decoration:none;font:600 13px/1.4 system-ui">立ち回りと報告</a><a href="gijutsu.html" style="display:inline-block;padding:6px 11px;border:1px solid #9fb86b;border-radius:999px;background:#fff;color:#22301a;text-decoration:none;font:600 13px/1.4 system-ui">技術</a><a href="kimari.html" style="display:inline-block;padding:6px 11px;border:1px solid #9fb86b;border-radius:999px;background:#fff;color:#22301a;text-decoration:none;font:600 13px/1.4 system-ui">決まり</a><a href="kizai.html" style="display:inline-block;padding:6px 11px;border:1px solid #9fb86b;border-radius:999px;background:#fff;color:#22301a;text-decoration:none;font:600 13px/1.4 system-ui">機材</a></nav>
   <div class="eyebrow">LOTUS VISUAL ／ スタッフ向けマニュアル</div>
   <h1>現場で、<span class="tape">次を読んで動く</span>ための手順</h1>
   <p class="lead">役割を選んで、今いる場面を押す。各手順は<b>太字の1行</b>だけ読めば動ける。</p>
@@ -452,7 +496,61 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   <article class="step" id="st12"><div class="no">設営<b>自</b></div><div>
     <div class="when">自立の現場</div>
     <h3>自立LED ― 1段ずつ水平と通り</h3>
-    <p class="key">1段組んだら、水平と通り（まっすぐか）とセンターを見てから次の段へ。</p>
+    <p class="key">1段組んだら、水平と通り（まっすぐか）とセンターを見てから次の段へ。</p><figure class="fj" id="fj-jiritsu" aria-labelledby="fj-t">
+  <div class="fj-h"><span class="fj-t" id="fj-t">図で見る｜自立の組み順</span><span class="fj-c" aria-hidden="true">7 / 7</span><button type="button" class="fj-play">▶ 動きで見る</button></div>
+  <div class="fj-b">
+  <svg viewBox="0 0 320 236" role="img" aria-label="自立LEDの組み順の図。土台の水平、1段目を端から、通りとセンター、2段目を固定して水平、重り、3段目、声をかけて点灯しNGを分ける、の7つ">
+    <defs><pattern id="fj-dot" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#20282d"/><circle cx="3" cy="3" r="1.1" fill="#4b5960"/></pattern></defs>
+    <line class="fl" x1="6" y1="224" x2="314" y2="224"/>
+    <rect class="pipe" x="34" y="205" width="252" height="9" rx="4.5"/>
+    <g data-k="1"><g class="fjm"><rect class="lv" x="136" y="189" width="48" height="12" rx="6"/><line class="lvt" x1="154" y1="190" x2="154" y2="200"/><line class="lvt" x1="166" y1="190" x2="166" y2="200"/><circle class="lvb" cx="160" cy="195" r="3.5"/><text class="tx" x="160" y="181">水平</text><text class="tx s" x="40" y="198" text-anchor="start">単管</text></g></g>
+    <g data-k="2"><g class="fjm"><text class="tx s" x="40" y="138" text-anchor="start">端から</text><path class="ar" d="M42 148 H132"/><path class="arh" d="M132 142 L142 148 L132 154 Z"/></g>
+      <rect class="t" style="--i:0" x="41" y="164" width="38" height="38" rx="2"/><rect class="t" style="--i:1" x="81" y="164" width="38" height="38" rx="2"/><rect class="t" style="--i:2" x="121" y="164" width="38" height="38" rx="2"/><rect class="t" style="--i:3" x="161" y="164" width="38" height="38" rx="2"/><rect class="t" style="--i:4" x="201" y="164" width="38" height="38" rx="2"/><rect class="t" style="--i:5" x="241" y="164" width="38" height="38" rx="2"/></g>
+    <g data-k="3"><g class="fjm"><line class="gl" x1="160" y1="58" x2="160" y2="224"/><line class="gl" x1="26" y1="163" x2="286" y2="163"/><text class="tx" x="160" y="50">センター</text><text class="tx" x="289" y="168" text-anchor="start">通り</text></g></g>
+    <g data-k="4"><rect class="t" style="--i:0" x="41" y="122" width="38" height="38" rx="2"/><rect class="t" style="--i:1" x="81" y="122" width="38" height="38" rx="2"/><rect class="t" style="--i:2" x="121" y="122" width="38" height="38" rx="2"/><rect class="t" style="--i:3" x="161" y="122" width="38" height="38" rx="2"/><rect class="t" style="--i:4" x="201" y="122" width="38" height="38" rx="2"/><rect class="t" style="--i:5" x="241" y="122" width="38" height="38" rx="2"/>
+      <g class="fjm"><rect class="lv" x="136" y="104" width="48" height="12" rx="6"/><line class="lvt" x1="154" y1="105" x2="154" y2="115"/><line class="lvt" x1="166" y1="105" x2="166" y2="115"/><circle class="lvb" cx="160" cy="110" r="3.5"/><text class="tx" x="160" y="96">水平</text><text class="tx s" x="4" y="146" text-anchor="start">固定</text></g><rect class="cl" x="33" y="152" width="9" height="22" rx="2"/><rect class="cl" x="278" y="152" width="9" height="22" rx="2"/></g>
+    <g data-k="5"><rect class="t wt" style="--i:0" x="8" y="208" width="24" height="16" rx="3"/><rect class="t wt" style="--i:1" x="288" y="208" width="24" height="16" rx="3"/><g class="fjm"><text class="tx s" x="20" y="200">重り</text><text class="tx s" x="300" y="200">重り</text></g></g>
+    <g data-k="6"><rect class="t" style="--i:0" x="41" y="80" width="38" height="38" rx="2"/><rect class="t" style="--i:1" x="81" y="80" width="38" height="38" rx="2"/><rect class="t" style="--i:2" x="121" y="80" width="38" height="38" rx="2"/><rect class="t" style="--i:3" x="161" y="80" width="38" height="38" rx="2"/><rect class="t" style="--i:4" x="201" y="80" width="38" height="38" rx="2"/><rect class="t" style="--i:5" x="241" y="80" width="38" height="38" rx="2"/></g>
+    <g data-k="7"><g class="fjm"><g class="lit"><rect x="41" y="164" width="38" height="38" rx="2"/><rect x="81" y="164" width="38" height="38" rx="2"/><rect x="121" y="164" width="38" height="38" rx="2"/><rect x="161" y="164" width="38" height="38" rx="2"/><rect x="201" y="164" width="38" height="38" rx="2"/><rect x="241" y="164" width="38" height="38" rx="2"/><rect x="41" y="122" width="38" height="38" rx="2"/><rect x="81" y="122" width="38" height="38" rx="2"/><rect x="121" y="122" width="38" height="38" rx="2"/><rect x="201" y="122" width="38" height="38" rx="2"/><rect x="241" y="122" width="38" height="38" rx="2"/><rect x="41" y="80" width="38" height="38" rx="2"/><rect x="81" y="80" width="38" height="38" rx="2"/><rect x="121" y="80" width="38" height="38" rx="2"/><rect x="161" y="80" width="38" height="38" rx="2"/><rect x="201" y="80" width="38" height="38" rx="2"/><rect x="241" y="80" width="38" height="38" rx="2"/></g>
+      <rect class="ng" x="162" y="123" width="36" height="36" rx="2"/><rect class="ngp" x="166" y="133" width="28" height="16" rx="3"/><text class="ngt" x="180" y="145.5">NG</text>
+      <path class="bb" d="M44 30 H150 a12 12 0 0 1 12 12 v4 a12 12 0 0 1 -12 12 H74 L62 70 L62 58 H44 a12 12 0 0 1 -12 -12 v-4 a12 12 0 0 1 12 -12 Z"/><text class="tx" x="97" y="49">点けます！</text></g></g>
+  </svg>
+  <ol class="fj-steps">
+    <li><button type="button"><i>1</i><span><b>土台の単管が水平か見る</b>合わせ方は責任者が決める</span></button></li>
+    <li><button type="button"><i>2</i><span><b>1段目は端から付ける</b></span></button></li>
+    <li><button type="button"><i>3</i><span><b>通りとセンターを見る</b>端から見通して、まっすぐか。センターがずれていないか</span></button></li>
+    <li><button type="button"><i>4</i><span><b>2段目を組んだら固定して、水平を見る</b>止め方は責任者が決めた方法で。ゆがみを見てから先へ</span></button></li>
+    <li><button type="button"><i>5</i><span><b>重りを置いてから、上の段へ</b>いつ・どこに・いくつ置くかは責任者が決めた通りに</span></button></li>
+    <li><button type="button"><i>6</i><span><b>3段目まで組む</b>1段ごとに水平と通りを見ながら</span></button></li>
+    <li><button type="button"><i>7</i><span><b>3段組んだら「点けます」と声をかけて点灯</b>全部組むまで待たない。高い所の人（他セクションも）には必ず。NGタイルは専用ケースへ分け、正常品に戻さない</span></button></li>
+  </ol>
+  </div>
+  <p class="fj-safe"><b>SAFETY</b>図の「固定」「重り」の印は目安。止める所、重りの数・置き場所・置く順番は、現場ごとに責任者が決めた通りに（後ろの支えは図に描いていない）。</p>
+  <a class="fj-go" href="#st6">点灯チェックのくわしい手順（STEP 6）へ →</a>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('fj-jiritsu');if(!f||!f.querySelectorAll)return;
+  f.classList.add('fj-js');
+  var gs=[].slice.call(f.querySelectorAll('svg g[data-k]')),bs=[].slice.call(f.querySelectorAll('.fj-steps button')),
+      cnt=f.querySelector('.fj-c'),play=f.querySelector('.fj-play'),N=bs.length,s=N,tm=null,touched=false,
+      calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function set(n){s=n;
+    gs.forEach(function(g){var k=+g.getAttribute('data-k');g.classList.toggle('on',k<=n);g.classList.toggle('cur',k===n)});
+    bs.forEach(function(b,i){var k=i+1;b.classList.toggle('done',k<n);if(k===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+    cnt.textContent=n+' / '+N}
+  function stop(t){if(tm){clearInterval(tm);tm=null}play.textContent=t||'▶ 動きで見る'}
+  function run(){stop();set(1);play.textContent='■ 止める';
+    tm=setInterval(function(){if(s>=N){stop('▶ もう一度');return}set(s+1)},1700)}
+  play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
+  bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
+  set(N);
+  if(!calm&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();if(!touched)run()}})},{threshold:.45});
+    io.observe(f.querySelector('svg'));
+  }
+})();
+</script>
     <a class="phl" href="#ph-ji" data-photo><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>写真で見る（6枚）</a>
     <div class="box safe"><b>SAFETY</b>倒れないための固定（単管・重り・トラスへの止め方）は、責任者が決めた方法で。</div>
     <details class="more"><summary>くわしく<span>チェック 7</span></summary>
