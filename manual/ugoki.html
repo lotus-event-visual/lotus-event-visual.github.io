@@ -272,6 +272,53 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .fj-go{display:flex;align-items:center;min-height:44px;padding:0 14px;border-top:1px solid var(--line);font-size:14px;font-weight:700;color:var(--acc);text-decoration:none}
 @media (max-width:560px){.fj{margin-left:-54px}.fj-b{grid-template-columns:minmax(0,1fr);padding:8px 8px 2px}.fj svg{margin:0 auto}}
 @media (prefers-reduced-motion:reduce){.fj *{transition:none!important;animation:none!important}}
+
+.fs{margin:12px 0 6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fs-h{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.fs-t{font-family:var(--f-display);font-weight:700;font-size:15px;margin-right:auto}
+.fs-play{font:600 13px/1 var(--f-body);color:var(--tape-ink);background:var(--tape);border:0;border-radius:999px;padding:0 14px;min-height:44px;cursor:pointer}
+.fs .fs-lead{max-width:none;margin:10px 14px 4px;font-size:14px;line-height:1.6;color:var(--sub)}.fs .fs-lead b{color:var(--ink)}
+.fs-chain{list-style:none;margin:0;padding:10px 12px 6px;display:flex;align-items:stretch;gap:0}
+.fs-chain li{position:relative;display:flex;flex:1 1 0;min-width:0}
+.fs-chain li.cab{flex:.8 1 0}
+.fs-chain li+li{margin-left:18px}
+.fs-chain li+li::before{content:"";position:absolute;left:-16px;top:50%;width:14px;height:3px;margin-top:-1.5px;background:var(--line);border-radius:2px}
+.fs-chain li+li::after{content:"";position:absolute;left:-6px;top:50%;margin-top:-5px;border:5px solid transparent;border-left-color:var(--line);border-right:0}
+.fs-chain button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;min-height:96px;padding:8px 6px;font:inherit;color:var(--ink);background:none;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;text-align:center;transition:border-color .25s ease,background .25s ease}
+.fs-chain .cab button{border-style:dashed;border-radius:999px;min-height:80px;align-self:center}
+.fs-chain i{position:absolute;top:5px;left:7px;font:700 11px/1 var(--f-mono);font-style:normal;color:var(--sub)}
+.fs-chain svg{width:34px;height:24px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.fs-chain .led svg rect{fill:#3a474d;stroke:var(--sub);stroke-width:1}
+.fs-chain b{font-size:14px;line-height:1.3;white-space:nowrap}
+.fs-chain span{font-size:11.5px;line-height:1.35;color:var(--sub)}
+.fs-chain button[aria-pressed="true"]{border-color:var(--tape);background:color-mix(in srgb,var(--tape) 18%,transparent)}
+.fs-chain li.on button{border-color:var(--acc)}
+.fs-chain li.on+li::before{background:var(--acc)}.fs-chain li.on+li::after{border-left-color:var(--acc)}
+.fs-chain li.on.led button{background:color-mix(in srgb,#30a46c 22%,transparent)}
+.fs-chain li.on.led svg rect{fill:#30a46c;animation:fs-rgb 3s steps(1,end) 1}
+@keyframes fs-rgb{0%{fill:#e5484d}33.3%{fill:#30a46c}66.6%{fill:#3e63dd}100%{fill:#30a46c}}
+.fs-ps{padding:2px 12px 2px}
+.fs-p{margin:6px 0;padding:8px 12px;border-radius:8px;border-left:4px solid var(--tape);background:color-mix(in srgb,var(--tape) 8%,transparent)}
+.fs-p h4{margin:0 0 4px;font-size:14.5px;display:flex;align-items:center;gap:8px}
+.fs-p h4 i{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 11px/1 var(--f-mono);font-style:normal;background:var(--tape);color:var(--tape-ink)}
+.fs-p ul{margin:0;padding-left:1.2em}
+.fs-p li{font-size:14px;line-height:1.6;margin:2px 0}
+.fs .fs-tip{max-width:none;margin:6px 12px 10px;padding:8px 12px;border-radius:8px;background:var(--acc-soft);color:var(--ink);font-size:13.5px;line-height:1.6}.fs .fs-tip b{margin-right:6px;font-family:var(--f-mono);letter-spacing:.06em;color:var(--acc)}
+.fs-go{display:flex;align-items:center;min-height:44px;padding:0 14px;border-top:1px solid var(--line);font-size:14px;font-weight:700;color:var(--acc);text-decoration:none}
+@media (max-width:560px){
+  .fs{margin-left:-54px}
+  .fs-chain{flex-direction:column;padding:8px 10px 4px}
+  .fs-chain li,.fs-chain li.cab{flex:none}
+  .fs-chain li+li{margin-left:0;margin-top:14px}
+  .fs-chain li+li::before{left:50%;top:-13px;width:3px;height:10px;margin:0 0 0 -1.5px}
+  .fs-chain li+li::after{left:50%;top:-5px;margin:0 0 0 -5px;border:5px solid transparent;border-top-color:var(--line);border-bottom:0}
+  .fs-chain li.on+li::after{border-top-color:var(--acc);border-left-color:transparent}
+  .fs-chain button{flex-direction:row;justify-content:flex-start;gap:10px;min-height:52px;padding:6px 12px 6px 30px;text-align:left}
+  .fs-chain .cab button{min-height:44px;margin:0 22px;width:auto;flex:1}
+  .fs-chain i{top:50%;margin-top:-5px;left:11px}
+  .fs-chain span{margin-left:auto;text-align:right;min-width:0}
+}
+@media (prefers-reduced-motion:reduce){.fs *{transition:none!important;animation:none!important}}
 </style>
 
 <div class="wrap">
@@ -631,7 +678,49 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <h3>3段組んだら点灯チェック</h3>
     <p class="key">全部組むまで待たない。NGは分けて、バミリに「案件・日付・症状」。</p><div class="kref"><span>そのままやる型</span><a href="kata.html#t-kowashita">壊した・NGを見つけた</a></div>
     <div class="box safe"><b>SAFETY</b>光らせる前に、高い所で作業している人（他セクションも）へ必ず声をかける。</div>
-    <div class="box safe"><b>覚えること</b>「LEDがRGBで光った」と「本番系統で本番画が出た」は別の確認。オペ卓→光/SDI→プロセッサー→LEDのどこかが違えば本番画は出ない。</div>
+    <div class="box safe"><b>覚えること</b>「LEDがRGBで光った」と「本番系統で本番画が出た」は別の確認。オペ卓→光/SDI→プロセッサー→LEDのどこかが違えば本番画は出ない。</div><figure class="fs" id="fs-shingou" aria-labelledby="fs-t">
+  <div class="fs-h"><span class="fs-t" id="fs-t">図で見る｜信号の道</span><button type="button" class="fs-play">▶ 信号を流す</button></div>
+  <p class="fs-lead">本番画が出ない・かくつく時は、<b>まず責任者に伝える</b>。そのうえで、この道を<b>1か所ずつ</b>たどって、どこで止まっているかを探す。押すと、そこで見る所が出ます。</p>
+  <ol class="fs-chain">
+    <li class="dev"><button type="button" data-k="1" aria-controls="fs-p1"><i>1</i><svg viewBox="0 0 40 28" aria-hidden="true"><rect x="5" y="3" width="30" height="18" rx="2"/><path d="M2 24h36"/></svg><b>送り出し</b><span>オペ卓・PC</span></button></li>
+    <li class="cab opt"><button type="button" data-k="2" aria-controls="fs-p2"><i>2</i><b>光 / SDI</b><span>長く運ぶ線</span></button></li>
+    <li class="dev"><button type="button" data-k="3" aria-controls="fs-p3"><i>3</i><svg viewBox="0 0 40 28" aria-hidden="true"><rect x="3" y="7" width="34" height="14" rx="2"/><circle cx="10" cy="14" r="2"/><circle cx="17" cy="14" r="2"/><path d="M24 11h9M24 17h9"/></svg><b>プロセッサー</b><span>LEDに合わせて画を割り付ける</span></button></li>
+    <li class="cab eth"><button type="button" data-k="4" aria-controls="fs-p4"><i>4</i><b>イーサコン</b><span>本線と予備</span></button></li>
+    <li class="dev led"><button type="button" data-k="5" aria-controls="fs-p5"><i>5</i><svg viewBox="0 0 40 28" aria-hidden="true"><rect x="4" y="3" width="10" height="10"/><rect x="15" y="3" width="10" height="10"/><rect x="26" y="3" width="10" height="10"/><rect x="4" y="14" width="10" height="10"/><rect x="15" y="14" width="10" height="10"/><rect x="26" y="14" width="10" height="10"/></svg><b>LED</b><span>タイル・画面</span></button></li>
+  </ol>
+  <div class="fs-ps" aria-live="polite">
+    <div class="fs-p" id="fs-p1"><h4><i>1</i>送り出しで見る所</h4><ul><li>送る側と受ける側で、解像度・p/i・フレームレートがそろっているか。</li><li>RGBで光っても安心しない。本番の画がここから出ているか。</li></ul></div>
+    <div class="fs-p" id="fs-p2"><h4><i>2</i>光 / SDI で見る所</h4><ul><li>光が不安定な時は、光コネクタを一度抜き差し・入れ替えて様子を見る。直ったら記録して責任者へ。</li><li>光は色で見分ける。青＝シングルモード・黒＝マルチモード。混ぜてつながない。</li></ul></div>
+    <div class="fs-p" id="fs-p3"><h4><i>3</i>プロセッサーで見る所</h4><ul><li>パラメータデータは自分の目で確認する。</li><li>動きが思っていたのと違う時は、前の設定が残っていないか見る。</li><li>直らない時は、自分で設定を変え続けず、責任者に相談する。</li></ul></div>
+    <div class="fs-p" id="fs-p4"><h4><i>4</i>イーサコンで見る所</h4><ul><li>挿したら軽く引いて、甘刺しがないか確かめる。</li><li>延長したら、本線と予備の行先とバミリが合っているか確かめる。</li><li>最後のタイルまで届かない時は、線の長さも確かめる。</li></ul></div>
+    <div class="fs-p" id="fs-p5"><h4><i>5</i>LEDで見る所</h4><ul><li>白い線が出たら差し直し、だめならタイル交換。</li><li>一部の段だけ点かない時は、ケーブルをつなぎ直す。</li><li>NGタイルは専用ケースへ分け、正常品に戻さない。</li></ul></div>
+  </div>
+  <p class="fs-tip"><b>コツ</b>かくつく・ノイズが出る時は、信号の道を1本ずつ替えて、どこが原因かを探す。いっぺんに何か所も変えない。</p>
+  <a class="fs-go" href="#st15">配線のくわしい手順（配線の時）へ →</a>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('fs-shingou');if(!f||!f.querySelectorAll)return;
+  f.classList.add('fs-js');
+  var bs=[].slice.call(f.querySelectorAll('.fs-chain button')),ps=[].slice.call(f.querySelectorAll('.fs-p')),
+      play=f.querySelector('.fs-play'),N=bs.length,s=0,tm=null,touched=false,
+      calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function set(n,flow){s=n;
+    bs.forEach(function(b,i){var k=i+1;b.parentNode.classList.toggle('on',flow&&k<=n);
+      if(k===n){b.setAttribute('aria-pressed','true')}else{b.setAttribute('aria-pressed','false')}});
+    ps.forEach(function(p,i){p.hidden=(i+1)!==n})}
+  function stop(t){if(tm){clearInterval(tm);tm=null}play.textContent=t||'▶ 信号を流す'}
+  function run(){stop();set(1,true);play.textContent='■ 止める';
+    tm=setInterval(function(){if(s>=N){stop('▶ もう一度');return}set(s+1,true)},1500)}
+  play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
+  bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1,false)})});
+  set(1,false);
+  if(!calm&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();if(!touched)run()}})},{threshold:.45});
+    io.observe(f.querySelector('.fs-chain'));
+  }
+})();
+</script>
     <details class="more"><summary>くわしく<span>チェック 29</span></summary>
     <ul class="chk">
       <li><input type="checkbox" id="s6a"><label for="s6a">3段ほど組めた所でRGBを出してNGを探す</label></li>
