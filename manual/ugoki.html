@@ -363,6 +363,46 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .fz{scroll-margin-top:110px}
 /* スマホ:自立・信号の図と同じく、STEP の番号の列まで広げて図を縮めない */
 @media (max-width:560px){.fz{margin-left:-54px;padding:10px 8px 8px;scroll-margin-top:150px}.fz-s{font-size:14px}.fz-lb{font-size:15px}.fz-lb.fz-see{font-size:14px}}
+
+/* 図:撤去の流れ(M-06 続き。fig-jiritsu の .fj の枠・段の並びをそのまま使う) */
+.ft .ft-fl{stroke:var(--line);stroke-width:2}
+.ft .ft-pipe{fill:var(--sub)}
+.ft .ft-tl{fill:url(#ft-dot);stroke:var(--sub);stroke-width:1}
+.ft .ft-cab{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round}
+.ft .ft-cabx{fill:none;stroke:var(--sub);stroke-width:2.5;stroke-dasharray:4 4;stroke-linecap:round}
+.ft .ft-x{stroke:#d93a2b;stroke-width:3;stroke-linecap:round;fill:none}
+.ft .ft-num circle{fill:var(--tape)}.ft .ft-num text{font:800 12px/1 var(--f-mono);fill:var(--tape-ink);text-anchor:middle}
+.ft .ft-box{fill:#20282d;stroke:var(--sub);stroke-width:1}.ft .ft-led{fill:#30a46c}
+.ft .ft-case{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}
+.ft .ft-lid{fill:var(--panel);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+.ft .ft-lidc{fill:var(--tape);stroke:var(--tape-ink);stroke-width:1}
+.ft .ft-lnum{font:800 11px/1 var(--f-mono);fill:var(--tape-ink);text-anchor:middle}
+.ft .ft-bnum{font:800 15px/1 var(--f-mono);fill:var(--ink);text-anchor:middle}
+.ft .ft-ngc{fill:#d93a2b}.ft .ft-ngt{font:800 13px/1 var(--f-mono);fill:#fff;text-anchor:middle}
+.ft .ft-bk{fill:var(--sub)}.ft .ft-bkh{fill:none;stroke:var(--sub);stroke-width:2}
+.ft .ft-st{fill:url(#ft-dot);stroke:var(--sub);stroke-width:.8}
+.ft .ft-wr{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}.ft .ft-wr circle{stroke-width:2.2}
+.ft .ft-tx{font:700 14px/1 var(--f-body);fill:var(--ink);text-anchor:middle}.ft .ft-tx.s{font-size:13px}
+.ft .ft-chip rect{fill:var(--tape)}.ft .ft-chip text{font:700 14px/1 var(--f-body);fill:var(--tape-ink);text-anchor:middle}
+.ft .ft-ar{fill:none;stroke:var(--tape);stroke-width:3;stroke-dasharray:7 5}.ft .ft-arh{fill:var(--tape)}
+.ft .ft-bb{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}
+.ft .ft-mag{fill:none;stroke:var(--tape);stroke-width:3;stroke-linecap:round}
+.ft .ft-lit rect{opacity:0}
+.fj-js.ft g.cur .ft-lit rect{animation:ft-chk 3.2s steps(1,end) 1 forwards}
+@keyframes ft-chk{0%{opacity:.92;fill:#e5484d}25%{opacity:.92;fill:#30a46c}50%{opacity:.92;fill:#3e63dd}75%{opacity:.92;fill:#e8ecef}100%{opacity:0}}
+.fj-js.ft g.cur .ft-mag{animation:ft-sweep 2s ease-in-out 1 forwards}
+@keyframes ft-sweep{from{transform:translateX(0)}to{transform:translateX(150px)}}
+.fj-js.ft [data-k]{opacity:0;transition:opacity .35s ease}
+.fj-js.ft [data-k].on{opacity:1}
+.fj-js.ft .ft-in{transform:translateX(26px);transition:opacity .4s ease,transform .4s ease}
+.fj-js.ft .ft-in.on{transform:none}
+.fj-js.ft [data-gone]{transition:opacity .35s ease,transform .35s ease;transition-delay:calc(var(--i,0)*110ms);transform-box:fill-box}
+.fj-js.ft [data-gone].gone{opacity:0;transform:translateY(-12px)}
+.fj-js.ft .ft-m{opacity:0;transition:opacity .3s ease}
+.fj-js.ft .cur .ft-m{opacity:1}
+.ft:not(.fj-js) svg [data-k]{display:none}
+.ft .fj-steps li:last-child span{color:var(--sub)}
+@media (prefers-reduced-motion:reduce){.fj-js.ft g.cur .ft-lit rect{opacity:.92;fill:#30a46c}}
 </style>
 
 <div class="wrap">
@@ -886,6 +926,76 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <h3>撤去・片付け</h3>
     <p class="key">動かす前に「動かします」。最後は工具・金具の置き忘れと、周りの掃除。</p><div class="kref"><span>そのままやる型</span><a href="kata.html#t-tekkyo">撤去の終わりに</a><a href="kata.html#t-koekake">渡す・動かす・光らせる</a></div>
     <a class="phl" href="#ph-tekkyo" data-photo><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>写真で見る（自立のばらし順）</a> <a class="phl" href="#st11-hazusu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4v16M16 4v16" fill="none" stroke="currentColor" stroke-width="2"/></svg>図で見る（吊りタイルを外す時）</a>
+    <figure class="fj ft" id="ft-tekkyo" aria-labelledby="ft-t">
+  <div class="fj-h"><span class="fj-t" id="ft-t">図で見る｜撤去の流れ</span><span class="fj-c" aria-hidden="true">1 / 7</span><button type="button" class="fj-play">▶ 動きで見る</button></div>
+  <div class="fj-b">
+  <svg viewBox="0 0 320 236" role="img" aria-label="撤去の流れの図。班・役割・順番を決める、空ケースを寄せる、最後の点灯チェックをしてから電源を落とす、ケーブルを上の段から縁切り、組んだ順の逆にばらす、ケースは蓋と番号をそろえてNGは分ける、忘れ物を見て回る、の7つ">
+    <defs><pattern id="ft-dot" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#20282d"/><circle cx="3" cy="3" r="1.1" fill="#4b5960"/></pattern></defs>
+    <line class="ft-fl" x1="6" y1="224" x2="314" y2="224"/>
+    <rect class="ft-pipe" data-gone="5" style="--i:8" x="18" y="212" width="148" height="8" rx="4"/>
+    <rect class="ft-tl" data-gone="5" style="--i:0" x="20" y="138" width="34" height="34" rx="2"/><rect class="ft-tl" data-gone="5" style="--i:1" x="56" y="138" width="34" height="34" rx="2"/><rect class="ft-tl" data-gone="5" style="--i:2" x="92" y="138" width="34" height="34" rx="2"/><rect class="ft-tl" data-gone="5" style="--i:3" x="128" y="138" width="34" height="34" rx="2"/>
+    <rect class="ft-tl" data-gone="5" style="--i:4" x="20" y="174" width="34" height="34" rx="2"/><rect class="ft-tl" data-gone="5" style="--i:5" x="56" y="174" width="34" height="34" rx="2"/><rect class="ft-tl" data-gone="5" style="--i:6" x="92" y="174" width="34" height="34" rx="2"/><rect class="ft-tl" data-gone="5" style="--i:7" x="128" y="174" width="34" height="34" rx="2"/>
+    <g data-gone="4"><path class="ft-cab" d="M162 155 C178 155 170 208 180 212"/><path class="ft-cab" d="M162 191 C174 191 170 216 180 217"/></g>
+    <g data-gone="6"><rect class="ft-box" x="180" y="204" width="26" height="20" rx="2"/><g data-gone="4"><circle class="ft-led" cx="186" cy="210" r="1.6"/><circle class="ft-led" cx="192" cy="210" r="1.6"/></g></g>
+    <g data-k="1"><g class="ft-m"><text class="ft-tx" x="115" y="48">班と役割と順番を決める</text>
+      <g class="ft-chip"><rect x="22" y="62" width="52" height="28" rx="14"/><text x="48" y="81">外す</text><rect x="82" y="62" width="52" height="28" rx="14"/><text x="108" y="81">運ぶ</text><rect x="142" y="62" width="70" height="28" rx="14"/><text x="177" y="81">入れる</text></g></g></g>
+    <g data-k="2" class="ft-in"><rect class="ft-case" x="214" y="192" width="40" height="32" rx="3"/><rect class="ft-case" x="258" y="192" width="40" height="32" rx="3"/>
+      <path class="ft-lid" data-gone="6" d="M214 191 H254 L246 177 H206 Z"/><path class="ft-lid" data-gone="6" d="M258 191 H298 L290 177 H250 Z"/>
+      <path class="ft-bk" d="M301 206 H318 L315 224 H304 Z"/><path class="ft-bkh" d="M303 206 Q309.5 197 316 206"/>
+      <g class="ft-m"><text class="ft-tx s" x="262" y="164">空ケース・バケツ</text></g></g>
+    <g data-k="3"><g class="ft-m"><g class="ft-lit"><rect x="20" y="138" width="34" height="34" rx="2"/><rect x="56" y="138" width="34" height="34" rx="2"/><rect x="92" y="138" width="34" height="34" rx="2"/><rect x="128" y="138" width="34" height="34" rx="2"/><rect x="20" y="174" width="34" height="34" rx="2"/><rect x="56" y="174" width="34" height="34" rx="2"/><rect x="92" y="174" width="34" height="34" rx="2"/><rect x="128" y="174" width="34" height="34" rx="2"/></g>
+      <text class="ft-tx" x="92" y="104">最後の点灯チェック</text><text class="ft-tx" x="92" y="124">→ 電源を落とす</text></g></g>
+    <g data-k="4"><g class="ft-m"><path class="ft-cabx" d="M171 158 C176 175 172 206 180 212"/><path class="ft-cabx" d="M171 194 C174 205 172 214 180 217"/>
+      <path class="ft-x" d="M161 150 l8 8 M169 150 l-8 8"/><path class="ft-x" d="M161 186 l8 8 M169 186 l-8 8"/>
+      <g class="ft-num"><circle cx="181" cy="146" r="9"/><text x="181" y="150.5">1</text><circle cx="181" cy="182" r="9"/><text x="181" y="186.5">2</text></g>
+      <text class="ft-tx s" x="92" y="104">まず全部のケーブルを縁切り</text><text class="ft-tx s" x="92" y="124">自立は上の段から</text></g></g>
+    <g data-k="5"><g data-gone="6"><rect class="ft-st" x="218" y="199" width="32" height="5" rx="1"/><rect class="ft-st" x="218" y="206" width="32" height="5" rx="1"/><rect class="ft-st" x="218" y="213" width="32" height="5" rx="1"/></g>
+      <g class="ft-wr" data-gone="7" style="--i:10"><path d="M98 220 L112 214"/><circle cx="115" cy="212.5" r="3.6"/></g>
+      <g class="ft-m"><path class="ft-ar" d="M104 132 Q176 74 230 176"/><path class="ft-arh" d="M224 172 L233 184 L236 169 Z"/><text class="ft-tx" x="70" y="122">組んだ順の逆</text>
+      <path class="ft-bb" d="M196 22 H292 a12 12 0 0 1 12 12 v4 a12 12 0 0 1 -12 12 H226 L214 62 L214 50 H196 a12 12 0 0 1 -12 -12 v-4 a12 12 0 0 1 12 -12 Z"/><text class="ft-tx" x="244" y="41">動かします！</text></g></g>
+    <g data-k="6"><rect class="ft-lidc" x="212" y="180" width="44" height="12" rx="2"/><text class="ft-lnum" x="234" y="189.5">1</text><text class="ft-bnum" x="234" y="213">1</text>
+      <rect class="ft-lidc" x="256" y="180" width="44" height="12" rx="2"/><text class="ft-lnum" x="278" y="189.5">NG</text><rect class="ft-ngc" x="259" y="193" width="38" height="30" rx="2"/><text class="ft-ngt" x="278" y="213">NG</text>
+      <g class="ft-m"><text class="ft-tx s" x="256" y="150">蓋と番号をそろえる</text><text class="ft-tx s" x="278" y="170">NGは分ける</text></g></g>
+    <g data-k="7"><g class="ft-m"><g class="ft-mag"><circle cx="30" cy="203" r="9"/><path d="M36.5 209.5 L44 217"/></g>
+      <text class="ft-tx" x="120" y="112">忘れ物を見て回る</text><text class="ft-tx s" x="120" y="132">工具・金具を残さない</text></g></g>
+  </svg>
+  <ol class="fj-steps">
+    <li><button type="button"><i>1</i><span><b>始める前に、班・役割・順番を決める</b>外す・運ぶ・ケースに入れる。仕込み直した所も含めて、機材の場所を確かめる</span></button></li>
+    <li><button type="button"><i>2</i><span><b>空ケースを寄せる</b>トラスが降りる前に。蓋を開け、金具バケツを出す</span></button></li>
+    <li><button type="button"><i>3</i><span><b>最後の点灯チェックをしてから、電源を落とす</b>表示ランプを消した現場は、元に戻してから</span></button></li>
+    <li><button type="button"><i>4</i><span><b>まず全部のケーブルを縁切り</b>自立は上の段のケーブルから</span></button></li>
+    <li><button type="button"><i>5</i><span><b>組んだ順の逆に、ばらす</b>ケースを動かす前は「動かします」と声をかけ、通路が空くタイミングを見る。吊りタイルは外す前に、毎回ロックを自分の目で見る</span></button></li>
+    <li><button type="button"><i>6</i><span><b>ケースは蓋と番号をそろえて返す</b>NGは正常品に戻さず分けて、案件・日付・症状を書いて倉庫へ</span></button></li>
+    <li><button type="button"><i>7</i><span><b>忘れ物を見て回り、周りを掃除</b>施工エリア・トラス下・プロセッサー周り・カーゴ内</span></button></li>
+  </ol>
+  </div>
+  <p class="fj-safe"><b>SAFETY</b>ばらす順番は、始める前に班で決める。分からなければ止めて責任者に聞く。吊りタイルは支える人と外す人を分け、一人で支えながら外さない。</p>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('ft-tekkyo');if(!f||!f.querySelectorAll)return;
+  f.classList.add('fj-js');
+  var gs=[].slice.call(f.querySelectorAll('svg [data-k]')),xs=[].slice.call(f.querySelectorAll('svg [data-gone]')),
+      bs=[].slice.call(f.querySelectorAll('.fj-steps button')),cnt=f.querySelector('.fj-c'),play=f.querySelector('.fj-play'),
+      N=bs.length,s=1,tm=null,touched=false,
+      calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function set(n){s=n;
+    gs.forEach(function(g){var k=+g.getAttribute('data-k');g.classList.toggle('on',k<=n);g.classList.toggle('cur',k===n)});
+    xs.forEach(function(g){g.classList.toggle('gone',n>=+g.getAttribute('data-gone'))});
+    bs.forEach(function(b,i){var k=i+1;b.classList.toggle('done',k<n);if(k===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+    cnt.textContent=n+' / '+N}
+  function stop(t){if(tm){clearInterval(tm);tm=null}play.textContent=t||'▶ 動きで見る'}
+  function run(){stop();set(1);play.textContent='■ 止める';
+    tm=setInterval(function(){if(s>=N){stop('▶ もう一度');return}set(s+1)},2200)}
+  play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
+  bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
+  set(1);
+  if(!calm&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();if(!touched)run()}})},{threshold:.45});
+    io.observe(f.querySelector('svg'));
+  }
+})();
+</script>
     <details class="more"><summary>くわしく<span>チェック 19</span></summary>
     <ul class="chk">
       <li><input type="checkbox" id="s10a"><label for="s10a">撤去中にケースを動かす前、「動かします」と声をかけ、通路が空くタイミングを見る</label></li>
