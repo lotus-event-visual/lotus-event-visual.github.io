@@ -333,6 +333,31 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .ft-n li{margin:2px 0}
 .tenji-n{margin:10px 0 0;padding:6px 0 6px 12px;border-left:4px solid var(--tape);font-size:14.5px}
 @media (max-width:420px){.ft-row{grid-template-columns:1fr;gap:4px}.ft-l b,.ft-l span{display:inline;margin-right:6px}}
+
+/* 図:吊りタイルを外す時 */
+.fz{margin:12px 0 0;padding:12px 12px 10px;border:1px solid var(--line);border-left:4px solid var(--tape);border-radius:8px;background:var(--panel)}
+.fz-h{font-weight:700;font-size:14px;margin:0 0 8px}
+.fz-wrap{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:12px;align-items:start}
+.fz-svg{display:block;width:100%;height:auto}
+.fz-truss rect{fill:none;stroke:var(--sub);stroke-width:1.5}
+.fz-truss path{fill:none;stroke:var(--sub);stroke-width:1}
+.fz-kanagu{fill:var(--sub)}
+.fz-tile{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.fz-face{fill:var(--ink)}
+.fz-lock{fill:none;stroke:var(--ng);stroke-width:3}
+.fz-lad path{fill:none;stroke:var(--sub);stroke-width:2.5;stroke-linecap:round}
+.fz-hand{fill:none;stroke:var(--tape);stroke-width:4;stroke-linecap:round}
+.fz-hand2{fill:none;stroke:var(--ng);stroke-width:3;stroke-linecap:round;stroke-dasharray:5 4}
+.fz-gl{stroke:var(--line);stroke-width:2}
+.fz-s{font-size:13px;fill:var(--sub)}
+.fz-lb{font-size:14px;font-weight:700;fill:var(--ink)}
+.fz-lb.fz-see{font-size:13px;fill:var(--ng)}
+.fz-pt{margin:0;padding:0 0 0 20px;font-size:14.5px;line-height:1.6}
+.fz-pt li{margin:0 0 6px}
+.fz-ex{margin:8px 0 0;padding:8px 10px;border-radius:6px;background:var(--bg);font-size:14px;line-height:1.6}
+.fz-ex span{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:var(--ng);color:var(--panel);font-size:12px;font-weight:700}
+.fz-n{margin:8px 0 0;padding:8px 0 0;border-top:1px dashed var(--line);font-size:14px;line-height:1.6;font-weight:700}
+@media (max-width:640px){.fz-wrap{grid-template-columns:1fr}.fz-svg{max-width:340px;margin:0 auto}}
 </style>
 
 <div class="wrap">
@@ -552,7 +577,41 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <h3>吊りLED ― ロックは自分の目で</h3>
     <p class="key">外す前は毎回、自分の目でロックを確認。支える人とロックを外す人を分ける。</p>
     <a class="phl" href="#ph-tsuri" data-photo><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>写真で見る（6枚）</a>
-    <div class="box safe"><b>SAFETY</b>吊りの重さ・吊り点・ロックやピンの数・固定方法は、責任者が決める。分からなければ止めて責任者に確認。</div>
+    <div class="box safe"><b>SAFETY</b>吊りの重さ・吊り点・ロックやピンの数・固定方法は、責任者が決める。分からなければ止めて責任者に確認。</div><figure class="fz" id="st11-hazusu" aria-labelledby="fz-t">
+  <div class="fz-h" id="fz-t">図で見る｜吊りタイルを外す時は、支える人と外す人を分ける</div>
+  <div class="fz-wrap">
+    <svg class="fz-svg" viewBox="0 0 300 232" role="img" aria-labelledby="fz-d">
+      <title id="fz-d">横から見た図。上にトラス、吊り金具、その下に上段と下段のタイル。前（画面側）と裏の両方に脚立。前の脚立の人がタイルを支え、裏の脚立の人がロックを外す。裏の上のロック（吊り金具とタイル）に赤丸（見る場所）。</title>
+      <g class="fz-truss"><rect x="40" y="10" width="220" height="16" rx="2"/><path d="M48 10l12 16 12-16 12 16 12-16 12 16 12-16 12 16 12-16 12 16 12-16 12 16 12-16 12 16 12-16 12 16 12-16 12 16"/></g>
+      <rect class="fz-kanagu" x="138" y="26" width="26" height="10" rx="2"/>
+      <text class="fz-s" x="134" y="39" text-anchor="end">吊り金具</text>
+      <rect class="fz-tile" x="140" y="38" width="16" height="72" rx="2"/>
+      <rect class="fz-tile" x="140" y="114" width="16" height="72" rx="2"/>
+      <rect class="fz-face" x="137" y="40" width="3" height="68"/>
+      <rect class="fz-face" x="137" y="116" width="3" height="68"/>
+      <text class="fz-s" x="134" y="62" text-anchor="end">上段</text>
+      <text class="fz-s" x="134" y="152" text-anchor="end">下段</text>
+      <circle class="fz-lock" cx="158" cy="38" r="7"/>
+      <g class="fz-lad"><path d="M74 214L92 98M110 214L92 98"/><path d="M80 186h24M83 166h18M86 146h12M89 126h6"/></g>
+      <g class="fz-lad"><path d="M196 214L214 98M232 214L214 98"/><path d="M202 186h24M205 166h18M208 146h12M211 126h6"/></g>
+      <path class="fz-hand" d="M106 84h28M106 100h28"/>
+      <path class="fz-hand2" d="M208 94L160 76"/>
+      <line class="fz-gl" x1="10" y1="214" x2="290" y2="214"/>
+      <text class="fz-lb" x="92" y="80" text-anchor="middle">支える</text>
+      <text class="fz-lb" x="222" y="90">外す</text>
+      <text class="fz-s" x="12" y="229">前（画面側）</text>
+      <text class="fz-s" x="288" y="229" text-anchor="end">裏</text>
+      <text class="fz-lb fz-see" x="170" y="43">ここを見る</text>
+    </svg>
+    <ol class="fz-pt">
+      <li><b>外す前に、毎回ロックを自分の目で見る。</b>前からだけでなく、<b>裏の上のロック（吊り金具とタイルをつなぐ所）</b>も（図の赤丸）。「掛かってるはず」で手を動かさない。</li>
+      <li><b>前と裏に脚立。支える人とロックを外す人を分ける。</b>一人で支えながら外さない。脚立には押さえる人、下には受け取る人。声をかけ合ってから外す。</li>
+      <li><b>仕込みの時から、ロックは自分でも確かめる。</b>交換したタイルは特に。人任せにしない。</li>
+    </ol>
+  </div>
+  <p class="fz-ex"><span>あった話</span>撤去の時、前からだけ作業していて、裏の上のロックが外れているのに気づかなかった。横のロックを外したあと、磁石で付いていただけのタイルが重さで落ちた。仕込みでタイルを交換した時、裏のロックを人に任せていて、上のロックが掛かっていなかったらしい。</p>
+  <p class="fz-n">外す順番（どの段から・どのロックから）と、だれがどこに立つかは、機材と現場で変わる。図は一例。責任者が決めた通りに。分からなければ止めて聞く。</p>
+</figure>
     <details class="more"><summary>くわしく<span>チェック 11</span></summary>
     <ul class="chk">
       <li><input type="checkbox" id="s35a"><label for="s35a">吊る前に、バトン（吊る棒）やトラスが水平か確かめる</label></li>
