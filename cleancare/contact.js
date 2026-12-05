@@ -28,7 +28,7 @@ f.addEventListener('submit',async ev=>{ev.preventDefault();
  err.textContent='';const label=btn.textContent;btn.disabled=true;btn.textContent='送信しています…';
  const res=await send({biz:'clean',page:location.pathname,name,email:mail,tel,body:m.value,hp:val('ct-web'),t:Date.now()-T0});
  btn.disabled=false;btn.textContent=label;
- if(res&&res.ok){try{(window.dataLayer=window.dataLayer||[]).push({event:'lotus_lead',lead_biz:'clean'});if(typeof gtag==='function')gtag('event','generate_lead',{lead_biz:'clean'})}catch(_){}
+ if(res&&res.ok){try{(window.dataLayer=window.dataLayer||[]).push({event:'lotus_lead',lead_biz:'clean'});if(typeof gtag==='function'){gtag('event','generate_lead',{lead_biz:'clean'});gtag('event','conversion',{send_to:'AW-18566441197/M5iZCMuRgMYdEO3RlZVF'})}}catch(_){}
   const no=res.no||'';f.hidden=true;
   r.innerHTML='<h2><span>✓</span>ご相談を受け付けました</h2>'+(no?'<p>受付番号<br><span class="ct-done-no"></span></p>':'')+'<p>内容を確かめて、担当からご連絡します。</p><p class="ct-small">写真があると見積りが早くなります。受付番号を件名に入れて、メールでお送りください。</p><div class="ct-actions"><a class="ct-btn" id="ct-photo">写真をメールで送る ↗</a></div>';
   if(no)r.querySelector('.ct-done-no').textContent=no;

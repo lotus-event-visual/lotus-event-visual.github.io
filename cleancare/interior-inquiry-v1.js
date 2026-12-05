@@ -91,7 +91,7 @@
     } catch (_) { } finally { clearTimeout(tm); }
     button.disabled = false; button.textContent = label;
     if (res && res.ok) {
-      try { (window.dataLayer = window.dataLayer || []).push({ event: 'lotus_lead', lead_biz: 'interior' }); if (typeof gtag === 'function') gtag('event', 'generate_lead', { lead_biz: 'interior' }); } catch (_) { }
+      try { (window.dataLayer = window.dataLayer || []).push({ event: 'lotus_lead', lead_biz: 'interior' }); if (typeof gtag === 'function') { gtag('event', 'generate_lead', { lead_biz: 'interior' }); gtag('event', 'conversion', { send_to: 'AW-18566441197/M5iZCMuRgMYdEO3RlZVF' }); } } catch (_) { }
       const no = res.no || '';
       wrap.innerHTML = '<h3>ご相談を受け付けました</h3>' + (no ? '<p>受付番号<br><span class="ir-done-no"></span></p>' : '') + '<p>内容を確かめて、担当からご連絡します。</p><p class="ir-lead-note">写真があると見積りが早くなります。受付番号を件名に入れて、メールでお送りください。</p><a class="ir-action" id="ir-photo">写真をメールで送る</a>';
       if (no) wrap.querySelector('.ir-done-no').textContent = no;
