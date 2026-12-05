@@ -403,6 +403,43 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .ft:not(.fj-js) svg [data-k]{display:none}
 .ft .fj-steps li:last-child span{color:var(--sub)}
 @media (prefers-reduced-motion:reduce){.fj-js.ft g.cur .ft-lit rect{opacity:.92;fill:#30a46c}}
+/* 図:積み込みの順番(M-06 続き、12/6 01:28。倉庫の業務2。fig-jiritsu の .fj の枠・段の並びをそのまま使う) */
+.fk .fk-gr{stroke:var(--line);stroke-width:2}
+.fk .fk-cab{fill:var(--panel);stroke:var(--sub);stroke-width:2;stroke-linejoin:round}
+.fk .fk-win{fill:color-mix(in srgb,var(--sub) 30%,transparent)}
+.fk .fk-ch{fill:var(--sub)}
+.fk .fk-box{fill:color-mix(in srgb,var(--line) 18%,transparent);stroke:var(--sub);stroke-width:2;stroke-dasharray:8 4}
+.fk .fk-fl{stroke:var(--sub);stroke-width:2}
+.fk .fk-wh{fill:#20282d;stroke:var(--sub);stroke-width:3}
+.fk .fk-gate{fill:var(--sub)}
+.fk .fk-paper rect{fill:#fff;stroke:var(--ink);stroke-width:1.5}.fk .fk-paper path{stroke:var(--sub);stroke-width:2;stroke-linecap:round}
+.fk .fk-cs{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}
+.fk .fk-cg{fill:none;stroke:var(--ink);stroke-width:1.5}.fk .fk-mesh{stroke:var(--sub);stroke-width:1}
+.fk .fk-hd{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.fk .fk-tr{fill:#3a4449;stroke:var(--ink);stroke-width:1.5}
+.fk .fk-pw{fill:#e5484d}
+.fk .fk-lad{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
+.fk .fk-rl{fill:var(--sub)}
+.fk .fk-hm{fill:var(--tape);stroke:var(--tape-ink);stroke-width:1.2}
+.fk .fk-hl{fill:none;stroke:var(--tape);stroke-width:3;opacity:0}
+.fk .cur .fk-hl{opacity:1}
+.fk .fk-num circle{fill:var(--tape)}.fk .fk-num text{font:800 12px/1 var(--f-mono);fill:var(--tape-ink);text-anchor:middle}
+.fk .fk-up{stroke:var(--tape);stroke-width:3;stroke-dasharray:5 4;fill:none}.fk .fk-uph,.fk .fk-inh{fill:var(--tape)}
+.fk .fk-in{stroke:var(--tape);stroke-width:3;stroke-dasharray:7 5;fill:none}
+.fk .fk-eye path{fill:#fff;stroke:var(--ink);stroke-width:1.5}.fk .fk-eye circle{fill:var(--ink)}
+.fk .fk-look{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 3;fill:none}
+.fk .fk-chip rect{fill:var(--tape)}.fk .fk-chip text{font:800 15px/1 var(--f-body);fill:var(--tape-ink);text-anchor:middle}
+.fk .fk-tx{font:700 14px/1 var(--f-body);fill:var(--ink);text-anchor:middle}.fk .fk-tx.s{font-size:13px}
+.fj-js.fk [data-k]{opacity:0;transition:opacity .35s ease}
+.fj-js.fk [data-k].on{opacity:1}
+.fj-js.fk .fk-it{transition:transform .45s ease}
+.fj-js.fk [data-k]:not(.on) .fk-it{transform:translateX(40px)}
+.fj-js.fk .fk-m{opacity:0;transition:opacity .3s ease}
+.fj-js.fk .cur .fk-m{opacity:1}
+.fk:not(.fj-js) svg [data-k] .fk-m{display:none}
+.fk .fj-steps li:last-child span{color:var(--sub)}
+.fk:not(.fj-js) .fk-hl{opacity:0}
+@media (prefers-reduced-motion:reduce){.fj-js.fk .fk-it{transition:none}.fj-js.fk [data-k]:not(.on) .fk-it{transform:none}}
 </style>
 
 <div class="wrap">
@@ -1107,6 +1144,84 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <ol class="order"><li>LEDケース</li><li>カゴ</li><li>フライトケース</li><li>絶縁トランス</li><li>電源ボックス</li><li>脚立</li><li>金具・レール</li></ol>
     <p class="note">降ろしは積みの逆。</p>
     <div class="box safe"><b>SAFETY</b>声を出さずにゲートを上げると、荷物が倒れて機材が壊れたり、人が下敷きになる。LOTUSが一番大きな声を出す。<br>ゲート：「アップ」「ダウン」「上げるよ」「下げるよ」／積む人：「離すよ」</div>
+    <figure class="fj fk" id="wt2-tsumi" aria-labelledby="fk-t">
+  <div class="fj-h"><span class="fj-t" id="fk-t">図で見る｜積み込みの順番</span><span class="fj-c" aria-hidden="true">1 / 7</span><button type="button" class="fj-play">▶ 動きで見る</button></div>
+  <div class="fj-b">
+  <svg viewBox="0 0 320 236" role="img" aria-label="トラックの積み込みの図。積み図と人数を確かめる、ゲートは荷物が積みきったのを目で見て声を出してから動かす、LEDケースから奥へ、カゴとフライトケース、絶縁トランスと電源ボックス、脚立と金具・レール、インカム・ヘルメットは最後、リストと照合して降ろしは逆、の7つ">
+    <line class="fk-gr" x1="6" y1="224" x2="314" y2="224"/>
+    <path class="fk-cab" d="M10 208 V150 Q10 138 22 138 H42 Q48 138 52 146 L60 162 V208 Z"/>
+    <path class="fk-win" d="M18 146 H40 L50 164 H18 Z"/>
+    <rect class="fk-ch" x="10" y="206" width="280" height="6" rx="2"/>
+    <rect class="fk-box" x="64" y="80" width="226" height="126" rx="3"/>
+    <line class="fk-fl" x1="66" y1="200" x2="288" y2="200"/>
+    <circle class="fk-wh" cx="38" cy="214" r="10"/><circle class="fk-wh" cx="226" cy="214" r="10"/><circle class="fk-wh" cx="252" cy="214" r="10"/>
+    <rect class="fk-gate" x="291" y="214" width="26" height="5" rx="1.5"/>
+    <g data-k="1"><g class="fk-m"><g class="fk-paper"><rect x="18" y="20" width="34" height="42" rx="3"/><path d="M24 30 H46 M24 38 H46 M24 46 H40 M24 54 H44"/></g>
+      <text class="fk-tx" x="180" y="36">積み図を頭に入れる</text><text class="fk-tx s" x="180" y="60">ゲート2人＋積む人5人が目安</text></g></g>
+    <g data-k="2"><g class="fk-m"><rect class="fk-cs fk-hl" x="292" y="196" width="24" height="18" rx="2"/>
+      <path class="fk-up" d="M282 212 V190"/><path class="fk-uph" d="M277 192 L282 182 L287 192 Z"/>
+      <g class="fk-eye"><path d="M226 150 Q240 140 254 150 Q240 160 226 150 Z"/><circle cx="240" cy="150" r="3.5"/></g>
+      <path class="fk-look" d="M256 154 L288 196"/>
+      <g class="fk-chip"><rect x="132" y="96" width="84" height="26" rx="13"/><text x="174" y="114">離すよ</text><rect x="132" y="128" width="84" height="26" rx="13"/><text x="174" y="146">上げるよ</text></g>
+      <text class="fk-tx s" x="160" y="36">積みきったか目で見てから</text><text class="fk-tx s" x="160" y="60">声を出してゲートを動かす</text></g></g>
+    <g data-k="3"><g class="fk-it"><rect class="fk-cs" x="68" y="142" width="26" height="28" rx="2"/><rect class="fk-cs" x="96" y="142" width="26" height="28" rx="2"/><rect class="fk-cs" x="68" y="172" width="26" height="28" rx="2"/><rect class="fk-cs" x="96" y="172" width="26" height="28" rx="2"/><rect class="fk-hl" x="68" y="142" width="54" height="58" rx="2"/>
+      <g class="fk-num"><circle cx="80" cy="120" r="9"/><text x="80" y="124.5">1</text></g></g>
+      <g class="fk-m"><path class="fk-in" d="M280 112 H136"/><path class="fk-inh" d="M138 106 L126 112 L138 118 Z"/><text class="fk-tx" x="160" y="36">LEDケースから</text><text class="fk-tx s" x="160" y="60">積み図どおりに</text></g></g>
+    <g data-k="4"><g class="fk-it"><rect class="fk-cg" x="126" y="152" width="24" height="48" rx="2"/><path class="fk-mesh" d="M126 164 H150 M126 176 H150 M126 188 H150 M134 152 V200 M142 152 V200"/><rect class="fk-hl" x="126" y="152" width="24" height="48" rx="2"/>
+      <g class="fk-num"><circle cx="138" cy="140" r="9"/><text x="138" y="144.5">2</text></g></g>
+      <g class="fk-it"><rect class="fk-cs" x="154" y="164" width="26" height="36" rx="3"/><path class="fk-hd" d="M161 178 H173"/><rect class="fk-hl" x="154" y="164" width="26" height="36" rx="3"/>
+      <g class="fk-num"><circle cx="167" cy="152" r="9"/><text x="167" y="156.5">3</text></g></g>
+      <g class="fk-m"><text class="fk-tx" x="160" y="36">カゴ → フライトケース</text></g></g>
+    <g data-k="5"><g class="fk-it"><rect class="fk-tr" x="184" y="176" width="20" height="24" rx="2"/><rect class="fk-hl" x="184" y="176" width="20" height="24" rx="2"/>
+      <g class="fk-num"><circle cx="194" cy="164" r="9"/><text x="194" y="168.5">4</text></g></g>
+      <g class="fk-it"><rect class="fk-cs" x="208" y="180" width="18" height="20" rx="2"/><circle class="fk-pw" cx="217" cy="190" r="3"/><rect class="fk-hl" x="208" y="180" width="18" height="20" rx="2"/>
+      <g class="fk-num"><circle cx="217" cy="168" r="9"/><text x="217" y="172.5">5</text></g></g>
+      <g class="fk-m"><text class="fk-tx" x="160" y="36">絶縁トランス → 電源ボックス</text><text class="fk-tx s" x="160" y="60">プロセッサーを上に載せる時は固定</text></g></g>
+    <g data-k="6"><g class="fk-it"><path class="fk-lad" d="M70 133 H120 M70 141 H120 M74 133 V141 M84 133 V141 M94 133 V141 M104 133 V141 M114 133 V141"/><rect class="fk-hl" x="68" y="131" width="54" height="12" rx="2"/>
+      <g class="fk-num"><circle cx="110" cy="120" r="9"/><text x="110" y="124.5">6</text></g></g>
+      <g class="fk-it"><rect class="fk-rl" x="232" y="190" width="26" height="4" rx="1"/><rect class="fk-rl" x="232" y="195" width="26" height="5" rx="1"/><rect class="fk-rl" x="234" y="185" width="22" height="4" rx="1"/><rect class="fk-hl" x="231" y="183" width="28" height="17" rx="2"/>
+      <g class="fk-num"><circle cx="245" cy="171" r="9"/><text x="245" y="175.5">7</text></g></g>
+      <g class="fk-it"><path class="fk-hm" d="M270 200 V196 Q270 184 278 184 Q286 184 286 196 V200 Z"/><rect class="fk-hl" x="268" y="182" width="20" height="18" rx="3"/></g>
+      <g class="fk-m"><text class="fk-tx" x="160" y="36">脚立 → 金具・レール</text><text class="fk-tx s" x="160" y="60">インカム・ヘルメットは最後に</text></g></g>
+    <g data-k="7"><g class="fk-m"><path class="fk-in" d="M100 90 H262"/><path class="fk-inh" d="M260 84 L272 90 L260 96 Z"/>
+      <text class="fk-tx" x="160" y="36">リストと照合して終わり</text><text class="fk-tx s" x="160" y="60">降ろしは逆（最後に積んだ物から）</text></g></g>
+  </svg>
+  <ol class="fj-steps">
+    <li><button type="button"><i>1</i><span><b>積み図を頭に入れてから始める</b>積み日・時間と人数を先に確かめる（ゲート2人＋積む人5人が目安）。足りなければ早めにチーフへ</span></button></li>
+    <li><button type="button"><i>2</i><span><b>ゲートは必ず声を出してから動かす</b>上げる前に、荷物が積みきっていることを目で確かめる。ゲート「アップ」「ダウン」「上げるよ」「下げるよ」／積む人「離すよ」</span></button></li>
+    <li><button type="button"><i>3</i><span><b>LEDケースから</b>積み図どおりの場所に</span></button></li>
+    <li><button type="button"><i>4</i><span><b>カゴ → フライトケース</b></span></button></li>
+    <li><button type="button"><i>5</i><span><b>絶縁トランス → 電源ボックス</b>プロセッサーを絶縁トランスの上に載せる時は、落ちないよう固定する</span></button></li>
+    <li><button type="button"><i>6</i><span><b>脚立 → 金具・レール</b>インカム・ヘルメットは最後に積んで、現場で最初に出せるようにする</span></button></li>
+    <li><button type="button"><i>7</i><span><b>リストと照合する</b>積み忘れ・取り違えがないか。積み図を記録に残し、次も同じ積み方で。降ろしは積みの逆</span></button></li>
+  </ol>
+  </div>
+  <p class="fj-safe"><b>SAFETY</b>声を出さずにゲートを上げると、荷物が倒れて機材が壊れたり、人が下敷きになる。LOTUSが一番大きな声を出す。</p>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wt2-tsumi');if(!f||!f.querySelectorAll)return;
+  f.classList.add('fj-js');
+  var gs=[].slice.call(f.querySelectorAll('svg [data-k]')),
+      bs=[].slice.call(f.querySelectorAll('.fj-steps button')),cnt=f.querySelector('.fj-c'),play=f.querySelector('.fj-play'),
+      N=bs.length,s=1,tm=null,touched=false,
+      calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function set(n){s=n;
+    gs.forEach(function(g){var k=+g.getAttribute('data-k');g.classList.toggle('on',k<=n);g.classList.toggle('cur',k===n)});
+    bs.forEach(function(b,i){var k=i+1;b.classList.toggle('done',k<n);if(k===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+    cnt.textContent=n+' / '+N}
+  function stop(t){if(tm){clearInterval(tm);tm=null}play.textContent=t||'▶ 動きで見る'}
+  function run(){stop();set(1);play.textContent='■ 止める';
+    tm=setInterval(function(){if(s>=N){stop('▶ もう一度');return}set(s+1)},2200)}
+  play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
+  bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
+  set(1);
+  if(!calm&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();if(!touched)run()}})},{threshold:.45});
+    io.observe(f.querySelector('svg'));
+  }
+})();
+</script>
     <details class="more"><summary>くわしく<span>チェック 7</span></summary>
     <ul class="chk">
       <li><input type="checkbox" id="w2a"><label for="w2a">積み日・降ろし日と時間を共有する</label></li>
