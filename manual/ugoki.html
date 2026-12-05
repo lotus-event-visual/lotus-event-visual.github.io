@@ -333,6 +333,8 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .ft-n li{margin:2px 0}
 .tenji-n{margin:10px 0 0;padding:6px 0 6px 12px;border-left:4px solid var(--tape);font-size:14.5px}
 @media (max-width:420px){.ft-row{grid-template-columns:1fr;gap:4px}.ft-l b,.ft-l span{display:inline;margin-right:6px}}
+.ft{scroll-margin-top:110px}
+@media (max-width:560px){.ft{margin-left:-54px;padding:10px 8px 8px;scroll-margin-top:150px}}
 
 /* 図:吊りタイルを外す時 */
 .fz{margin:12px 0 0;padding:12px 12px 10px;border:1px solid var(--line);border-left:4px solid var(--tape);border-radius:8px;background:var(--panel)}
@@ -358,6 +360,9 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .fz-ex span{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:var(--ng);color:var(--panel);font-size:12px;font-weight:700}
 .fz-n{margin:8px 0 0;padding:8px 0 0;border-top:1px dashed var(--line);font-size:14px;line-height:1.6;font-weight:700}
 @media (max-width:640px){.fz-wrap{grid-template-columns:1fr}.fz-svg{max-width:340px;margin:0 auto}}
+.fz{scroll-margin-top:110px}
+/* スマホ:自立・信号の図と同じく、STEP の番号の列まで広げて図を縮めない */
+@media (max-width:560px){.fz{margin-left:-54px;padding:10px 8px 8px;scroll-margin-top:150px}.fz-s{font-size:14px}.fz-lb{font-size:15px}.fz-lb.fz-see{font-size:14px}}
 </style>
 
 <div class="wrap">
@@ -545,7 +550,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   <ul class="ft-n">
     <li><b>どちらでやるかは、始める前に責任者に確かめる。</b>展示会でも、途中で点ける現場はある。</li>
     <li>点ける前に「点けます」と声をかけるのは、どちらも同じ。</li>
-    <li>展示会では、電源・システムまわりから先に仕込もうとするより、<b>脚立のそばで物を持ってくる・渡す補助</b>に回ってくれたほうが助かった、という声がある。渡す時は上の人に声をかけてから。脚立の真下には立たない。何を手伝うか迷ったら責任者に聞く。</li>
+    <li>展示会では、電源・システムまわりから先に仕込もうとするより、<b>脚立のそばで物を持ってくる・渡す補助</b>に回ってくれたほうが助かった、という声がある。渡す時は上の人に声をかけてから。脚立の真下には入らない。何を手伝うか迷ったら責任者に聞く。</li>
   </ul>
 </figure>
     <details class="more"><summary>くわしく<span>チェック 12</span></summary>
@@ -567,7 +572,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     </details>
     <details class="more" id="led-kanagu"><summary>LED ごとの金具とケース枚数<span>9 型式</span></summary>
     <p>V8S はケース 1 つに <b>12 枚</b>。ほかはケースのラベルか中を見て数える。金具の名前は社内の呼び名。表にない型式は、金具も枚数も倉庫で確かめ、倉庫の責任者に聞く。</p>
-    <div class="ledtbl"><table><thead><tr><th>型式</th><th>ケース 1 つ</th><th>使う金具（社内の記録）</th></tr></thead><tbody><tr><td class="m">ROE DM2.6</td><td class="c u">倉庫で数える</td><td class="k">自立：スタッキングバー・ベーストラス・スタッカー・リアブリッジ・ベーススタビライザー／吊り：カニ</td></tr><tr><td class="m">LEYARD CLI3.9</td><td class="c u">倉庫で数える</td><td class="k">吊り：2m レール＋レール連結金具＋アイボルト吊り元金具／自立：自立金具＋ウエイト／揺れ止め：単管＋突き出しクランプ</td></tr><tr><td class="m">LEYARD CLO3.9</td><td class="c u">倉庫で数える</td><td class="k">吊り：レール吊り／自立：田の字の床フレーム＋縦柱、チューリップ、スタッキング金具、ウエイト／揺れ止め：単管＋クランプ</td></tr><tr><td class="m">ROE CB5（フル・ハーフ）</td><td class="c u">倉庫で数える</td><td class="k">カニ（4 ハンドル＝赤／2 ハンドル＝黄）。ハーフの金具は倉庫で確かめる</td></tr><tr><td class="m">LEYARD CLF5M2（床）</td><td class="c u">倉庫で数える</td><td class="k">フロア用レール（分割式）＋当て木・かまし板</td></tr><tr><td class="m">ROE JDI5.9（フル・ハーフ）</td><td class="c u">倉庫で数える</td><td class="k">カニ（最下段・端は黄）、吊りはレールか直接クランプ、突き出し金具、交換用の L 型金具</td></tr><tr class="known"><td class="m">ROE Vanish 8S（V8S）</td><td class="c"><b>12 枚</b></td><td class="k">吊り：2 Way hanger（2m）／自立：自立金具／縦渡り 0.3m・横渡り 2m の専用ケーブル</td></tr><tr><td class="m">LEYARD CLM10 M2（500×1000・500×500）</td><td class="c u">倉庫で数える</td><td class="k">吊り：吊りレール 2m＋レール連結金具＋レールエンド金具＋アイボルト吊り元金具＋吊り下金具（カニ）</td></tr><tr><td class="m">LEYARD ecodot2-55（メッシュ）</td><td class="c u">倉庫で数える</td><td class="k">吊り金具、上下の十字の金具、マグネットバックルで連結</td></tr></tbody></table></div>
+    <div class="ledtbl"><table><thead><tr><th>型式</th><th>ケース 1 つ</th><th>使う金具</th></tr></thead><tbody><tr><td class="m">ROE DM2.6</td><td class="c u">倉庫で数える</td><td class="k">自立：スタッキングバー・ベーストラス・スタッカー・リアブリッジ・ベーススタビライザー／吊り：カニ</td></tr><tr><td class="m">LEYARD CLI3.9</td><td class="c u">倉庫で数える</td><td class="k">吊り：2m レール＋レール連結金具＋アイボルト吊り元金具／自立：自立金具＋ウエイト／揺れ止め：単管＋突き出しクランプ</td></tr><tr><td class="m">LEYARD CLO3.9</td><td class="c u">倉庫で数える</td><td class="k">吊り：レール吊り／自立：田の字の床フレーム＋縦柱、チューリップ、スタッキング金具、ウエイト／揺れ止め：単管＋クランプ</td></tr><tr><td class="m">ROE CB5（フル・ハーフ）</td><td class="c u">倉庫で数える</td><td class="k">カニ（4 ハンドル＝赤／2 ハンドル＝黄）。ハーフの金具は倉庫で確かめる</td></tr><tr><td class="m">LEYARD CLF5M2（床）</td><td class="c u">倉庫で数える</td><td class="k">フロア用レール（分割式）＋当て木・かまし板</td></tr><tr><td class="m">ROE JDI5.9（フル・ハーフ）</td><td class="c u">倉庫で数える</td><td class="k">カニ（最下段・端は黄）、吊りはレールか直接クランプ、突き出し金具、交換用の L 型金具</td></tr><tr class="known"><td class="m">ROE Vanish 8S（V8S）</td><td class="c"><b>12 枚</b></td><td class="k">吊り：2 Way hanger（2m）／自立：自立金具／縦渡り 0.3m・横渡り 2m の専用ケーブル</td></tr><tr><td class="m">LEYARD CLM10 M2（500×1000・500×500）</td><td class="c u">倉庫で数える</td><td class="k">吊り：吊りレール 2m＋レール連結金具＋レールエンド金具＋アイボルト吊り元金具＋吊り下金具（カニ）</td></tr><tr><td class="m">LEYARD ecodot2-55（メッシュ）</td><td class="c u">倉庫で数える</td><td class="k">吊り金具、上下の十字の金具、マグネットバックルで連結</td></tr></tbody></table></div>
     
     <div class="box safe"><b>SAFETY</b>吊り・積みの枚数、金具の組み合わせ、ウエイトの量は、型式と仕様が確定するまで決めない。責任者へ相談。</div>
     </details>
@@ -584,7 +589,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
       <title id="fz-d">横から見た図。上にトラス、吊り金具、その下に上段と下段のタイル。前（画面側）と裏の両方に脚立。前の脚立の人がタイルを支え、裏の脚立の人がロックを外す。裏の上のロック（吊り金具とタイル）に赤丸（見る場所）。</title>
       <g class="fz-truss"><rect x="40" y="10" width="220" height="16" rx="2"/><path d="M48 10l12 16 12-16 12 16 12-16 12 16 12-16 12 16 12-16 12 16 12-16 12 16 12-16 12 16 12-16 12 16 12-16 12 16"/></g>
       <rect class="fz-kanagu" x="138" y="26" width="26" height="10" rx="2"/>
-      <text class="fz-s" x="134" y="39" text-anchor="end">吊り金具</text>
+      <text class="fz-s" x="133" y="41" text-anchor="end">吊り金具</text>
       <rect class="fz-tile" x="140" y="38" width="16" height="72" rx="2"/>
       <rect class="fz-tile" x="140" y="114" width="16" height="72" rx="2"/>
       <rect class="fz-face" x="137" y="40" width="3" height="68"/>
@@ -597,20 +602,20 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
       <path class="fz-hand" d="M106 84h28M106 100h28"/>
       <path class="fz-hand2" d="M208 94L160 76"/>
       <line class="fz-gl" x1="10" y1="214" x2="290" y2="214"/>
-      <text class="fz-lb" x="92" y="80" text-anchor="middle">支える</text>
+      <text class="fz-lb" x="92" y="77" text-anchor="middle">支える</text>
       <text class="fz-lb" x="222" y="90">外す</text>
       <text class="fz-s" x="12" y="229">前（画面側）</text>
       <text class="fz-s" x="288" y="229" text-anchor="end">裏</text>
-      <text class="fz-lb fz-see" x="170" y="43">ここを見る</text>
+      <text class="fz-lb fz-see" x="173" y="43">ここを見る</text>
     </svg>
     <ol class="fz-pt">
       <li><b>外す前に、毎回ロックを自分の目で見る。</b>前からだけでなく、<b>裏の上のロック（吊り金具とタイルをつなぐ所）</b>も（図の赤丸）。「掛かってるはず」で手を動かさない。</li>
-      <li><b>前と裏に脚立。支える人とロックを外す人を分ける。</b>一人で支えながら外さない。脚立には押さえる人、下には受け取る人。声をかけ合ってから外す。</li>
-      <li><b>仕込みの時から、ロックは自分でも確かめる。</b>交換したタイルは特に。人任せにしない。</li>
+      <li><b>前と裏に脚立。支える人とロックを外す人を分ける。</b>一人で支えながら外さない。脚立には押さえる人、下には受け取る人。受け取る人も、脚立とタイルの真下には入らない。声をかけ合ってから外す。</li>
+      <li><b>仕込みの時から、ロックは自分の目でも確かめる。</b>交換したタイルは特に。人任せにしない。</li>
     </ol>
   </div>
   <p class="fz-ex"><span>あった話</span>撤去の時、前からだけ作業していて、裏の上のロックが外れているのに気づかなかった。横のロックを外したあと、磁石で付いていただけのタイルが重さで落ちた。仕込みでタイルを交換した時、裏のロックを人に任せていて、上のロックが掛かっていなかったらしい。</p>
-  <p class="fz-n">外す順番（どの段から・どのロックから）と、だれがどこに立つかは、機材と現場で変わる。図は一例。責任者が決めた通りに。分からなければ止めて聞く。</p>
+  <p class="fz-n">外す順番（どの段から・どのロックから）と、だれがどこに立つかは、機材と現場で変わる。責任者が決めた通りに。変わらないのは「ロックを自分の目で見る」「支える人と外す人を分ける」の 2 つ。分からなければ止めて聞く。</p>
 </figure>
     <details class="more"><summary>くわしく<span>チェック 11</span></summary>
     <ul class="chk">
@@ -619,7 +624,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
       <li><input type="checkbox" id="s35c"><label for="s35c">ロックやピンの数は、機材の説明書に合わせて責任者に確認する</label></li>
       <li><input type="checkbox" id="s35d"><label for="s35d">吊りタイルを外す前に、毎回ロックを自分の目で確かめる</label></li>
       <li><input type="checkbox" id="s35e"><label for="s35e">外す時は前後に脚立を立て、支える人とロックを外す人を分ける</label></li>
-      <li><input type="checkbox" id="s35f"><label for="s35f">交換したタイルは、ロックまで自分で確かめる（人任せにしない）</label></li>
+      <li><input type="checkbox" id="s35f"><label for="s35f">仕込みの時から、ロックは自分の目でも確かめる。交換したタイルは特に（人任せにしない）</label></li>
       <li><input type="checkbox" id="s35g"><label for="s35g">吊りケーブルのリングは同じ強さの物をそろえ、位置をバミリでそろえる</label></li>
       <li><input type="checkbox" id="m11-20261116-10"><label for="m11-20261116-10">吊りケーブルの取り付け順が分かるよう、決めた順番を番号で表示する。</label></li>
       <li><input type="checkbox" id="s35h"><label for="s35h">動く装置（リフターなど）に付けるLEDは、止め方を最初に全員で統一する。甘い止め方のまま進めない</label></li>
@@ -660,7 +665,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <li><button type="button"><i>7</i><span><b>3段組んだら「点けます」と声をかけて点灯</b>大きい画面は全部組むまで待たない（展示会の小さい画面は責任者に確かめる）。高い所の人（他セクションも）には必ず。NGタイルは専用ケースへ分け、正常品に戻さない</span></button></li>
   </ol>
   </div>
-  <p class="fj-safe"><b>SAFETY</b>図の「固定」「重り」の印は目安。止める所、重りの数・置き場所・置く順番は、現場ごとに責任者が決めた通りに（後ろの支えは図に描いていない）。</p>
+  <p class="fj-safe"><b>SAFETY</b>止める所、重りの数・置き場所・置く順番は、現場ごとに責任者が決めた通りに。後ろの支えは、付ける所と付け方を責任者に確かめる。</p>
   <a class="fj-go" href="#st6">点灯チェックのくわしい手順（STEP 6）へ →</a>
 </figure>
 <script>
@@ -880,8 +885,8 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <div class="when">撤去</div>
     <h3>撤去・片付け</h3>
     <p class="key">動かす前に「動かします」。最後は工具・金具の置き忘れと、周りの掃除。</p><div class="kref"><span>そのままやる型</span><a href="kata.html#t-tekkyo">撤去の終わりに</a><a href="kata.html#t-koekake">渡す・動かす・光らせる</a></div>
-    <a class="phl" href="#ph-tekkyo" data-photo><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>写真で見る（自立のばらし順）</a>
-    <details class="more"><summary>くわしく<span>チェック 18</span></summary>
+    <a class="phl" href="#ph-tekkyo" data-photo><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>写真で見る（自立のばらし順）</a> <a class="phl" href="#st11-hazusu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4v16M16 4v16" fill="none" stroke="currentColor" stroke-width="2"/></svg>図で見る（吊りタイルを外す時）</a>
+    <details class="more"><summary>くわしく<span>チェック 19</span></summary>
     <ul class="chk">
       <li><input type="checkbox" id="s10a"><label for="s10a">撤去中にケースを動かす前、「動かします」と声をかけ、通路が空くタイミングを見る</label></li>
       <li><input type="checkbox" id="m11-20261116-06"><label for="m11-20261116-06">撤去の前に、仕込み直した部分も含めて機材の設置場所を確認する。</label></li>
@@ -889,6 +894,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
       <li><input type="checkbox" id="s42b"><label for="s42b">トラスが降りる前に、空ケースを寄せ、蓋を開け、金具バケツを出す</label></li>
       <li><input type="checkbox" id="s42c"><label for="s42c">電源を落とす前に最後の点灯チェックをする。表示ランプを消した現場は、元に戻してから電源を落とす</label></li>
       <li><input type="checkbox" id="s42d"><label for="s42d">電源を落としたら、回収の前にまず全部のケーブルを縁切りする。自立は上の段のケーブルからばらす</label></li>
+      <li><input type="checkbox" id="s42m"><label for="s42m">吊りタイルを外す前に、毎回ロックを自分の目で見る。支える人と外す人を分け、一人で支えながら外さない</label></li>
       <li><input type="checkbox" id="s42f"><label for="s42f">脚立は、他セクションに持っていかれないよう撤去中も見ておく</label></li>
       <li><input type="checkbox" id="s42h"><label for="s42h">ケースは蓋と番号をそろえて返す。カーゴの中を整理して、倉庫の手間を増やさない</label></li>
       <li><input type="checkbox" id="m11-20261116-23"><label for="m11-20261116-23">他社のケーブルと混ざる現場では、取り違えないよう各社の目印を確認する。</label></li>
