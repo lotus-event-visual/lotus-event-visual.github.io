@@ -149,3 +149,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* 機材は定価・個別お見積り表示。概算のある機材は除く */
 (function(){function q(){var b=document.getElementById('quotation');if(!b)return;var R=window.LotusPublicRentalRates;if(R&&R.catalog&&R.catalog.some(function(r){return r.model===b.dataset.rateModel;}))return;var st=b.querySelector('strong'),p=b.querySelector('p'),sm=b.querySelector('small');if(st)st.textContent='個別見積り';if(p)p.textContent='日程・数量・構成に合わせてお見積りします。お気軽にご依頼ください。';if(sm)sm.textContent='期間・付属品・搬入出・人員の範囲は、お見積りに明記します。';}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(q,50)});else setTimeout(q,50);})();
+
+/* GA4:閲覧と問い合わせ完了(generate_lead)の計測。1 ページ 1 回だけ */
+(function(){try{var id='G-PZ51NYD4SM';if(window.__lotusGa4)return;window.__lotusGa4=1;window.dataLayer=window.dataLayer||[];if(typeof window.gtag!=='function'){window.gtag=function(){window.dataLayer.push(arguments);};window.gtag('js',new Date());}window.gtag('config',id);var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;(document.head||document.documentElement).appendChild(s);}catch(_){}
+function note(){try{var f=document.querySelector('footer.site-footer');if(!f||f.querySelector('.ga-note'))return;var p=document.createElement('p');p.className='ga-note';p.style.cssText='margin:12px 0 0;font-size:11px;line-height:1.7;opacity:.7;overflow-wrap:anywhere';p.textContent='当サイトは、ページの見られ方を知るために Google アナリティクス(Cookie を使用)を利用しています。Cookie はブラウザーの設定で無効にできます。';var b=f.querySelector('.footer-bottom');if(b)f.insertBefore(p,b);else f.appendChild(p);}catch(_){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',note);else note();})();
