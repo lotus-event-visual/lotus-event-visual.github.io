@@ -319,6 +319,20 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
   .fs-chain span{margin-left:auto;text-align:right;min-width:0}
 }
 @media (prefers-reduced-motion:reduce){.fs *{transition:none!important;animation:none!important}}
+/* 図:ライブと展示会の組む順番(M-08) */
+.ft{margin:12px 0 0;padding:12px 12px 10px;border:1px solid var(--line);border-left:4px solid var(--tape);border-radius:8px;background:var(--panel)}
+.ft-h{font-weight:700;font-size:14px;margin:0 0 8px}
+.ft-row{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;align-items:center;padding:6px 0;border-top:1px dashed var(--line)}
+.ft-l b{display:block;font-size:14px}
+.ft-l span{display:block;font-size:11.5px;color:var(--sub)}
+.ft-flow{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center}
+.ft-flow li{font-size:13px;line-height:1.35;padding:5px 9px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.ft-flow li.ar{border:0;background:none;padding:0 1px;color:var(--sub)}
+.ft-flow li.chk{font-weight:700;border-color:var(--tape);box-shadow:inset 0 0 0 1px var(--tape)}
+.ft-n{margin:8px 0 0;padding:8px 0 0 18px;border-top:1px dashed var(--line);font-size:14px;line-height:1.6}
+.ft-n li{margin:2px 0}
+.tenji-n{margin:10px 0 0;padding:6px 0 6px 12px;border-left:4px solid var(--tape);font-size:14.5px}
+@media (max-width:420px){.ft-row{grid-template-columns:1fr;gap:4px}.ft-l b,.ft-l span{display:inline;margin-right:6px}}
 </style>
 
 <div class="wrap">
@@ -404,7 +418,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <div class="when">初日から・技術より先に</div>
     <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H10l-4 4v-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>受け答え ― 本気度・気概・雰囲気・立ち振る舞い</h3>
     <p class="key">技術はあとから付く。返事・挨拶・自分の状況を言うことは、今日からできる。</p><div class="kref"><span>そのままやる型</span><a href="kata.html#t-henji">連絡を読んだ・頼まれた</a><a href="kata.html#t-wakaranai">分からない・聞きたい</a><a href="kata.html#t-shiji">指示を受けた</a><a href="kata.html#t-teaki">手が空いた</a><a href="kata.html#t-makasareta">任された</a></div>
-    <div class="gn"><div class="topic">返事</div><div class="g"><b>GOOD</b><span>「はい、このケース3つを下手の溜め場ですね。」</span></div><div class="x"><b>NG</b><span>無言でうなずくだけ／「あ、はい」で動かない</span></div><div class="topic">終わった時</div><div class="g"><b>GOOD</b><span>「金具、終わりました。次どこへ行きますか。」</span></div><div class="x"><b>NG</b><span>終わっても黙って立っている</span></div><div class="topic">分からない時</div><div class="g"><b>GOOD</b><span>「向きまでは分かりました。どの穴に通すかが分かりません。」</span></div><div class="x"><b>NG</b><span>分からないまま進める／「分かんないです」で止まる</span></div></div>
+    <div class="gn"><div class="topic">返事</div><div class="g"><b>GOOD</b><span>「はい、このケース3つを下手の溜め場ですね。」</span></div><div class="x"><b>NG</b><span>無言でうなずくだけ／「あ、はい」で動かない</span></div><div class="topic">語尾</div><div class="g"><b>GOOD</b><span>「はい、ケース3つを下手ですね。」と、語尾を下げずに最後までハキハキ言い切る</span></div><div class="x"><b>NG</b><span>語尾が下がって消える（「本当に聞いてる？」「不安なのかな」と相手に思われる）</span></div><div class="topic">終わった時</div><div class="g"><b>GOOD</b><span>「金具、終わりました。次どこへ行きますか。」</span></div><div class="x"><b>NG</b><span>終わっても黙って立っている</span></div><div class="topic">分からない時</div><div class="g"><b>GOOD</b><span>「向きまでは分かりました。どの穴に通すかが分かりません。」</span></div><div class="x"><b>NG</b><span>分からないまま進める／「分かんないです」で止まる</span></div></div>
     <div class="f3" aria-live="polite"><b>まず3つ</b><span class="dots"><i></i><i></i><i></i></span><span class="msg">印の付いた3つができたら、ここに「クリア」が出ます</span></div>
     <details class="quiz"><summary><span class="qtag">あなたならどうする？</span><span class="qq">金具を付け終わった。チーフは忙しそうで、声をかけづらい。どうする？</span><span class="qopen">答えを見る</span></summary><div class="qa"><b>自分から短く言う。</b>「金具終わりました。次どこへ行きますか」。返事を待つ間も、ケース運び・ケーブル整理・忘れ物チェックなど、周りを見て手を動かす。</div></details>
     <details class="more"><summary>受け答え・声かけ<span>チェック 11</span></summary>
@@ -493,7 +507,22 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <div class="when">設営</div>
     <h3>LED設営 ― 全員が同じ作業をしない</h3>
     <p class="key">金具・LED・配線を分担。誰かが先回りして「ケーブル待ち」を作らない。</p>
-    <ol class="order"><li>金具取付</li><li>LEDケースをトラス位置へ</li><li>LED取付</li><li>同時に長引き・電源・信号</li></ol>
+    <ol class="order"><li>金具取付</li><li>LEDケースをトラス位置へ</li><li>LED取付</li><li>同時に長引き・電源・信号</li></ol><figure class="ft" id="st5-tenji" aria-labelledby="ft-t">
+  <div class="ft-h" id="ft-t">図で見る｜ライブと展示会で、点灯チェックのタイミングが変わることがある</div>
+  <div class="ft-row">
+    <div class="ft-l"><b>ライブ</b><span>大きい画面</span></div>
+    <ol class="ft-flow"><li>3段まで組む</li><li class="ar" aria-hidden="true">→</li><li class="chk">点灯チェック</li><li class="ar" aria-hidden="true">→</li><li>続きを組む</li></ol>
+  </div>
+  <div class="ft-row ex">
+    <div class="ft-l"><b>展示会</b><span>小さい画面</span></div>
+    <ol class="ft-flow"><li>LEDを全部組む</li><li class="ar" aria-hidden="true">→</li><li class="chk">まとめて点灯チェック（NGを探す）</li></ol>
+  </div>
+  <ul class="ft-n">
+    <li><b>どちらでやるかは、始める前に責任者に確かめる。</b>展示会でも、途中で点ける現場はある。</li>
+    <li>点ける前に「点けます」と声をかけるのは、どちらも同じ。</li>
+    <li>展示会では、電源・システムまわりから先に仕込もうとするより、<b>脚立のそばで物を持ってくる・渡す補助</b>に回ってくれたほうが助かった、という声がある。渡す時は上の人に声をかけてから。脚立の真下には立たない。何を手伝うか迷ったら責任者に聞く。</li>
+  </ul>
+</figure>
     <details class="more"><summary>くわしく<span>チェック 12</span></summary>
     <ul class="chk">
       <li><input type="checkbox" id="m11-20261116-02"><label for="m11-20261116-02">ツアーでは、前回の改善点を確認してから仕込みを開始する。</label></li>
@@ -569,7 +598,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <li><button type="button"><i>4</i><span><b>2段目を組んだら固定して、水平を見る</b>止め方は責任者が決めた方法で。ゆがみを見てから先へ</span></button></li>
     <li><button type="button"><i>5</i><span><b>重りを置いてから、上の段へ</b>いつ・どこに・いくつ置くかは責任者が決めた通りに</span></button></li>
     <li><button type="button"><i>6</i><span><b>3段目まで組む</b>1段ごとに水平と通りを見ながら</span></button></li>
-    <li><button type="button"><i>7</i><span><b>3段組んだら「点けます」と声をかけて点灯</b>全部組むまで待たない。高い所の人（他セクションも）には必ず。NGタイルは専用ケースへ分け、正常品に戻さない</span></button></li>
+    <li><button type="button"><i>7</i><span><b>3段組んだら「点けます」と声をかけて点灯</b>大きい画面は全部組むまで待たない（展示会の小さい画面は責任者に確かめる）。高い所の人（他セクションも）には必ず。NGタイルは専用ケースへ分け、正常品に戻さない</span></button></li>
   </ol>
   </div>
   <p class="fj-safe"><b>SAFETY</b>図の「固定」「重り」の印は目安。止める所、重りの数・置き場所・置く順番は、現場ごとに責任者が決めた通りに（後ろの支えは図に描いていない）。</p>
@@ -676,7 +705,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   <article class="step" id="st6"><div class="no">STEP<b>6</b></div><div>
     <div class="when">設営の途中</div>
     <h3>3段組んだら点灯チェック</h3>
-    <p class="key">全部組むまで待たない。NGは分けて、バミリに「案件・日付・症状」。</p><div class="kref"><span>そのままやる型</span><a href="kata.html#t-kowashita">壊した・NGを見つけた</a></div>
+    <p class="key">大きい画面は、全部組むまで待たない。NGは分けて、バミリに「案件・日付・症状」。</p><div class="kref"><span>そのままやる型</span><a href="kata.html#t-kowashita">壊した・NGを見つけた</a></div><p class="tenji-n"><b>展示会の小さい画面</b>は、LEDを全部組み終わってからまとめて点灯チェック（NGを探す）をすることが多い。どちらでやるかは、始める前に責任者に確かめる（<a href="#st5-tenji">ライブと展示会の違い</a>）。</p>
     <div class="box safe"><b>SAFETY</b>光らせる前に、高い所で作業している人（他セクションも）へ必ず声をかける。</div>
     <div class="box safe"><b>覚えること</b>「LEDがRGBで光った」と「本番系統で本番画が出た」は別の確認。オペ卓→光/SDI→プロセッサー→LEDのどこかが違えば本番画は出ない。</div><figure class="fs" id="fs-shingou" aria-labelledby="fs-t">
   <div class="fs-h"><span class="fs-t" id="fs-t">図で見る｜信号の道</span><button type="button" class="fs-play">▶ 信号を流す</button></div>
@@ -1226,7 +1255,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
 <article class="ph" id="ph-p10"><figure class="shot"><button type="button" class="zoom" aria-label="写真を大きく見る：円形吊りの裏：札と色テープ"><span class="frame" style="--r:900/604"><img src="ugoki-photos/u-90ae2f87.jpg" loading="lazy" decoding="async" width="900" height="604" alt="円形吊りの裏：札と色テープ" decoding="async"><span class="pin" style="left:45.7%;top:54.3%">1</span><span class="pin" style="left:45.7%;top:67.6%">2</span><span class="pin" style="left:62.1%;top:52.1%">3</span><span class="pin" style="left:27.1%;top:52.1%">4</span></span><span class="zhint">タップで大きく</span></button></figure><h4>円形吊りの裏：札と色テープ</h4><p class="one">裏が整理されていると、本番のトラブルが速い。</p><ul class="chk look"><li><input type="checkbox" id="p10a"><label for="p10a"><span class="n">1</span><b>「Main」の札。</b>予備と取り違えないよう、機器に札を付ける。</label></li><li><input type="checkbox" id="p10b"><label for="p10b"><span class="n">2</span><b>ポートごとの色テープ。</b>どの線がどこへ行くか、色と番号で分かるように。</label></li><li><input type="checkbox" id="p10c"><label for="p10c"><span class="n">3</span><b>輪にして掛けた余り。</b>輪をそろえて掛け、ほかの線を引っ掛けない。</label></li><li><input type="checkbox" id="p10d"><label for="p10d"><span class="n">4</span><b>トラスに先に仕込んだ機器とケーブル。</b>トラスに仕込んでから組み、2 段ずつ点灯チェックした現場がある。</label></li></ul></article>
 <article class="ph" id="ph-p11"><figure class="shot"><button type="button" class="zoom" aria-label="写真を大きく見る：屋外の揺れ止めと雨養生"><span class="frame" style="--r:900/675"><img src="ugoki-photos/u-7ddac0a0.jpg" loading="lazy" decoding="async" width="900" height="675" alt="屋外の揺れ止めと雨養生" decoding="async"><span class="pin" style="left:27.1%;top:50.5%">1</span><span class="pin" style="left:79.3%;top:66.7%">2</span><span class="pin" style="left:55.7%;top:91.9%">3</span></span><span class="zhint">タップで大きく</span></button></figure><h4>屋外の揺れ止めと雨養生</h4><p class="one">屋外は、風と雨の分だけ仕事が増える。</p><ul class="chk look"><li><input type="checkbox" id="p11a"><label for="p11a"><span class="n">1</span><b>単管どうしのクランプ。</b>揺れ止めは向きが固定されたクランプ（直交）。向きが自由なクランプは使わない。</label></li><li><input type="checkbox" id="p11b"><label for="p11b"><span class="n">2</span><b>ビニールをかぶせたコネクター。</b>雨養生。屋外は養生の物を多めに持って行く。</label></li><li><input type="checkbox" id="p11c"><label for="p11c"><span class="n">3</span><b>下から上がるケーブル。</b>地面につけず、単管や土台に沿わせる。</label></li></ul></article>
 <article class="ph hunt-on" id="ph-n02"><figure class="shot"><button type="button" class="zoom" aria-label="写真を大きく見る：つなぎ目は、横から覗く"><span class="frame" style="--r:900/1200"><img src="ugoki-photos/u-96335c04.jpg" loading="lazy" decoding="async" width="900" height="1200" alt="つなぎ目は、横から覗く" decoding="async"><svg class="mk" viewBox="0 0 900 1200" aria-hidden="true"><g class="arw"><line x1="108" y1="600" x2="311" y2="695" class="ash"/><polygon points="334,707 305,708 317,683" class="ash"/><line x1="108" y1="600" x2="311" y2="695"/><polygon points="334,707 305,708 317,683"/></g><g class="ring" style="--d:0.0s"><circle cx="414" cy="744" r="78" class="rsh"/><circle cx="414" cy="744" r="78" class="rin"/><circle cx="414" cy="744" r="78" class="rpl"/></g><g class="ring" style="--d:0.3s"><circle cx="288" cy="144" r="64" class="rsh"/><circle cx="288" cy="144" r="64" class="rin"/><circle cx="288" cy="144" r="64" class="rpl"/></g></svg><span class="pin" style="left:52.2%;top:57.3%">1</span><span class="pin" style="left:37.1%;top:8.2%">2</span></span><span class="zhint">タップで大きく</span></button></figure><button type="button" class="hunt"><span class="hq">どこを見る？ 2 か所</span><span class="ha">先に自分で探してから、タップで丸を出す</span></button><h4>つなぎ目は、横から覗く</h4><p class="one">正面からは真っすぐでも、横から見ると折れていることがある。</p><ul class="chk look"><li><input type="checkbox" id="n02a"><label for="n02a"><span class="n">1</span><b>2 枚のつなぎ目。</b>段差や折れがないか、横から見る。</label></li><li><input type="checkbox" id="n02b"><label for="n02b"><span class="n">2</span><b>奥まで続く列。</b>端から端まで一直線か、目で追う。</label></li></ul><p class="ng"><span class="ngt">やりがち</span>正面からだけ見て終える。ゆがみを残すと、あとで目地の調整がふえる。</p></article>
-<article class="ph hunt-on" id="ph-n03"><figure class="shot"><button type="button" class="zoom" aria-label="写真を大きく見る：色を出して、消えている所を探す"><span class="frame" style="--r:900/1200"><img src="ugoki-photos/u-78fb01a7.jpg" loading="lazy" decoding="async" width="900" height="1200" alt="色を出して、消えている所を探す" decoding="async"><svg class="mk" viewBox="0 0 900 1200" aria-hidden="true"><g class="arw"><line x1="873" y1="744" x2="771" y2="573" class="ash"/><polygon points="758,551 783,566 759,580" class="ash"/><line x1="873" y1="744" x2="771" y2="573"/><polygon points="758,551 783,566 759,580"/></g><g class="ring" style="--d:0.0s"><circle cx="702" cy="456" r="100" class="rsh"/><circle cx="702" cy="456" r="100" class="rin"/><circle cx="702" cy="456" r="100" class="rpl"/></g><g class="ring" style="--d:0.3s"><circle cx="504" cy="300" r="62" class="rsh"/><circle cx="504" cy="300" r="62" class="rin"/><circle cx="504" cy="300" r="62" class="rpl"/></g><g class="ring" style="--d:0.7s"><circle cx="567" cy="744" r="74" class="rsh"/><circle cx="567" cy="744" r="74" class="rin"/><circle cx="567" cy="744" r="74" class="rpl"/></g></svg><span class="pin" style="left:86.0%;top:32.0%">1</span><span class="pin" style="left:61.0%;top:21.3%">2</span><span class="pin" style="left:68.9%;top:57.6%">3</span></span><span class="zhint">タップで大きく</span></button></figure><button type="button" class="hunt"><span class="hq">どこを見る？ 3 か所</span><span class="ha">先に自分で探してから、タップで丸を出す</span></button><h4>色を出して、消えている所を探す</h4><p class="one">単色の面にすると、点いていない所がひと目で分かる。</p><ul class="chk look"><li><input type="checkbox" id="n03a"><label for="n03a"><span class="n">1</span><b>右上だけ暗い。</b>一部だけ点かないときは、まずその所のケーブルを差し直す。直らなければ責任者へ。</label></li><li><input type="checkbox" id="n03b"><label for="n03b"><span class="n">2</span><b>トラスに輪にして止めた余り。</b>ケーブルは地面に垂らさず、トラスに這わせてまとめる。</label></li><li><input type="checkbox" id="n03c"><label for="n03c"><span class="n">3</span><b>画面の後ろの脚立。</b>透ける LED は、後ろの物も表から見える。本番前に裏を片付ける。</label></li></ul><p class="ng"><span class="ngt">やりがち</span>全部組み上がってから初めて点ける。途中で点ければ、下の段をばらさずに済む。</p></article>
+<article class="ph hunt-on" id="ph-n03"><figure class="shot"><button type="button" class="zoom" aria-label="写真を大きく見る：色を出して、消えている所を探す"><span class="frame" style="--r:900/1200"><img src="ugoki-photos/u-78fb01a7.jpg" loading="lazy" decoding="async" width="900" height="1200" alt="色を出して、消えている所を探す" decoding="async"><svg class="mk" viewBox="0 0 900 1200" aria-hidden="true"><g class="arw"><line x1="873" y1="744" x2="771" y2="573" class="ash"/><polygon points="758,551 783,566 759,580" class="ash"/><line x1="873" y1="744" x2="771" y2="573"/><polygon points="758,551 783,566 759,580"/></g><g class="ring" style="--d:0.0s"><circle cx="702" cy="456" r="100" class="rsh"/><circle cx="702" cy="456" r="100" class="rin"/><circle cx="702" cy="456" r="100" class="rpl"/></g><g class="ring" style="--d:0.3s"><circle cx="504" cy="300" r="62" class="rsh"/><circle cx="504" cy="300" r="62" class="rin"/><circle cx="504" cy="300" r="62" class="rpl"/></g><g class="ring" style="--d:0.7s"><circle cx="567" cy="744" r="74" class="rsh"/><circle cx="567" cy="744" r="74" class="rin"/><circle cx="567" cy="744" r="74" class="rpl"/></g></svg><span class="pin" style="left:86.0%;top:32.0%">1</span><span class="pin" style="left:61.0%;top:21.3%">2</span><span class="pin" style="left:68.9%;top:57.6%">3</span></span><span class="zhint">タップで大きく</span></button></figure><button type="button" class="hunt"><span class="hq">どこを見る？ 3 か所</span><span class="ha">先に自分で探してから、タップで丸を出す</span></button><h4>色を出して、消えている所を探す</h4><p class="one">単色の面にすると、点いていない所がひと目で分かる。</p><ul class="chk look"><li><input type="checkbox" id="n03a"><label for="n03a"><span class="n">1</span><b>右上だけ暗い。</b>一部だけ点かないときは、まずその所のケーブルを差し直す。直らなければ責任者へ。</label></li><li><input type="checkbox" id="n03b"><label for="n03b"><span class="n">2</span><b>トラスに輪にして止めた余り。</b>ケーブルは地面に垂らさず、トラスに這わせてまとめる。</label></li><li><input type="checkbox" id="n03c"><label for="n03c"><span class="n">3</span><b>画面の後ろの脚立。</b>透ける LED は、後ろの物も表から見える。本番前に裏を片付ける。</label></li></ul><p class="ng"><span class="ngt">やりがち</span>大きい画面なのに、全部組み上がってから初めて点ける。途中で点ければ、下の段をばらさずに済む。（展示会の小さい画面は、全部組んでからまとめて見ることもある。始める前に責任者に確かめる）</p></article>
 </div>
 <div class="scene" id="ph-yuka">
 <div class="scenehead"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><h3>床 LED</h3><span class="cnt">写真 8</span></div>
