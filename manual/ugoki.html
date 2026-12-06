@@ -808,7 +808,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <h3>屋外 ― 雨養生と揺れ止め</h3>
     <p class="key">屋外は雨養生と揺れ止めを必ず。養生の物も、固定の物も多めに持って行く。</p>
     <a class="phl" href="#ph-p11" data-photo><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>写真で見る（屋外の揺れ止め）</a>
-    <div class="box safe"><b>SAFETY</b>風や台風の時に何をどれだけ増やすかは、責任者が決める。</div>
+    <div class="box safe"><b>SAFETY</b>風や台風の時に何をどれだけ増やすかは、責任者が決める。<br>雷が鳴ったら、作業を止めて周りにも声をかけ、トラス・画面・単管から離れる。入るのは建物か、屋根のある車の中だけ（オープンカーは、幌を閉めても屋根のある車に数えない。テントは建物に数えない。木の下・トラスの下で雨宿りしない）。入ったら責任者に言う（雷が鳴るのは、近くに落ちてもおかしくない合図）。本番中でも同じ。残した機材をどうするかは責任者が決める。<br>電源まわりが濡れた時は、触らずに離れて、すぐ責任者と電源担当に言う（濡れると感電しやすく、中で漏電していることもある）。<br>風が強くなってきたら、画面やトラスの下と、倒れたら当たる所から離れて責任者に言う。</div>
     <details class="more"><summary>くわしく<span>チェック 8</span></summary>
     <ul class="chk">
       <li><input type="checkbox" id="s38a"><label for="s38a">雨養生をする（吊りLEDは上からかぶせる「てるてる坊主」形）</label></li>
@@ -842,7 +842,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
       <li><input type="checkbox" id="s39f"><label for="s39f">透けて見える面や、見えない台の下も、ケーブルをきれいにまとめる</label></li>
       <li><input type="checkbox" id="s39g"><label for="s39g">黒幕がある面は、ケーブルを幕の外に出してから回す。目立つ色のケーブルは、光らない黒ガムで隠す</label></li>
       <li><input type="checkbox" id="s39h"><label for="s39h">光ケーブルは途中に余りを残す。HDMIは抜けないよう養生で止める</label></li>
-      <li><input type="checkbox" id="s39j"><label for="s39j">光は色で見分ける。中継のアダプターも、青＝シングルモード・黒＝マルチモード。送りと受けとケーブルの種類をそろえ、混ぜてつながない</label></li>
+      <li><input type="checkbox" id="s39j"><label for="s39j">光の色は目印（中継のアダプターも、青＝シングルモード・黒＝マルチモード）。色だけで決めず、ケーブル・アダプター・SFP の印字（型番）で、種類・波長・端面（コネクタの先の形）が合っているか確かめる。送りと受けとケーブルの種類をそろえ、混ぜてつながない。確かめていない組み合わせは、つながずにチーフに聞く</label></li>
       <li><input type="checkbox" id="s39i"><label for="s39i">長引きのつなぎ方は担当どうしでそろえ、センターと端の配線はダブルチェックする</label></li>
       <li><input type="checkbox" id="m11-20261116-07"><label for="m11-20261116-07">信号ケーブルを延長したら、メインとバックアップの行先とバミリが合っているか確認する。</label></li>
     </ul>
@@ -865,7 +865,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   </ol>
   <div class="fs-ps" aria-live="polite">
     <div class="fs-p" id="fs-p1"><h4><i>1</i>送り出しで見る所</h4><ul><li>送る側と受ける側で、解像度・p/i・フレームレートがそろっているか。</li><li>RGBで光っても安心しない。本番の画がここから出ているか。</li></ul></div>
-    <div class="fs-p" id="fs-p2"><h4><i>2</i>光 / SDI で見る所</h4><ul><li>光が不安定な時は、光コネクタを一度抜き差し・入れ替えて様子を見る。直ったら記録して責任者へ。</li><li>光は色で見分ける。青＝シングルモード・黒＝マルチモード。混ぜてつながない。</li></ul></div>
+    <div class="fs-p" id="fs-p2"><h4><i>2</i>光 / SDI で見る所</h4><ul><li>光が不安定な時は、光コネクタを一度抜き差し・入れ替えて様子を見る。直ったら記録して責任者へ。</li><li>光の色は目印（青＝シングルモード・黒＝マルチモード）。色だけで決めず、ケーブル・アダプター・SFP の印字（型番）で、種類・波長・端面（コネクタの先の形）が合っているか確かめる。混ぜてつながない。確かめていない組み合わせは、つながずにチーフに聞く。</li></ul></div>
     <div class="fs-p" id="fs-p3"><h4><i>3</i>プロセッサーで見る所</h4><ul><li>パラメータデータは自分の目で確認する。</li><li>動きが思っていたのと違う時は、前の設定が残っていないか見る。</li><li>直らない時は、自分で設定を変え続けず、責任者に相談する。</li></ul></div>
     <div class="fs-p" id="fs-p4"><h4><i>4</i>イーサコンで見る所</h4><ul><li>挿したら軽く引いて、甘刺しがないか確かめる。</li><li>延長したら、本線と予備の行先とバミリが合っているか確かめる。</li><li>最後のタイルまで届かない時は、線の長さも確かめる。</li></ul></div>
     <div class="fs-p" id="fs-p5"><h4><i>5</i>LEDで見る所</h4><ul><li>白い線が出たら差し直し、だめならタイル交換。</li><li>一部の段だけ点かない時は、ケーブルをつなぎ直す。</li><li>NGタイルは専用ケースへ分け、正常品に戻さない。</li></ul></div>
@@ -1533,7 +1533,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
 <div class="scene" id="ph-tame">
 <div class="scenehead"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><h3>搬入・溜め場</h3><span class="cnt">写真 2</span></div>
 <p class="scenesub">置いた瞬間から、次の人の仕事が始まる。</p>
-<details class="quiz"><summary><span class="qtag">あなたならどうする？</span><span class="qq">屋外の現場。空が暗くなってきた。電源のケースはむき出しで置いてある。どうする？</span><span class="qopen">答えを見る</span></summary><div class="qa"><b>降る前に包む。</b>ビニールなどで養生する。置き場所を変えたいときは、自分で決めずに責任者に相談。電源やプロセッサーまわりをテントの中に置いた現場もある。</div></details>
+<details class="quiz"><summary><span class="qtag">あなたならどうする？</span><span class="qq">屋外の現場。空が暗くなってきた。電源のケースはむき出しで置いてある。どうする？</span><span class="qopen">答えを見る</span></summary><div class="qa"><b>降る前に包む。</b>ビニールなどで養生する。電源が入っているケースは、自分だけで包まず、電源担当に声をかけてから。置き場所を変えたいときは、自分で決めずに責任者に相談。電源やプロセッサーまわりをテントの中に置いた現場もある。<br><b>もう濡れている・雷が鳴っている・風が強い時は、包もうとしない。</b>濡れた電源まわりには触らずに離れて、すぐ責任者と電源担当に言う。雷が鳴ったら、建物か、屋根のある車の中に入って責任者に言う（入るのはそのどちらかだけ。オープンカーは、幌を閉めても屋根のある車に数えない。テントは建物に数えない。木の下・トラスの下もだめ）。風が強い時は、画面やトラスの下と、倒れたら当たる所から離れて責任者に言う。</div></details>
 <article class="ph" id="ph-p01"><figure class="shot"><button type="button" class="zoom" aria-label="写真を大きく見る：屋外の溜め場は、降る前に包む"><span class="frame" style="--r:900/675"><img src="ugoki-photos/u-3709f922.jpg" loading="lazy" decoding="async" width="900" height="675" alt="屋外の溜め場は、降る前に包む" decoding="async"><span class="pin" style="left:21.4%;top:31.4%">1</span><span class="pin" style="left:64.3%;top:76.2%">2</span><span class="pin" style="left:54.3%;top:61.0%">3</span></span><span class="zhint">タップで大きく</span></button></figure><h4>屋外の溜め場は、降る前に包む</h4><p class="one">砂・雨・人の通り道。屋外は置き方で差が出る。</p><ul class="chk look"><li><input type="checkbox" id="p01a"><label for="p01a"><span class="n">1</span><b>透明のビニールで包んだ機材。</b>屋外は雨が来る前から養生する。</label></li><li><input type="checkbox" id="p01b"><label for="p01b"><span class="n">2</span><b>ケーブルは砂の上でなく、敷いた板の上。</b>地面に直接つけない。</label></li><li><input type="checkbox" id="p01c"><label for="p01c"><span class="n">3</span><b>階段の下・足場の脚まわり。</b>人が通る所に置く前に、置いてよいか責任者に確かめる。</label></li></ul></article>
 <article class="ph" id="ph-p02"><figure class="shot"><button type="button" class="zoom" aria-label="写真を大きく見る：ケースの中は、向きをそろえる"><span class="frame" style="--r:607/517"><img src="ugoki-photos/u-1c7c4ba6.jpg" loading="lazy" decoding="async" width="607" height="517" alt="ケースの中は、向きをそろえる" decoding="async"><span class="pin" style="left:49.4%;top:20.3%">1</span><span class="pin" style="left:24.7%;top:43.5%">2</span><span class="pin" style="left:69.2%;top:72.5%">3</span></span><span class="zhint">タップで大きく</span></button></figure><h4>ケースの中は、向きをそろえる</h4><p class="one">開けた人が迷わないケースが、いいケース。</p><ul class="chk look"><li><input type="checkbox" id="p02a"><label for="p02a"><span class="n">1</span><b>赤い持ち手が全部同じ向き。</b>戻すときも向きをそろえる。</label></li><li><input type="checkbox" id="p02b"><label for="p02b"><span class="n">2</span><b>入れる前に拭く。</b>コネクター・裏・画面の汚れを落としてからケースへ。</label></li><li><input type="checkbox" id="p02c"><label for="p02c"><span class="n">3</span><b>空いた段がないか。</b>数を見てから蓋を閉める。蓋と番号をそろえて返す。</label></li></ul></article>
 </div>
