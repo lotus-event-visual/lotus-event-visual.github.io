@@ -465,7 +465,7 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
     <div><h4>安全</h4><ul><li>分からない安全条件は、止めて相談</li><li>足元の穴・段差は、関わる人全員に何度でも伝える</li><li>物を手渡す時・ケースを動かす時は声をかける</li></ul></div>
     <div><h4>時間</h4><ul><li><b>勤怠ルール：集合時刻の20分前に現着</b></li><li>遅れそうなら、分かった時点でまずチーフへ電話（理由・到着見込み・先方へ伝えたか）。倉庫は倉庫の責任者へ</li></ul></div>
     <div><h4>伝え方</h4><ul><li>指示は「言った」でなく「伝わった」で完了</li><li>否定から入らない。「確認します」「この方法ならできます」</li><li>無線は短く。人の話に重ねない</li><li>相談は「分かっていること・分からないこと・自分の案・いつまでに」</li></ul></div>
-    <div><h4>判断</h4><ul><li>推測で答えない。受注条件を独断で変えない</li><li>他セクションの物・導線を勝手に動かさない</li><li>ミスは早く：「事実・影響・次にやること」</li></ul></div>
+    <div><h4>判断</h4><ul><li>推測で答えない。受注条件を独断で変えない</li><li>他セクションの物・動線を勝手に動かさない</li><li>ミスは早く：「事実・影響・次にやること」</li></ul></div>
     <div><h4>成長</h4><ul><li>一度言われたことは、次は言われる前に確認</li><li>終わったら「良かったこと」と「次に一つ変えること」</li></ul></div>
   </div>
   
@@ -572,11 +572,12 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <h3>まず機材を降ろす</h3>
     <p class="key">頼む時は「何を・何台・どこへ」。伝わったかは返事と動きで確かめる。</p><div class="kref"><span>そのままやる型</span><a href="kata.html#t-tanomu">人に頼む</a><a href="kata.html#t-koekake">渡す・動かす・光らせる</a></div>
     <div class="box safe"><b>SAFETY</b>声が届いていない状態で機材を動かさない。重量物の進行方向に人がいたら止める。ゲート（テールゲートリフター）を操作するのは、特別教育を受けた人だけ（法律で決まっている）。スイッチだけでなく、ゲートの板を開く・たたむ、板についているストッパーを立てる・倒すも操作に入る。受けていない人は、頼まれても操作しない（外注さん・バイトさんも同じ）。受けた人がいない時は、ゲートを動かさずにチーフに言う。特別教育を受けた人も、動かし方は現場ルールと担当者の指示に従う。</div>
-    <details class="more"><summary>くわしく<span>チェック 6</span></summary>
+    <details class="more"><summary>くわしく<span>チェック 7</span></summary>
     <ul class="chk">
-      <li><input type="checkbox" id="s2a"><label for="s2a">バイトには「何を・何台・どこへ」まで言う（例：このカーゴ3台、LED溜め場の下手側まで）</label></li>
+      <li><input type="checkbox" id="s2a"><label for="s2a">バイトさんには「何を・何台・どこへ」まで言う（例：このカーゴ3台、LED溜め場の下手側まで）</label></li>
+      <li><input type="checkbox" id="s2m1"><label for="s2m1">バイトさんには、運び方も先に伝える（持つ所・押す向き・段差や角で気をつける所）。落とす・壊す・けがを防ぐため</label></li>
       <li><input type="checkbox" id="s2b"><label for="s2b">相手の返事・目線・動きで、伝わったことを確かめる</label></li>
-      <li><input type="checkbox" id="s21a"><label for="s21a">降ろす前に、ケース数・台数をトラックごとに確かめ、積み降ろしの順番を決める</label></li>
+      <li><input type="checkbox" id="s21a"><label for="s21a">降ろす前に、積み図を見て、ケース数・台数をトラックごとに確かめる。降ろす順番は、積み図とチーフの指示どおりにする</label></li>
       <li><input type="checkbox" id="s44a"><label for="s44a">降ろす前に、溜め場の位置と、お客様・担当者がどこにいるかを確かめ、先に行って場所を押さえる</label></li>
       <li><input type="checkbox" id="s31a"><label for="s31a">重い物は、会場の指示どおり養生（板）の上を通す</label></li>
       <li><input type="checkbox" id="s31c"><label for="s31c">脚立には必ず押さえる人をつける</label></li>
@@ -588,10 +589,11 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <h3>溜め場を作る</h3>
     <p class="key">置ける場所ではなく、「10分後に誰がどこで使うか」で置く。</p>
     <a class="phl" href="#ph-tame" data-photo><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>写真で見る（2枚）</a>
-    <details class="more"><summary>くわしく<span>チェック 5</span></summary>
+    <details class="more"><summary>くわしく<span>チェック 6</span></summary>
     <ul class="chk">
       <li><input type="checkbox" id="s3a"><label for="s3a">LED本体と予備、金具・レール、電源・信号ケーブル、PDU、プロセッサーラック、工具の位置を把握する</label></li>
       <li><input type="checkbox" id="s3b"><label for="s3b">金具・レールは、施工の邪魔にならない範囲でLEDケースの上など取りやすい所へ出す</label></li>
+      <li><input type="checkbox" id="s3m1"><label for="s3m1">ケースは、使う所の近く・人や機材の通り道（動線）の外に置く。バラシで積む順番も考えて置く</label></li>
       <li><input type="checkbox" id="s3c"><label for="s3c">照明・音響・大道具の場所に置かない（置きたい時・場所が取り合いになった時は、自分で決めずに状況を伝えて相談する）</label></li>
       <li><input type="checkbox" id="m11-20261116-04"><label for="m11-20261116-04">ケースを置く場所が限られる会場では、数ケースずつ入れ替えて運ぶ段取りをチーフと確認する。</label></li>
       <li><input type="checkbox" id="s21b"><label for="s21b">着いたら最初に、タイル・金具・クランプを使う場所ごとに分けて出す</label></li>
@@ -635,11 +637,15 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <li>展示会では、電源・システムまわりから先に仕込もうとするより、<b>脚立のそばで物を持ってくる・渡す補助</b>に回ってくれたほうが助かった、という声がある。渡す時は上の人に声をかけてから。脚立の真下には入らない。何を手伝うか迷ったら責任者に聞く。</li>
   </ul>
 </figure>
-    <details class="more"><summary>くわしく<span>チェック 12</span></summary>
+    <details class="more"><summary>くわしく<span>チェック 16</span></summary>
     <ul class="chk">
       <li><input type="checkbox" id="m11-20261116-02"><label for="m11-20261116-02">ツアーでは、前回の改善点を確認してから仕込みを開始する。</label></li>
+      <li><input type="checkbox" id="s5m1"><label for="s5m1">組む前に、使う金具・人数・誰が何をやるかを全員で共有しておく。準備で8割決まる</label></li>
+      <li><input type="checkbox" id="s5m2"><label for="s5m2">組む時に見る所：安全・向き・順番・水平・隙間。速さは、これを守った上で上げる</label></li>
+      <li><input type="checkbox" id="s5m3"><label for="s5m3">新人の最初の仕事は、運搬・金具・配線・ケーブル整理などの補助。担当者の指示のもとでやる</label></li>
       <li><input type="checkbox" id="s5a"><label for="s5a">金具班：教えた方法で取付。向きや締結に不安があればその場で止めて確認</label></li>
-      <li><input type="checkbox" id="s5b"><label for="s5b">LED班：ケースを遠くに置いたまま1枚ずつ運ぶ無駄をなくす（導線は塞がない）</label></li>
+      <li><input type="checkbox" id="s5b"><label for="s5b">LED班：ケースを遠くに置いたまま1枚ずつ運ぶ無駄をなくす（動線は塞がない）</label></li>
+      <li><input type="checkbox" id="s5m4"><label for="s5m4">プロセッサーのデータは、担当者が決めたバージョンと手順で、決められた人が先に入れておく。新人は補助まで（自分だけで入れたり、変えたりしない）</label></li>
       <li><input type="checkbox" id="s5c"><label for="s5c">配線班：施工者が「ケーブル待ち」にならないよう先に用意する</label></li>
       <li><input type="checkbox" id="s10b"><label for="s10b">同じ作業に全員で集まらず、次の工程（長引き・ケース出し・溜め場づくり）に誰かが先回りしている</label></li>
       <li><input type="checkbox" id="m11-20261116-05"><label for="m11-20261116-05">仮組みなどで施工時間を短くできる案は、始める前にチーフへ提案する。</label></li>
@@ -901,9 +907,10 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
 })();
 </script>
     <aside class="np" aria-label="先輩の日報から"><p class="np-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 7l3 3" stroke="currentColor" stroke-width="2"/></svg>先輩の日報から</p><p class="np-s">現場の日報に、先輩が書いた気づき</p><ul class="np-l"><li>湿気の多い室内では、空調が入ってから電源を入れる。いつ入れるかは責任者に確かめる。</li><li>色を出すだけでなく、黒を出した時にも違和感がないか見る。</li><li>確かめた所は、そのつどインカム（シーバー）で伝える。伝え忘れない。</li><li>使うタイルと予備のタイルを最初に確かめ、使っている枚数と残りの枚数を把握しておく。</li></ul></aside>
-    <details class="more"><summary>くわしく<span>チェック 29</span></summary>
+    <details class="more"><summary>くわしく<span>チェック 30</span></summary>
     <ul class="chk">
       <li><input type="checkbox" id="s6a"><label for="s6a">3段ほど組めた所でRGBを出してNGを探す</label></li>
+      <li><input type="checkbox" id="s6m1"><label for="s6m1">色ムラ（ほかと色が違うタイル）や、明るさが違うタイルがないかも見る。見つけたら、すぐチーフに言う</label></li>
       <li><input type="checkbox" id="s6b"><label for="s6b">アマ刺しなど接続部を再チェックする</label></li>
       <li><input type="checkbox" id="s10f"><label for="s10f">ケーブルは挿した後に軽く引いて、甘刺し・配線ミスがないか確かめる</label></li>
       <li><input type="checkbox" id="s10h"><label for="s10h">画面チェックや配線は一人で黙ってやらず、周りに声をかけてみんなでやる</label></li>
@@ -949,7 +956,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
       <li><input type="checkbox" id="s7c"><label for="s7c">シュート中に、予備の場所・NG品の記入・ケース整理・トラブル時の手順を確認する</label></li>
       <li><input type="checkbox" id="s7d"><label for="s7d">RH前に「何か起きたら誰が何をするか」をチーフと確認する</label></li>
       <li><input type="checkbox" id="s8a"><label for="s8a">撤去のとき取り出しやすい順で戻す</label></li>
-      <li><input type="checkbox" id="s8b"><label for="s8b">避難・通行の導線を塞がない</label></li>
+      <li><input type="checkbox" id="s8b"><label for="s8b">避難・通行の動線を塞がない</label></li>
       <li><input type="checkbox" id="s8c"><label for="s8c">正常品とNG品を混ぜない</label></li>
       <li><input type="checkbox" id="s41a"><label for="s41a">監視中に居眠り・携帯は絶対にしない</label></li>
       <li><input type="checkbox" id="s7m1"><label for="s7m1">本番中、新人はチーフの近くにいる。画面のおかしな所は交代で見張り、見つけたらすぐチーフへ伝える（近くにいなければ担当へ）。トラブルの時は、道具を持ってチーフの指示を待つ。新人は、本番中のシステム機材とケーブルに触らない。担当でない人が触りそうな時は、自分で止めようとせず、すぐチーフか担当へ伝える</label></li>
@@ -1110,13 +1117,14 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <div class="gn"><div class="topic">置場を変えた時</div><div class="g"><b>GOOD</b><span>「レールを2番の棚に移しました。前の場所は空いています。」</span></div><div class="x"><b>NG</b><span>黙って置場を変える</span></div><div class="topic">頼まれた時</div><div class="g"><b>GOOD</b><span>「了解しました」→ 終わったら「対応しました」</span></div><div class="x"><b>NG</b><span>既読だけ／返事なし</span></div><div class="topic">手が空いた時</div><div class="g"><b>GOOD</b><span>「手伝います。空ケース、片付けます。」</span></div><div class="x"><b>NG</b><span>自分の作業が終わって座って待つ</span></div></div>
     <div class="f3" aria-live="polite"><b>まず3つ</b><span class="dots"><i></i><i></i><i></i></span><span class="msg">印の付いた3つができたら、ここに「クリア」が出ます</span></div>
     <details class="quiz"><summary><span class="qtag">あなたならどうする？</span><span class="qq">レールの置場を移した。誰にも聞かれていない。どうする？</span><span class="qopen">答えを見る</span></summary><div class="qa"><b>流す。</b>新しい場所と、移した理由・移動の予定をグループに書く。前の場所を覚えている人がいるので、聞かれる前に伝える。</div></details>
-    <details class="more"><summary>コミュニケーション<span>チェック 8</span></summary>
+    <details class="more"><summary>コミュニケーション<span>チェック 9</span></summary>
     <ul class="chk">
       <li><input type="checkbox" id="w50a" data-first><label for="w50a"><span class="t3">まず3つ</span>来たら自分から挨拶し、今日の作業と優先順位を倉庫の責任者に確かめる</label></li>
       <li><input type="checkbox" id="w50g" data-first><label for="w50g"><span class="t3">まず3つ</span>頼まれたことは、終わったら必ず「対応しました」と返す（既読だけで終わらせない）</label></li>
       <li><input type="checkbox" id="w50c" data-first><label for="w50c"><span class="t3">まず3つ</span>先輩が整理や積込で動いていたら「手伝います。◯◯やります」と、やる所を決めて声をかける。積込の最中は返事をもらってから入る</label></li>
       <li><input type="checkbox" id="w50b"><label for="w50b">倉庫の作業と事務作業が重なったら、期限・急ぎ・代わりがいるかを添えて、どちらを先にするか倉庫の責任者に聞く</label></li>
       <li><input type="checkbox" id="w50h"><label for="w50h">分からない機材は、触る前・動かす前に「これは何ですか。どこに置きますか」と聞く</label></li>
+      <li><input type="checkbox" id="w0m1"><label for="w0m1">上の会社の倉庫で作業する時は、その倉庫の人に挨拶と報告をする。倉庫の人の作業の邪魔をしない。うちの作業を勝手に広げず、頼まれた事から外れない。機材を試すのは、その倉庫の担当の人に許可を取ってから</label></li>
       <li><input type="checkbox" id="w50f"><label for="w50f">協力会社の社員さんに教わったことはメモし、同じことを二度聞かないようにする</label></li>
       <li><input type="checkbox" id="w50d"><label for="w50d">整頓や片付けをしてくれた人に、言葉でお礼を言う</label></li>
       <li><input type="checkbox" id="w50e"><label for="w50e">来客中は大きな声や騒ぎを控える</label></li>
@@ -1130,7 +1138,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <p class="key">動かしたら必ず流す（置場・時刻・担当・「対応済み」）。物は決まった場所へ戻す。</p><div class="kref"><span>そのままやる型</span><a href="kata.html#t-souko">倉庫:引き継ぐ</a></div>
     <a class="phl" href="#ph-p02" data-photo><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>写真で見る（ケースの中）</a>
     <aside class="np" aria-label="先輩の日報から"><p class="np-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 7l3 3" stroke="currentColor" stroke-width="2"/></svg>先輩の日報から</p><p class="np-s">現場の日報に、先輩が書いた気づき</p><ul class="np-l"><li>自分の担当でない所も、今どんな作業をしているかを見ておく。</li><li>手が空いたままにしない。周りを見て、できる所に「◯◯手伝います」と声をかける。積込の最中は返事をもらってから入る。</li><li>数出しや梱包は、声をかけ合いながら進めて、二度手間にしない。</li><li>確かめた優先順位の中で、何を先にやるかをいつも考えて動く。</li></ul></aside>
-    <details class="more"><summary>くわしく<span>チェック 16</span></summary>
+    <details class="more"><summary>くわしく<span>チェック 17</span></summary>
     <ul class="chk">
       <li><input type="checkbox" id="w1a"><label for="w1a">機材管理表で、今週どのLEDがどの現場へ動くかを見る（機材リスト・配線図は早めにもらう）</label></li>
       <li><input type="checkbox" id="w1b"><label for="w1b">出す順を考えて物の配置替えをする</label></li>
@@ -1146,6 +1154,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
       <li><input type="checkbox" id="w5j"><label for="w5j">エレベーター前と通路を空ける。扉の閉まる所に手や物を置かない</label></li>
       <li><input type="checkbox" id="w5l"><label for="w5l">使い終わった書類は裏紙にせず、シュレッダーにかける</label></li>
       <li><input type="checkbox" id="w1e"><label for="w1e">掃除・照明の電源を落とす・鍵の開け閉め</label></li>
+      <li><input type="checkbox" id="w1m1"><label for="w1m1">手が空いたら、掃除・検品・次の現場の準備・機材の勉強。勉強で機材を触る時は、倉庫の責任者に許可を取ってから</label></li>
       <li><input type="checkbox" id="w5k"><label for="w5k">最後に閉める時は、後から使う人がいないか確認し、いれば施錠を引き継ぐ。閉めたら「閉めました」と返す</label></li>
       <li><input type="checkbox" id="w34a"><label for="w34a">内勤の日は、1時間ごとに進み具合（予定・終わった数・残り）を短く報告する</label></li>
     </ul>
@@ -1267,7 +1276,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <details class="more"><summary>くわしく<span>チェック 12</span></summary>
     <p>戻ってきたNGタイルのバミリ（案件名・日付・症状）が手がかり。どの現場で、いつ、どんな症状が出た個体かが分かると、再現と修理が速い。</p>
     <ul class="chk">
-      <li><input type="checkbox" id="w3a"><label for="w3a">NGタイルとNGモジュールを正常品と分けて置く（外したNGモジュールは待機場所へ）</label></li>
+      <li><input type="checkbox" id="w3a"><label for="w3a">不具合のある機材（NGタイル・NGモジュールなど）を見つけたら、正常品と分けて置き、テープで印を付ける。症状を細かく書いて、すぐ報告する（外したNGモジュールは待機場所へ）</label></li>
       <li><input type="checkbox" id="w3b"><label for="w3b">他のタイルのNGと正常なモジュールを混同しない</label></li>
       <li><input type="checkbox" id="w5d"><label for="w5d">足りない部品・使えないフレームは通常品に戻さず、担当に確認して封印・隔離する</label></li>
       <li><input type="checkbox" id="w3c"><label for="w3c">メンテで貼ったシールのはがし忘れ・入れ忘れがないか確認する</label></li>
@@ -1290,14 +1299,14 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <aside class="np" aria-label="先輩の日報から"><p class="np-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 7l3 3" stroke="currentColor" stroke-width="2"/></svg>先輩の日報から</p><p class="np-s">現場の日報に、先輩が書いた気づき</p><ul class="np-l"><li>準備であいまいな所は、そのまま進めない。そのつど確かめて、二度手間をなくす。</li><li>仮組みは、パソコンとプロセッサーだけで終わらせない。現場を想定して、スケーラーやモニターまでつないで確かめる。</li><li>信号がどこから来てどこへ行くか、配線の流れを分かっておくと、入力と出力の差し間違いが減る。</li><li>甘刺し（コネクタが奥まで入っていない状態）がないか、念入りに確かめる。</li><li>バミリは、現場で誰が見ても分かるように貼る。</li><li>同じ日にほかの現場の準備もある時は、場所や機材が重なる所を声をかけ合って譲り合う。</li></ul></aside>
     <details class="more"><summary>くわしく<span>チェック 15</span></summary>
     <ul class="chk">
-      <li><input type="checkbox" id="w4a"><label for="w4a">ピックリストで出庫し、本体・付属品・ケーブルの数量を照合する</label></li>
+      <li><input type="checkbox" id="w4a"><label for="w4a">ピックリストで出庫し、本体・付属品・ケーブルの数と型番を照合する（出す前のミスが多いのは、数・付属品・型番）</label></li>
       <li><input type="checkbox" id="m11-20261116-01"><label for="m11-20261116-01">ターンバックルは、持って行く前に長さをそろえて準備する。</label></li>
       <li><input type="checkbox" id="w4b"><label for="w4b">機材リストを見て、足りない物・押さえていない物（信号ケーブル・金具類を含む）を提案する</label></li>
       <li><input type="checkbox" id="w4c"><label for="w4c">ケーブルを巻き直し、行先ラベル・バミリを付ける（上手・下手・センターでバミリが違う）</label></li>
       <li><input type="checkbox" id="m11-c05"><label for="m11-c05">使うケーブルの長さは、現場に持ち出す前の準備段階で確認する。</label></li>
       <li><input type="checkbox" id="w4d"><label for="w4d">必要な機材は仮組みして、映ることを確かめる</label></li>
       <li><input type="checkbox" id="w4e"><label for="w4e">現場で出す順を考えてケースに詰める</label></li>
-      <li><input type="checkbox" id="w4f"><label for="w4f">返却は「数量 → 付属品 → 状態」の順で確かめ、不足や気になる点を記録する</label></li>
+      <li><input type="checkbox" id="w4f"><label for="w4f">返却は「数量 → 付属品 → 状態」の順で確かめ、不足や気になる点を記録する。壊れた物は分けて、すぐ報告する。ほかは汚れを拭いて、決まった場所に戻す</label></li>
       <li><input type="checkbox" id="w33a"><label for="w33a">ドット不良は、倉庫で先にチェックする</label></li>
       <li><input type="checkbox" id="w33b"><label for="w33b">プロセッサーの設定は前日までに済ませる。2台以上使う時は、同期するかも倉庫で確かめる</label></li>
       <li><input type="checkbox" id="w33c"><label for="w33c">予備タイルにも先にデータを送る。前の現場と制御のしかたが変わる時は送り直す</label></li>
@@ -1454,7 +1463,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <ul class="chk">
       <li><input type="checkbox" id="c9a"><label for="c9a">ユニット（電源BOX・プロセッサー）の位置と、ケーブル落とし位置を図面に入れる</label></li>
       <li><input type="checkbox" id="c9b"><label for="c9b">上手／下手、外側／内側、立ち下ろし位置ごとに、ケーブルの種類・長さ・本数を図面から出す（予備込み）。同じ種類でも長さ別に数える（例：10mが何本・20mが何本）。延長の取り回しはチーフが決める</label></li>
-      <li><input type="checkbox" id="c9c"><label for="c9c">ルートが照明・音響・大道具の導線や客席・避難通路とぶつからないか、舞監と他セクションに確認する</label></li>
+      <li><input type="checkbox" id="c9c"><label for="c9c">ルートが照明・音響・大道具の動線や客席・避難通路とぶつからないか、舞監と他セクションに確認する</label></li>
       <li><input type="checkbox" id="c9d"><label for="c9d">トラスを上げ下げする時に縁切りする場所と、つなぎ直す順番を決める</label></li>
       <li><input type="checkbox" id="c9e"><label for="c9e">オペ卓〜プロセッサーの光・SDIのルートと、本番中に触れる場所を決める</label></li>
       <li><input type="checkbox" id="c9f"><label for="c9f">ケーブルにピック・バミリ・行先ラベルを付ける方法を倉庫と合わせる</label></li>
