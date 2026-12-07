@@ -441,7 +441,7 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .fk:not(.fj-js) .fk-hl{opacity:0}
 @media (prefers-reduced-motion:reduce){.fj-js.fk .fk-it{transition:none}.fj-js.fk [data-k]:not(.on) .fk-it{transform:none}}
 .np{margin:20px 0 6px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:0 12px 6px}.np-h{display:inline-flex;align-items:center;gap:6px;position:relative;top:-11px;margin:0 0 -8px -4px;padding:4px 12px 4px 9px;background:var(--tape);color:var(--tape-ink);font-weight:700;font-size:13.5px;line-height:1.4;border-radius:2px;transform:rotate(-1.5deg);box-shadow:0 1px 2px rgba(0,0,0,.12)}.np-h svg{width:15px;height:15px;flex:none}.np-s{margin:0 0 2px;font-size:13.5px;color:var(--sub);line-height:1.5}.np-l{list-style:none;margin:0;padding:0}.np-l li{position:relative;padding:8px 0 8px 20px;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.6}.np-l li:first-child{border-top:0}.np-l li::before{content:"";position:absolute;left:3px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--acc)}
-</style>
+.box.m2 b{display:block;margin-bottom:2px}.sakiyomi{margin:4px 0 2px;padding-left:1.5em}.sakiyomi li{margin:4px 0;line-height:1.6}.sakiyomi li::marker{color:var(--acc);font-weight:700}</style>
 
 <div class="wrap">
 <header class="top"><nav id="manual-switch" aria-label="マニュアルと会社サイト" style="padding:6px 16px;background:#17272d;display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap"><a id="manual-company-home" href="/" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 0;color:#d8e3de;text-decoration:underline;text-underline-offset:3px;font:400 12px/1.5 system-ui">← 会社サイトへ戻る</a><span style="display:inline-flex;flex-wrap:wrap;gap:8px"><a id="manual-junban" href="./#junban" style="display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:9px 15px;border:1px solid #cce0a0;border-radius:6px;color:#f3f6ed;text-decoration:none;font:600 14px/1.5 system-ui">← 役ごとの覚える順番へ</a><a href="kizai.html" style="display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:9px 15px;border:1px solid #cce0a0;border-radius:6px;color:#f3f6ed;text-decoration:none;font:600 14px/1.5 system-ui">機材マニュアルへ →</a></span></nav><nav class="mnav" aria-label="マニュアルの目次" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px"><a href="./" style="display:inline-block;padding:6px 11px;border:1px solid #9fb86b;border-radius:999px;background:#fff;color:#22301a;text-decoration:none;font:600 13px/1.4 system-ui">入口</a><a href="kata.html" style="display:inline-block;padding:6px 11px;border:1px solid #9fb86b;border-radius:999px;background:#fff;color:#22301a;text-decoration:none;font:600 13px/1.4 system-ui">そのままやる型</a><a href="tachimawari.html" style="display:inline-block;padding:6px 11px;border:1px solid #9fb86b;border-radius:999px;background:#fff;color:#22301a;text-decoration:none;font:600 13px/1.4 system-ui">立ち回りと報告</a><a href="gijutsu.html" style="display:inline-block;padding:6px 11px;border:1px solid #9fb86b;border-radius:999px;background:#fff;color:#22301a;text-decoration:none;font:600 13px/1.4 system-ui">技術</a><a href="kimari.html" style="display:inline-block;padding:6px 11px;border:1px solid #9fb86b;border-radius:999px;background:#fff;color:#22301a;text-decoration:none;font:600 13px/1.4 system-ui">決まり</a><a href="kizai.html" style="display:inline-block;padding:6px 11px;border:1px solid #9fb86b;border-radius:999px;background:#fff;color:#22301a;text-decoration:none;font:600 13px/1.4 system-ui">機材</a></nav>
@@ -550,12 +550,16 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <div class="when">朝・到着</div>
     <h3>現着・挨拶</h3>
     <p class="key">集合の20分前に着いて、自分から挨拶。チーフに今日の持ち場を聞く。</p><div class="kref"><span>そのままやる型</span><a href="kata.html#t-tsuita">現場に着いた</a><a href="kata.html#t-okure">遅れそう(遅刻)</a></div>
-    <div class="box say"><div><span class="ok">GOOD</span>「おはようございます。本日よろしくお願いします。」</div><div><span class="ng">NG</span>無言で入る／挨拶されるまで待つ／スマホを見ながら返事</div></div>
-    <details class="more"><summary>くわしく<span>チェック 6</span></summary>
+    <div class="box say"><div><span class="ok">GOOD</span>「おはようございます。LOTUSの◯◯です。本日よろしくお願いします。」</div><div><span class="ng">NG</span>無言で入る／挨拶されるまで待つ／スマホを見ながら返事</div></div>
+    <div class="box m2"><b>先読みの順番（2手先が目安）</b><ol class="sakiyomi"><li>今の作業の終わりを見通す</li><li>次の工程で要る物と、置き場所を考える</li><li>誰の動きや通り道に響くか、自分がやっていい範囲かを確かめる</li><li>伝えて動く。任されている範囲なら「終わりました。次は◯◯やります」。担当の外・機材の操作・他社の作業に響く事は「◯◯を先に用意すると進みやすそうです。ここに置いていいですか」と聞いてから</li></ol></div>
+    <details class="more"><summary>くわしく<span>チェック 9</span></summary>
     <p>LOTUSだけで固まらず、クライアント・関係会社・他セクションへも自分から。</p>
     <ul class="chk">
-      <li><input type="checkbox" id="s1a"><label for="s1a">集合時刻の20分前に到着する（勤怠ルール。遅れる時は分かった時点でチーフへ連絡）</label></li>
+      <li><input type="checkbox" id="s1a"><label for="s1a">集合時刻の20分前を目安に着く（入館や集合の指定がある時は、それに従う。遅れる時は分かった時点でチーフへ連絡）</label></li>
+      <li><input type="checkbox" id="s1d"><label for="s1d">挨拶は「LOTUSの◯◯です」と名前まで。その時に搬入口と溜め場（機材の仮置き場）を自分の目で見ておく。舞台監督などから聞けた事（搬入の順番・溜め場の場所など）は、チーフにも伝える</label></li>
+      <li><input type="checkbox" id="s1e"><label for="s1e">元請の担当者にも、挨拶と名前。作業の指示はチーフから受ける。確かめたい事があれば「今日はこんな感じですかね」と聞き、聞いた事はチーフにも伝える</label></li>
       <li><input type="checkbox" id="s1b"><label for="s1b">チーフから今日の自分の持ち場（担当工程）を聞く</label></li>
+      <li><input type="checkbox" id="s1f"><label for="s1f">「自分のやる事はこれですか」と聞くだけで終わらせない。安全と手順を守った上で、次に要る事を考える。任されている範囲なら「◯◯やっておきます」と一言伝えて動く。担当の外・機材の操作・電源・高所・吊り物・他社の作業に響く事は「◯◯を先にやっていいですか」と聞いて、いいと言われてから</label></li>
       <li><input type="checkbox" id="s1c"><label for="s1c">進行表で、搬入・設営・RH・本番・撤去の時間を確認する</label></li>
       <li><input type="checkbox" id="s10e"><label for="s10e">手伝ってくれた人・片付けてくれた人・仕事を任せてくれた人に、ひと言お礼を言う</label></li>
       <li><input type="checkbox" id="s30a"><label for="s30a">撤去だけ入る日は、共有資料を読んで、どう仕込んであるかを頭に入れてから行く</label></li>
@@ -936,7 +940,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <h3>縁切り → トラスUP → 本番タッパ → 本番画</h3>
     <p class="key">他セクションの場所に物を残さない。RH前に「何か起きたら誰が何をするか」を決める。</p><div class="kref"><span>そのままやる型</span><a href="kata.html#t-honbanmae">本番前チェックの時</a><a href="kata.html#t-gamen">画面の異常(本番中)</a><a href="kata.html#t-mochiba">持ち場を離れる・交代する</a></div>
     <aside class="np" aria-label="先輩の日報から"><p class="np-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 7l3 3" stroke="currentColor" stroke-width="2"/></svg>先輩の日報から</p><p class="np-s">現場の日報に、先輩が書いた気づき</p><ul class="np-l"><li>LEDの後ろにお客さんが入る時は、表示ランプを消すかどうかを責任者に確かめ、配線もきれいに整える。</li><li>透けて見えるLED（透過LED）は、分配器やタイルの表示ランプの光が漏れていないか見る。</li></ul></aside>
-    <details class="more"><summary>くわしく<span>チェック 23</span></summary>
+    <details class="more"><summary>くわしく<span>チェック 25</span></summary>
     <p>時間がない現場は一度ケーブルを縁切りしてトラスを上げ、他セクションの施工を待つ。前回と同じ順番だと決めつけない。</p>
     <ul class="chk">
       <li><input type="checkbox" id="s7a"><label for="s7a">自分たちのケース・カーゴ・工具を、他セクションの作業場所に残さない</label></li>
@@ -948,6 +952,8 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
       <li><input type="checkbox" id="s8b"><label for="s8b">避難・通行の導線を塞がない</label></li>
       <li><input type="checkbox" id="s8c"><label for="s8c">正常品とNG品を混ぜない</label></li>
       <li><input type="checkbox" id="s41a"><label for="s41a">監視中に居眠り・携帯は絶対にしない</label></li>
+      <li><input type="checkbox" id="s7m1"><label for="s7m1">本番中、新人はチーフの近くにいる。画面のおかしな所は交代で見張り、見つけたらすぐチーフへ伝える（近くにいなければ担当へ）。トラブルの時は、道具を持ってチーフの指示を待つ。新人は、本番中のシステム機材とケーブルに触らない。担当でない人が触りそうな時は、自分で止めようとせず、すぐチーフか担当へ伝える</label></li>
+      <li><input type="checkbox" id="s7m2"><label for="s7m2">本番中の待ち時間は、通り道を空けたまま撤去の準備（空ケースや道具の用意）、予備をすぐ出せる所に置く、数と忘れ物の確認。物を動かす時は、場所とタイミングをチーフに確かめてから。翌日の段取りや積み下ろしで、チーフと決められる事は決めておく</label></li>
       <li><input type="checkbox" id="s41b"><label for="s41b">インカムは、誰宛てでも「自分が動く」つもりで返事する。同時に呼ばれたら順番を決めて答える</label></li>
       <li><input type="checkbox" id="s41c"><label for="s41c">インカムがない・足りない時は、自分から聞きに行き、直接伝える時間を作る</label></li>
       <li><input type="checkbox" id="s41d"><label for="s41d">本番前に、素材の順番と足りない物を確かめる。空き時間にも素材を細かく見る</label></li>
@@ -1004,7 +1010,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
       <text class="ft-tx" x="120" y="112">忘れ物を見て回る</text><text class="ft-tx s" x="120" y="132">工具・金具を残さない</text></g></g>
   </svg>
   <ol class="fj-steps">
-    <li><button type="button"><i>1</i><span><b>始める前に、班・役割・順番を決める</b>外す・運ぶ・ケースに入れる。仕込み直した所も含めて、機材の場所を確かめる</span></button></li>
+    <li><button type="button"><i>1</i><span><b>始める前に、班・役割・順番を決める</b>外す・運ぶ・ケースに入れる。積む順番・ケースの位置・搬出の時間と、仕込み直した所も含めた機材の場所を確かめる</span></button></li>
     <li><button type="button"><i>2</i><span><b>空ケースを寄せる</b>トラスが降りる前に。蓋を開け、金具バケツを出す</span></button></li>
     <li><button type="button"><i>3</i><span><b>最後の点灯チェックをしてから、電源を落とす</b>表示ランプを消した現場は、元に戻してから</span></button></li>
     <li><button type="button"><i>4</i><span><b>まず全部のケーブルを縁切り</b>自立は上の段のケーブルから</span></button></li>
@@ -1013,7 +1019,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <li><button type="button"><i>7</i><span><b>忘れ物を見て回り、周りを掃除</b>施工エリア・トラス下・プロセッサー周り・カーゴ内</span></button></li>
   </ol>
   </div>
-  <p class="fj-safe"><b>SAFETY</b>ばらす順番は、始める前に班で決める。分からなければ止めて責任者に聞く。吊りタイルは支える人と外す人を分け、一人で支えながら外さない。</p>
+  <p class="fj-safe"><b>SAFETY</b>撤去を始める・電源を落とす・ケーブルを抜くのは、責任者が舞台監督などの合図を確かめて、指示を出してから。指示の前にしていいのは、通り道を空けたまま空ケースや道具を用意するなど、撤去を始めない準備まで。ばらす順番は、始める前に班で決める。分からなければ止めて責任者に聞く。吊りタイルは支える人と外す人を分け、一人で支えながら外さない。</p>
 </figure>
 <script>
 (function(){
@@ -1040,12 +1046,13 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   }
 })();
 </script>
-    <aside class="np" aria-label="先輩の日報から"><p class="np-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 7l3 3" stroke="currentColor" stroke-width="2"/></svg>先輩の日報から</p><p class="np-s">現場の日報に、先輩が書いた気づき</p><ul class="np-l"><li>他セクションのじゃまになりそうな渡りのケーブルなどは、早めに撤去する。順番は班で決めた通りに。</li><li>雨養生をしたタイルと普通のタイルを取り違えない。ばらしの時も、雨養生が要る所に気を配る。</li><li>どこの物か分からなくなる前に梱包する。倉庫で片付けやすいよう、ばらしの時からきれいに入れる。</li></ul></aside>
-    <details class="more"><summary>くわしく<span>チェック 19</span></summary>
+    <aside class="np" aria-label="先輩の日報から"><p class="np-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 7l3 3" stroke="currentColor" stroke-width="2"/></svg>先輩の日報から</p><p class="np-s">現場の日報に、先輩が書いた気づき</p><ul class="np-l"><li>他セクションのじゃまになりそうな渡りのケーブルなどは、責任者の指示が出たら早めに撤去する。順番は班で決めた通りに。</li><li>雨養生をしたタイルと普通のタイルを取り違えない。ばらしの時も、雨養生が要る所に気を配る。</li><li>どこの物か分からなくなる前に梱包する。倉庫で片付けやすいよう、ばらしの時からきれいに入れる。</li></ul></aside>
+    <details class="more"><summary>くわしく<span>チェック 20</span></summary>
     <ul class="chk">
       <li><input type="checkbox" id="s10a"><label for="s10a">撤去中にケースを動かす前、「動かします」と声をかけ、通路が空くタイミングを見る</label></li>
       <li><input type="checkbox" id="m11-20261116-06"><label for="m11-20261116-06">撤去の前に、仕込み直した部分も含めて機材の設置場所を確認する。</label></li>
-      <li><input type="checkbox" id="s42a"><label for="s42a">始める前に、班と役割（外す・運ぶ・ケースに入れる）と順番を決める</label></li>
+      <li><input type="checkbox" id="s42a"><label for="s42a">始める前に、班と役割（外す・運ぶ・ケースに入れる）と順番を決める。積む順番・ケースの位置・搬出の時間も確かめる。打ち合わせで舞台監督や制作が話す全体の動きを聞き逃さない</label></li>
+      <li><input type="checkbox" id="s8m1"><label for="s8m1">撤去を始める・電源を落とす・ケーブルを抜くのは、責任者が舞台監督などの合図を確かめて、指示を出してから。指示の前にしていいのは、通り道を空けたまま空ケースや道具を用意するなど、撤去を始めない準備まで。人手が足りなそうなら、始まる前に責任者へ言う</label></li>
       <li><input type="checkbox" id="s42b"><label for="s42b">トラスが降りる前に、空ケースを寄せ、蓋を開け、金具バケツを出す</label></li>
       <li><input type="checkbox" id="s42c"><label for="s42c">電源を落とす前に最後の点灯チェックをする。表示ランプを消した現場は、元に戻してから電源を落とす</label></li>
       <li><input type="checkbox" id="s42d"><label for="s42d">電源を落としたら、回収の前にまず全部のケーブルを縁切りする。自立は上の段のケーブルからばらす</label></li>
@@ -1061,7 +1068,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
       <li><input type="checkbox" id="s42l"><label for="s42l">撤去が終わったら、忘れ物を見て回る時間を必ず取る（段取りの最後に入れておく）</label></li>
       <li><input type="checkbox" id="s8d"><label for="s8d">施工エリア・トラス下・プロセッサー周り・カーゴ内に工具や金具を残さない</label></li>
       <li><input type="checkbox" id="s10d"><label for="s10d">不良品は正常品に戻さず分けて、案件・日付・症状を書いて倉庫へ渡す</label></li>
-      <li><input type="checkbox" id="s10i"><label for="s10i">終わったら、他セクションの邪魔にならないよう、自分たちの周りを掃除する</label></li>
+      <li><input type="checkbox" id="s10i"><label for="s10i">終わったら「終わりました」をチーフ・先輩・元請へ。他セクションの邪魔にならないよう自分たちの周りを掃除し、ゴミも含めて自分たちの物は全部持ち帰る。帰る前に関係者へ挨拶する</label></li>
     </ul>
     </details>
   </div></article>
