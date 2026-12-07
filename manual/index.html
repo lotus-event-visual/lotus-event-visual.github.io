@@ -230,6 +230,22 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 .nxb{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:900;color:var(--ink);background:var(--c);border-radius:999px;padding:1px 7px;vertical-align:2px;white-space:nowrap}
 .jbp{font-size:11px;font-weight:700;color:var(--c);border:1px solid var(--rule);border-radius:999px;padding:2px 8px;white-space:nowrap;margin-top:4px}
 @media(prefers-reduced-motion:reduce){.jb-pulse{animation:none}}
+
+/* 現場の考え方(12の見出し。押すと書いてある場所へ) */
+.kg-pre{font-size:14px;line-height:1.65;background:var(--panel);border:1px solid var(--rule);border-left:3px solid var(--amber);border-radius:10px;padding:8px 12px}
+.kg-pre b{font-family:var(--f-led);font-weight:400;color:var(--amber);font-size:12px;letter-spacing:.08em;margin-right:8px}
+.kg{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.kg li{min-width:0}
+.kg a{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:start;align-content:start;min-height:64px;height:100%;text-decoration:none;color:var(--text);background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--rule);border-left:3px solid var(--c,var(--lotus));border-radius:12px;padding:10px 12px}
+.kg a:hover,.kg a:focus-visible{box-shadow:0 0 0 1px var(--c,var(--lotus)),0 0 18px -8px var(--c,var(--lotus))}
+.kg .n{grid-row:1/3;font-family:var(--f-led);font-size:20px;line-height:1.15;color:var(--c,var(--lotus));letter-spacing:.04em}
+.kg .t{font-weight:700;font-size:15px;line-height:1.45}
+.kg .to{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+.kg .to::after{content:" →"}
+.kg .c-l{--c:var(--lotus)}.kg .c-c{--c:var(--cyan)}.kg .c-v{--c:var(--vio)}.kg .c-a{--c:var(--amber)}
+@media (min-width:360px){.kg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:720px){.kg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:980px){.kg{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -253,6 +269,26 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
   <a class="box c-g" href="kimari.html"><span class="tag">決まり</span><h3>現場の決まり</h3><p>遅れ・破損・異常の時、報告の宛先、守秘、持ち物。7枚の札で引く。</p><span class="btn ghost">開く</span></a>
   <a class="box c-v" href="ugoki.html"><span class="tag">動き</span><h3>動きのマニュアル</h3><p>作業スタッフ・倉庫・チーフの動き方と、写真で覚える現場の細かい所。</p><span class="btn ghost">開く</span></a>
   <a class="box c-a wide" href="kizai.html"><span class="tag">機材</span><h3>機材マニュアル</h3><p>機材ごとの仕様・つなぎ方・注意。</p><span class="btn ghost">開く</span></a>
+</section>
+
+<section class="sec" id="kangae">
+  <h2><i>考</i>現場の考え方</h2>
+  <p class="mut">迷った時の基本を12に分けました。押すと、そのことが書いてある場所が開きます(右下の字が飛び先のページ)。</p>
+  <p class="kg-pre"><b>前提</b>やり方は、現場・その日のチーフ・元請で変わる時がある。安全がいちばんなのは、どの現場でも同じ。危ないと思ったら、声を出して作業を止め、チーフに知らせる。体調が悪い時も、がまんせずに作業を止めて、すぐチーフに言う。指示が食い違ったら、その作業だけ止めて、その日のチーフに確かめる(自分で決めない)。</p>
+  <ol class="kg">
+    <li><a class="c-v" href="ugoki.html#base"><span class="n">01</span><span class="t">いちばん大事な事</span><span class="to">動き</span></a></li>
+    <li><a class="c-v" href="ugoki.html#st1"><span class="n">02</span><span class="t">現場に着いたら</span><span class="to">動き</span></a></li>
+    <li><a class="c-v" href="ugoki.html#sakiyomi"><span class="n">03</span><span class="t">先読み・先回り</span><span class="to">動き</span></a></li>
+    <li><a class="c-l" href="tachimawari.html#b-chief-normal"><span class="n">04</span><span class="t">報告・チーフとのやり取り</span><span class="to">立ち回り</span></a></li>
+    <li><a class="c-a" href="kata.html#t-kuichigai"><span class="n">05</span><span class="t">指示や頼みがぶつかった時</span><span class="to">型</span></a></li>
+    <li><a class="c-l" href="tachimawari.html#b-client-normal"><span class="n">06</span><span class="t">クライアント・元請の前で</span><span class="to">立ち回り</span></a></li>
+    <li><a class="c-v" href="ugoki.html#staff"><span class="n">07</span><span class="t">現場の流れ</span><span class="to">動き</span></a></li>
+    <li><a class="c-v" href="ugoki.html#ware"><span class="n">08</span><span class="t">倉庫</span><span class="to">動き</span></a></li>
+    <li><a class="c-c" href="gijutsu.html#dan"><span class="n">09</span><span class="t">技術</span><span class="to">技術</span></a></li>
+    <li><a class="c-a" href="kata.html#t-miss"><span class="n">10</span><span class="t">ミス・クレーム</span><span class="to">型</span></a></li>
+    <li><a class="c-l" href="tachimawari.html#first"><span class="n">11</span><span class="t">見た目・言葉</span><span class="to">立ち回り</span></a></li>
+    <li><a class="c-l" href="tachimawari.html#b-souko-normal"><span class="n">12</span><span class="t">仲間・後輩への教え方</span><span class="to">立ち回り</span></a></li>
+  </ol>
 </section>
 
 <section class="sec" id="junban">
