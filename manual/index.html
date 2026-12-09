@@ -255,6 +255,9 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 
 /* M-05 12/9 19時:役ごとの覚える順番の各行の右の札(.jbp「動き」「型」など)11px→13px。カードの飛び先の札(.kg .to 13px)とそろえた。根拠:PMC9376262(2020 の文献レビュー)スマホで調べ物 14px・Health Literacy Online 16px 以上 */
 .jbp{font-size:13px}
+
+/* M-05 12/10 1時:役ごとの覚える順番の各行の左の丸(.jbk=「できた」を付けるボタン)の枠 #2e2747(背景との差 1.3:1)→#706890(3.6:1)。押せる部品の枠は背景と 3:1 以上(WCAG 2.2 1.4.11 https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast)。次の行(.nx)・できた(.done)・指を乗せた時は今までどおり */
+.jbi:not(.done):not(.nx) .jbk:not(:hover){border-color:#706890}
 </style>
 </head>
 <body>
