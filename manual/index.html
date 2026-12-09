@@ -246,6 +246,9 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 @media (min-width:360px){.kg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:720px){.kg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:980px){.kg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* M-05 12/9 13時:入口の各段の上の説明(p.mut)13px→14.5px・行高1.6(根拠:Health Literacy Online 16px以上・行高130〜150%)。折り返しは文節で(word-break:auto-phrase) */
+.mut{font-size:14.5px;line-height:1.6;text-wrap:pretty;word-break:auto-phrase}
 </style>
 </head>
 <body>
