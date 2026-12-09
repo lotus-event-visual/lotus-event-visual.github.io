@@ -474,6 +474,42 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .fn:not(.fj-js) .fn-stack{opacity:.28}
 .fn .fj-steps li:last-child span{color:var(--sub)}
 @media (prefers-reduced-motion:reduce){.fj-js.fn .fn-it{transition:none}.fj-js.fn [data-k]:not(.on) .fn-it{transform:none}}
+/* 図:現場準備の流れ(M-06 続き、12/9 22時。倉庫の業務4。fig-ng の .fj の枠・段の並びをそのまま使う。文は同じ段の key・チェック・先輩の日報の言葉だけ) */
+.fq .fq-gr{stroke:var(--line);stroke-width:2}
+.fq .fq-bd{fill:#fff;stroke:var(--ink);stroke-width:1.5}.fq .fq-clip{fill:var(--sub)}
+.fq .fq-ln{stroke:var(--sub);stroke-width:2.2;stroke-linecap:round}
+.fq .fq-ck{fill:none;stroke:#30a46c;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.fq .fq-hl{fill:none;stroke:var(--tape);stroke-width:3;opacity:0}
+.fq .cur .fq-hl{opacity:1}
+.fq .fq-chip{fill:var(--tape)}.fq .fq-ct{font:800 13px/1 var(--f-body);fill:var(--tape-ink);text-anchor:middle}
+.fq .fq-coil{fill:none;stroke:var(--ink);stroke-width:2.4}
+.fq .fq-tape{fill:var(--tape)}.fq .fq-tt{font:800 10px/1 var(--f-body);fill:var(--tape-ink);text-anchor:middle}.fq .fq-tt.b{font-size:12.5px}
+.fq .fq-cal rect{fill:#fff;stroke:var(--ink);stroke-width:1.5}.fq .fq-cal .fq-calh{fill:#d93a2b;stroke:#d93a2b}.fq .fq-cn{font:800 12px/1 var(--f-body);fill:#1c1f24;text-anchor:middle}
+.fq .fq-pr{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}.fq .fq-pt{font:700 11.5px/1 var(--f-body);fill:var(--ink);text-anchor:middle}.fq .fq-pt.s{font-size:10.5px}
+.fq .fq-ar{stroke:var(--tape);stroke-width:3;stroke-dasharray:7 5;fill:none}.fq .fq-arh{fill:var(--tape)}
+.fq .fq-tile rect{fill:#1c1f24;stroke:var(--ink);stroke-width:1.5}.fq .fq-tile path{stroke:#4a515c;stroke-width:1}
+.fq .fq-lb{font:700 12px/1 var(--f-body);fill:var(--sub);text-anchor:middle}
+.fq .fq-led>rect:first-child{fill:#1c1f24;stroke:var(--ink);stroke-width:1.5}
+.fq .fq-mon>rect:first-child{fill:#1c1f24;stroke:var(--ink);stroke-width:1.5}.fq .fq-mon path{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.fq .b1{fill:#e9e9e9}.fq .b2{fill:#e6d81e}.fq .b3{fill:#1fc8d6}.fq .b4{fill:#2fb24a}.fq .b5{fill:#c43bbd}.fq .b6{fill:#d93a2b}.fq .b7{fill:#2f4fd6}
+.fq .fq-cb{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.fq .fq-ok circle{fill:#30a46c}.fq .fq-ok path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.fq .fq-case{fill:var(--panel);stroke:var(--ink);stroke-width:2}.fq .fq-lid{stroke:var(--ink);stroke-width:1.5}
+.fq .fq-box{fill:#fff;stroke:var(--ink);stroke-width:1.3}.fq .fq-no{font:800 11px/1 var(--f-mono);fill:#1c1f24;text-anchor:middle}
+.fq .fq-bub{fill:#fff;stroke:var(--ink);stroke-width:1.5}.fq .fq-q{font:800 26px/1 var(--f-body);fill:#1c1f24;text-anchor:middle}
+.fq .fq-pp circle,.fq .fq-pp path{fill:var(--sub)}
+.fq .fq-tx{font:700 14px/1 var(--f-body);fill:var(--ink);text-anchor:middle}.fq .fq-tx.s{font-size:13px}
+.fj-js.fq [data-k]{opacity:0;transition:opacity .35s ease}
+.fj-js.fq [data-k].on{opacity:1}
+.fj-js.fq .fq-st{transition:opacity .35s ease}
+.fj-js.fq [data-k].on:not(.cur) .fq-st{opacity:.35}
+.fj-js.fq .fq-it{transition:transform .45s ease}
+.fj-js.fq [data-k]:not(.on) .fq-it{transform:translateY(-40px)}
+.fj-js.fq .fq-m{opacity:0;transition:opacity .3s ease}
+.fj-js.fq .cur .fq-m{opacity:1}
+.fq:not(.fj-js) svg [data-k] .fq-m{display:none}
+.fq:not(.fj-js) .fq-st{opacity:.35}
+@media (prefers-reduced-motion:reduce){.fj-js.fq .fq-it{transition:none}.fj-js.fq [data-k]:not(.on) .fq-it{transform:none}}
 </style>
 
 <div class="wrap">
@@ -1434,6 +1470,95 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <p class="key">ピックリストで照合し、現場で出す順に詰める。必要なら仮組みして映るか確かめる。</p>
     <a class="phl" href="#ph-p14" data-photo><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>写真で見る（配線図の読み方）</a>
     <aside class="np" aria-label="先輩の日報から"><p class="np-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 7l3 3" stroke="currentColor" stroke-width="2"/></svg>先輩の日報から</p><p class="np-s">現場の日報に、先輩が書いた気づき</p><ul class="np-l"><li>準備であいまいな所は、そのまま進めない。そのつど確かめて、二度手間をなくす。</li><li>仮組みは、パソコンとプロセッサーだけで終わらせない。現場を想定して、スケーラーやモニターまでつないで確かめる。</li><li>信号がどこから来てどこへ行くか、配線の流れを分かっておくと、入力と出力の差し間違いが減る。</li><li>甘刺し（コネクタが奥まで入っていない状態）がないか、念入りに確かめる。</li><li>バミリは、現場で誰が見ても分かるように貼る。</li><li>同じ日にほかの現場の準備もある時は、場所や機材が重なる所を声をかけ合って譲り合う。</li></ul></aside>
+    <figure class="fj fq" id="wt4-jb" aria-labelledby="fq-t">
+  <div class="fj-h"><span class="fj-t" id="fq-t">図で見る｜現場準備の流れ</span><span class="fj-c" aria-hidden="true">1 / 6</span><button type="button" class="fj-play">▶ 動きで見る</button></div>
+  <div class="fj-b">
+  <svg viewBox="0 0 320 236" role="img" aria-label="現場準備の流れの図。ピックリストで出して数・付属品・型番を照合する、ケーブルを巻き直して行先ラベルとバミリを付ける、プロセッサーの設定は前日までに済ませ予備タイルにも先にデータを送る、必要な機材は仮組みしてモニターまでつないで映るか確かめる、現場で出す順にケースへ詰める、あいまいな所はそのつど確かめて違いは本番前に全員へ伝える、の6つ">
+    <line class="fq-gr" x1="6" y1="224" x2="314" y2="224"/>
+    <g data-k="1"><g class="fq-st">
+      <rect class="fq-bd" x="12" y="150" width="46" height="66" rx="3"/><rect class="fq-clip" x="27" y="145" width="16" height="9" rx="2"/>
+      <path class="fq-ln" d="M31 168 H52 M31 183 H52 M31 198 H52"/>
+      <path class="fq-ck" d="M17 167 l4 4 l6 -8 M17 182 l4 4 l6 -8 M17 197 l4 4 l6 -8"/>
+      <rect class="fq-hl" x="8" y="141" width="54" height="79" rx="4"/></g>
+      <g class="fq-m">
+        <rect class="fq-chip" x="74" y="96" width="40" height="26" rx="13"/><text class="fq-ct" x="94" y="113.5">数</text>
+        <rect class="fq-chip" x="124" y="96" width="62" height="26" rx="13"/><text class="fq-ct" x="155" y="113.5">付属品</text>
+        <rect class="fq-chip" x="196" y="96" width="50" height="26" rx="13"/><text class="fq-ct" x="221" y="113.5">型番</text>
+        <text class="fq-tx" x="160" y="36">ピックリストで出して、照合</text><text class="fq-tx s" x="160" y="60">出す前のミスが多いのはこの3つ</text></g></g>
+    <g data-k="2"><g class="fq-st">
+      <ellipse class="fq-coil" cx="100" cy="202" rx="22" ry="15"/><ellipse class="fq-coil" cx="100" cy="202" rx="14.5" ry="9.5"/><ellipse class="fq-coil" cx="100" cy="202" rx="7" ry="4.5"/>
+      <rect class="fq-tape" x="114" y="182" width="34" height="15" rx="2"/><text class="fq-tt" x="131" y="193">上手</text>
+      <rect class="fq-hl" x="74" y="176" width="78" height="46" rx="4"/></g>
+      <g class="fq-m">
+        <rect class="fq-tape" x="76" y="98" width="46" height="22" rx="2"/><text class="fq-tt b" x="99" y="113.5">下手</text>
+        <rect class="fq-tape" x="130" y="98" width="62" height="22" rx="2"/><text class="fq-tt b" x="161" y="113.5">センター</text>
+        <rect class="fq-tape" x="200" y="98" width="46" height="22" rx="2"/><text class="fq-tt b" x="223" y="113.5">上手</text>
+        <text class="fq-tx" x="160" y="36">巻き直して、行先とバミリ</text><text class="fq-tx s" x="160" y="60">誰が見ても分かるように</text></g></g>
+    <g data-k="3"><g class="fq-m">
+      <g class="fq-cal"><rect x="40" y="92" width="38" height="36" rx="3"/><rect class="fq-calh" x="40" y="92" width="38" height="10" rx="3"/><text class="fq-cn" x="59" y="121">前日</text></g>
+      <rect class="fq-pr" x="90" y="98" width="88" height="26" rx="3"/><text class="fq-pt" x="134" y="115.5">プロセッサー</text>
+      <path class="fq-ar" d="M184 111 H210"/><path class="fq-arh" d="M208 105 L220 111 L208 117 Z"/>
+      <g class="fq-tile"><rect x="226" y="90" width="42" height="42" rx="2"/><path d="M226 104 H268 M226 118 H268 M240 90 V132 M254 90 V132"/></g>
+      <text class="fq-lb" x="247" y="148">予備にも</text>
+      <text class="fq-tx" x="160" y="36">設定は前日まで・予備にもデータ</text><text class="fq-tx s" x="160" y="60">2台以上なら同期も倉庫で</text></g></g>
+    <g data-k="4"><g class="fq-m">
+      <g class="fq-led"><rect x="52" y="84" width="84" height="52" rx="2"/>
+        <rect class="b1" x="55" y="87" width="11" height="46"/><rect class="b2" x="66" y="87" width="11" height="46"/><rect class="b3" x="77" y="87" width="11" height="46"/><rect class="b4" x="88" y="87" width="11" height="46"/><rect class="b5" x="99" y="87" width="11" height="46"/><rect class="b6" x="110" y="87" width="11" height="46"/><rect class="b7" x="121" y="87" width="12" height="46"/></g>
+      <g class="fq-mon"><rect x="208" y="96" width="54" height="34" rx="2"/><rect class="b1" x="211" y="99" width="7" height="28"/><rect class="b2" x="218" y="99" width="7" height="28"/><rect class="b3" x="225" y="99" width="7" height="28"/><rect class="b4" x="232" y="99" width="7" height="28"/><rect class="b5" x="239" y="99" width="7" height="28"/><rect class="b6" x="246" y="99" width="7" height="28"/><rect class="b7" x="253" y="99" width="6" height="28"/><path d="M235 130 V136 M225 138 H245"/></g>
+      <path class="fq-cb" d="M140 146 C140 140 114 142 114 136 M182 146 C182 136 214 138 214 130"/>
+      <rect class="fq-pr" x="124" y="146" width="72" height="20" rx="3"/><text class="fq-pt s" x="160" y="159.5">プロセッサー</text>
+      <g class="fq-ok"><circle cx="292" cy="92" r="12"/><path d="M286 92 l4 4 l8 -9"/></g>
+      <text class="fq-lb" x="88" y="152">LED</text><text class="fq-lb" x="242" y="154">モニターまで</text>
+      <text class="fq-tx" x="160" y="36">必要な機材は仮組みして確かめる</text><text class="fq-tx s" x="160" y="60">映るか・甘刺しがないか念入りに</text></g></g>
+    <g data-k="5"><g class="fq-st">
+      <rect class="fq-case" x="236" y="150" width="74" height="72" rx="4"/><path class="fq-lid" d="M236 158 H310"/>
+      <g class="fq-it">
+        <rect class="fq-box" x="244" y="162" width="58" height="16" rx="2"/><text class="fq-no" x="254" y="174">1</text>
+        <rect class="fq-box" x="244" y="181" width="58" height="16" rx="2"/><text class="fq-no" x="254" y="193">2</text>
+        <rect class="fq-box" x="244" y="200" width="58" height="16" rx="2"/><text class="fq-no" x="254" y="212">3</text></g>
+      <rect class="fq-hl" x="232" y="146" width="82" height="76" rx="5"/></g>
+      <g class="fq-m"><text class="fq-tx" x="160" y="36">現場で出す順に詰める</text><text class="fq-tx s" x="160" y="60">図の番号＝現場で出す順</text></g></g>
+    <g data-k="6"><g class="fq-m">
+      <path class="fq-bub" d="M84 86 H140 Q146 86 146 92 V118 Q146 124 140 124 H104 L94 132 L96 124 H84 Q78 124 78 118 V92 Q78 86 84 86 Z"/><text class="fq-q" x="112" y="116">？</text>
+      <path class="fq-ar" d="M156 106 H182"/><path class="fq-arh" d="M180 100 L192 106 L180 112 Z"/>
+      <g class="fq-pp"><circle cx="210" cy="96" r="7"/><path d="M200 124 Q200 106 210 106 Q220 106 220 124 Z"/><circle cx="234" cy="96" r="7"/><path d="M224 124 Q224 106 234 106 Q244 106 244 124 Z"/><circle cx="258" cy="96" r="7"/><path d="M248 124 Q248 106 258 106 Q268 106 268 124 Z"/></g>
+      <g class="fq-ok"><circle cx="146" cy="88" r="9"/><path d="M141.5 88 l3 3 l6 -7"/></g><text class="fq-lb" x="112" y="148">確かめる</text><text class="fq-lb" x="234" y="142">全員へ</text>
+      <text class="fq-tx" x="160" y="36">あいまいな所は、そのつど確かめる</text><text class="fq-tx s" x="160" y="60">違いは本番前に全員へ伝える</text></g></g>
+  </svg>
+  <ol class="fj-steps">
+    <li><button type="button"><i>1</i><span><b>ピックリストで出して、照合する</b>本体・付属品・ケーブルの数と型番を照合する（出す前のミスが多いのは、数・付属品・型番）。足りない物・押さえていない物（信号ケーブル・金具類を含む）は提案する</span></button></li>
+    <li><button type="button"><i>2</i><span><b>ケーブルを巻き直し、行先ラベルとバミリ</b>上手・下手・センターでバミリが違う。バミリは現場で誰が見ても分かるように貼る。使う長さは、持ち出す前に確かめる</span></button></li>
+    <li><button type="button"><i>3</i><span><b>設定は前日までに、予備タイルにもデータ</b>プロセッサーの設定は前日までに済ませる。2台以上使う時は、同期するかも倉庫で確かめる。予備タイルにも先にデータを送る。前の現場と制御のしかたが変わる時は送り直す</span></button></li>
+    <li><button type="button"><i>4</i><span><b>必要な機材は仮組みして、映るか確かめる</b>パソコンとプロセッサーだけで終わらせず、現場を想定してスケーラーやモニターまでつなぐ。甘刺し（コネクタが奥まで入っていない状態）がないか念入りに。ドット不良も倉庫で先にチェック</span></button></li>
+    <li><button type="button"><i>5</i><span><b>現場で出す順に詰める</b>現場で出す順を考えてケースに詰める。ターンバックルは、持って行く前に長さをそろえておく</span></button></li>
+    <li><button type="button"><i>6</i><span><b>あいまいな所は、そのつど確かめる</b>準備のどの段でも、あいまいな所はそのまま進めない。確かめて、二度手間をなくす。仮組みで見つけた違い（磁石がぶつかるなど）は、本番前に全員へ伝える</span></button></li>
+  </ol>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wt4-jb');if(!f||!f.querySelectorAll)return;
+  f.classList.add('fj-js');
+  var gs=[].slice.call(f.querySelectorAll('svg [data-k]')),
+      bs=[].slice.call(f.querySelectorAll('.fj-steps button')),cnt=f.querySelector('.fj-c'),play=f.querySelector('.fj-play'),
+      N=bs.length,s=1,tm=null,touched=false,
+      calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function set(n){s=n;
+    gs.forEach(function(g){var k=+g.getAttribute('data-k');g.classList.toggle('on',k<=n);g.classList.toggle('cur',k===n)});
+    bs.forEach(function(b,i){var k=i+1;b.classList.toggle('done',k<n);if(k===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+    cnt.textContent=n+' / '+N}
+  function stop(t){if(tm){clearInterval(tm);tm=null}play.textContent=t||'▶ 動きで見る'}
+  function run(){stop();set(1);play.textContent='■ 止める';
+    tm=setInterval(function(){if(s>=N){stop('▶ もう一度');return}set(s+1)},2200)}
+  play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
+  bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
+  set(1);
+  if(!calm&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();if(!touched)run()}})},{threshold:.45});
+    io.observe(f.querySelector('svg'));
+  }
+})();
+</script>
     <details class="more"><summary>くわしく<span>チェック 15</span></summary>
     <ul class="chk">
       <li><input type="checkbox" id="w4a"><label for="w4a">ピックリストで出庫し、本体・付属品・ケーブルの数と型番を照合する（出す前のミスが多いのは、数・付属品・型番）</label></li>
