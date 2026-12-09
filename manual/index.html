@@ -219,7 +219,6 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 .jbi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:9px 0;border-top:1px solid var(--rule)}
 .jbk{width:34px;height:34px;flex:none;border-radius:50%;border:2px solid var(--rule);background:transparent;color:transparent;display:grid;place-items:center;cursor:pointer;padding:0;margin-top:1px}
 .jbk svg{width:18px;height:18px}
-.jbk:hover{border-color:var(--c)}
 .jbi.done .jbk{background:var(--ready);border-color:var(--ready);color:var(--ink)}
 .jbi.nx .jbk{border-color:var(--c)}
 .jbt{text-decoration:none;color:var(--text);min-width:0;display:block}
@@ -257,7 +256,10 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 .jbp{font-size:13px}
 
 /* M-05 12/10 1時:役ごとの覚える順番の各行の左の丸(.jbk=「できた」を付けるボタン)の枠 #2e2747(背景との差 1.3:1)→#706890(3.6:1)。押せる部品の枠は背景と 3:1 以上(WCAG 2.2 1.4.11 https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast)。次の行(.nx)・できた(.done)・指を乗せた時は今までどおり */
-.jbi:not(.done):not(.nx) .jbk:not(:hover){border-color:#706890}
+.jbi:not(.done):not(.nx) .jbk{border-color:#706890}
+
+/* M-05 12/10 4時:スマホで丸を押した後に「指を乗せた時」の色が残り、外した直後の丸が役の色のままに見える(前からの動き)→ 指を乗せた時の色はマウスなど乗せられる端末だけ(@media (hover:hover))。根拠:MDN hover https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/hover ・CSS-Tricks https://css-tricks.com/solving-sticky-hover-states-with-media-hover-hover/ */
+@media (hover:hover){.jbi:not(.done) .jbk:hover{border-color:var(--c)}}
 </style>
 </head>
 <body>

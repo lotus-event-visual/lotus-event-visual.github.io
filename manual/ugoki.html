@@ -510,6 +510,35 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .fq:not(.fj-js) svg [data-k] .fq-m{display:none}
 .fq:not(.fj-js) .fq-st{opacity:.35}
 @media (prefers-reduced-motion:reduce){.fj-js.fq .fq-it{transition:none}.fj-js.fq [data-k]:not(.on) .fq-it{transform:none}}
+/* 図:八の字巻き(M-06 続き、12/10 4時。撤去 st8。fig-jiritsu の .fj の枠・段の並びをそのまま使う。文の元と根拠は順番表 M-06 の 12/10 4 時の行) */
+.fh{--fh-j:var(--acc);--fh-g:#e0702b}
+.fh .fh-cb{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.fh .fh-plug{fill:var(--ink)}.fh .fh-pin{stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
+.fh .fh-hand{fill:var(--panel);stroke:var(--ink);stroke-width:1.8}
+.fh .fh-lb{font:700 13px/1 var(--f-body);fill:var(--sub);text-anchor:middle}
+.fh .fh-lp{fill:none;stroke-width:3.2}
+.fh .fh-lp.fh-j{stroke:var(--fh-j)}.fh .fh-lp.fh-g{stroke:var(--fh-g)}
+.fh .fh-ar{fill:none;stroke-width:3;stroke-dasharray:7 5;stroke-linecap:round}
+.fh .fh-ar.fh-j,.fh .fh-tw.fh-j{stroke:var(--fh-j)}.fh .fh-ar.fh-g,.fh .fh-tw.fh-g{stroke:var(--fh-g)}
+.fh .fh-tw{fill:none;stroke-width:3;stroke-linecap:round}
+.fh .fh-ah.fh-j{fill:var(--fh-j)}.fh .fh-ah.fh-g{fill:var(--fh-g)}
+.fh .fh-chip.fh-j{fill:var(--fh-j)}.fh .fh-chip.fh-g{fill:var(--fh-g)}
+.fh .fh-ct{font:800 13px/1 var(--f-body);fill:#fff;text-anchor:middle}
+.fh .fh-hl{fill:none;stroke:var(--tape);stroke-width:3}
+.fh .fh-dim{fill:none;stroke:var(--tape);stroke-width:2.5}
+.fh .fh-sm{font:700 13px/1 var(--f-body);fill:var(--ink)}
+.fh .fh-st{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.fh .fh-ok{fill:var(--good)}.fh .fh-okm{fill:none;stroke:var(--panel);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.fh .fh-tx{font:700 14px/1 var(--f-body);fill:var(--ink);text-anchor:middle}.fh .fh-tx.s{font-size:13px}
+.fh .fj-steps li:last-child span{color:var(--sub)}
+.fh .fj-safe.fh-note{background:var(--acc-soft);color:var(--ink)}
+.fh .fj-safe.fh-note b{color:var(--acc)}
+.fj-js.fh [data-k] .fh-lp{opacity:0;transition:opacity .35s ease}
+.fj-js.fh [data-k].on .fh-lp{opacity:1}
+.fj-js.fh .fh-m{opacity:0;transition:opacity .3s ease}
+.fj-js.fh .cur .fh-m{opacity:1}
+.fh:not(.fj-js) svg [data-k] .fh-m{display:none}
+@media (prefers-reduced-motion:reduce){.fj-js.fh [data-k] .fh-lp,.fj-js.fh .fh-m{transition:none}}
 </style>
 
 <div class="wrap">
@@ -1074,7 +1103,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <div class="when">撤去</div>
     <h3>撤去・片付け</h3>
     <p class="key">動かす前に「動かします」。最後は工具・金具の置き忘れと、周りの掃除。</p><div class="kref"><span>そのままやる型</span><a href="kata.html#t-tekkyo">撤去の終わりに</a><a href="kata.html#t-koekake">渡す・動かす・光らせる</a></div>
-    <a class="phl" href="#ph-tekkyo" data-photo><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>写真で見る（自立のばらし順）</a> <a class="phl" href="#st11-hazusu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4v16M16 4v16" fill="none" stroke="currentColor" stroke-width="2"/></svg>図で見る（吊りタイルを外す時）</a>
+    <a class="phl" href="#ph-tekkyo" data-photo><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>写真で見る（自立のばらし順）</a> <a class="phl" href="#st11-hazusu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4v16M16 4v16" fill="none" stroke="currentColor" stroke-width="2"/></svg>図で見る（吊りタイルを外す時）</a> <a class="phl" href="#st8-hachi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4v16M16 4v16" fill="none" stroke="currentColor" stroke-width="2"/></svg>図で見る（八の字巻き）</a>
     <figure class="fj ft" id="ft-tekkyo" aria-labelledby="ft-t">
   <div class="fj-h"><span class="fj-t" id="ft-t">図で見る｜撤去の流れ</span><span class="fj-c" aria-hidden="true">1 / 7</span><button type="button" class="fj-play">▶ 動きで見る</button></div>
   <div class="fj-b">
@@ -1146,6 +1175,73 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
 })();
 </script>
     <aside class="np" aria-label="先輩の日報から"><p class="np-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 7l3 3" stroke="currentColor" stroke-width="2"/></svg>先輩の日報から</p><p class="np-s">現場の日報に、先輩が書いた気づき</p><ul class="np-l"><li>他セクションのじゃまになりそうな渡りのケーブルなどは、責任者の指示が出たら早めに撤去する。順番は班で決めた通りに。</li><li>雨養生をしたタイルと普通のタイルを取り違えない。ばらしの時も、雨養生が要る所に気を配る。</li><li>どこの物か分からなくなる前に梱包する。倉庫で片付けやすいよう、ばらしの時からきれいに入れる。</li></ul></aside>
+    <figure class="fj fh" id="st8-hachi" aria-labelledby="fh-t">
+  <div class="fj-h"><span class="fj-t" id="fh-t">図で見る｜八の字巻き</span><span class="fj-c" aria-hidden="true">1 / 5</span><button type="button" class="fj-play">▶ 動きで見る</button></div>
+  <div class="fj-b">
+  <svg viewBox="0 0 320 236" role="img" aria-label="八の字巻きの図。左手でケーブルの端を持ち、右手で輪を作って左手へ渡す。1回目はそのまま輪を作る順巻き、2回目は右手の向きを逆にして輪を作る逆巻き。順と逆を交互にくり返し、輪の大きさをそろえる。交互に巻くと、ほどく時に絡みにくい、の5つ">
+    <path class="fh-cb" d="M100 97 C140 90 178 103 201 116"/>
+    <path class="fh-cb" d="M227 116 C252 108 272 92 312 88"/>
+    <rect class="fh-plug" x="70" y="64" width="16" height="20" rx="2"/><path class="fh-pin" d="M75 64 V58 M81 64 V58"/>
+    <rect class="fh-hand" x="56" y="82" width="44" height="30" rx="11"/><text class="fh-lb" x="40" y="101">左手</text>
+    <circle class="fh-hand" cx="214" cy="120" r="13"/><text class="fh-lb" x="230" y="168">右手</text>
+    <g data-k="1"><g class="fh-m">
+      <circle class="fh-hl" cx="78" cy="72" r="17"/>
+      <text class="fh-tx" x="160" y="30">端を左手で持つ</text><text class="fh-tx s" x="160" y="52">右手でケーブルを軽くつまむ</text></g></g>
+    <g data-k="2"><ellipse class="fh-lp fh-j" cx="76" cy="158" rx="27" ry="46"/>
+      <g class="fh-m">
+      <path class="fh-ar fh-j" d="M206 130 C192 196 120 214 104 150"/><path class="fh-ah fh-j" d="M98 158 L101 144 L111 152 Z"/>
+      <rect class="fh-chip fh-j" x="136" y="176" width="40" height="22" rx="11"/><text class="fh-ct" x="156" y="191.5">順</text>
+      <text class="fh-tx" x="160" y="30">順巻き：そのまま輪を作る</text><text class="fh-tx s" x="160" y="52">右手を左手に近づけて渡す</text></g></g>
+    <g data-k="3"><ellipse class="fh-lp fh-g" cx="80" cy="158" rx="27" ry="46"/>
+      <g class="fh-m">
+      <path class="fh-ar fh-g" d="M206 130 C192 196 120 214 104 150"/><path class="fh-ah fh-g" d="M98 158 L101 144 L111 152 Z"/>
+      <path class="fh-tw fh-g" d="M232 108 A22 22 0 1 0 228 136"/><path class="fh-ah fh-g" d="M234 140 L223 141 L227 131 Z"/>
+      <rect class="fh-chip fh-g" x="136" y="176" width="40" height="22" rx="11"/><text class="fh-ct" x="156" y="191.5">逆</text>
+      <text class="fh-tx" x="160" y="30">逆巻き：右手の向きを逆に</text><text class="fh-tx s" x="160" y="52">親指を自分の胸に向けるように</text></g></g>
+    <g data-k="4"><ellipse class="fh-lp fh-j" cx="84" cy="158" rx="27" ry="46"/><ellipse class="fh-lp fh-g" cx="88" cy="158" rx="27" ry="46"/>
+      <g class="fh-m">
+      <path class="fh-dim" d="M124 112 V204 M119 112 H129 M119 204 H129"/>
+      <text class="fh-sm" x="134" y="155">同じ</text><text class="fh-sm" x="134" y="171">大きさ</text>
+      <text class="fh-tx" x="160" y="30">順・逆を交互にくり返す</text><text class="fh-tx s" x="160" y="52">輪の大きさをそろえる・ねじらない</text></g></g>
+    <g data-k="5"><g class="fh-m">
+      <path class="fh-st" d="M150 216 H292"/><rect class="fh-plug" x="292" y="209" width="16" height="14" rx="2"/>
+      <circle class="fh-ok" cx="276" cy="196" r="11"/><path class="fh-okm" d="M270 196 L274.5 200.5 L282 192"/>
+      <text class="fh-tx" x="160" y="30">ほどく時に絡みにくい</text><text class="fh-tx s" x="160" y="52">交互に巻いてあるから</text></g></g>
+  </svg>
+  <ol class="fj-steps">
+    <li><button type="button"><i>1</i><span><b>端を左手で持つ</b>左手でケーブルの端（コネクタの所）を持ち、右手でケーブルを軽くつまむ</span></button></li>
+    <li><button type="button"><i>2</i><span><b>順巻き：そのまま輪を作る</b>右手でそのまま輪を作り、右手を左手に近づけて渡す</span></button></li>
+    <li><button type="button"><i>3</i><span><b>逆巻き：右手の向きを逆にして輪を作る</b>右手の持ち方を逆向きにし、親指を自分の胸に向けるようにして輪を作る。できた輪を左手で受ける</span></button></li>
+    <li><button type="button"><i>4</i><span><b>順・逆を交互にくり返す</b>最後まで交互に。輪の大きさ（長さ）をそろえて、ねじらない</span></button></li>
+    <li><button type="button"><i>5</i><span><b>ほどく時に絡みにくい</b>交互に巻くと、ほどく時に絡みにくい。巻き方は倉庫で先輩に一度見せてもらい、同じ大きさの輪で練習する</span></button></li>
+  </ol>
+  </div>
+  <p class="fj-safe fh-note"><b>ここは別</b>動く装置に仕込むケーブルは、順巻きでまとめる指示が出ることがある。巻き方は自分で決めず、責任者の指示どおりに。</p>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('st8-hachi');if(!f||!f.querySelectorAll)return;
+  f.classList.add('fj-js');
+  var gs=[].slice.call(f.querySelectorAll('svg [data-k]')),
+      bs=[].slice.call(f.querySelectorAll('.fj-steps button')),cnt=f.querySelector('.fj-c'),play=f.querySelector('.fj-play'),
+      N=bs.length,s=1,tm=null,touched=false,
+      calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function set(n){s=n;
+    gs.forEach(function(g){var k=+g.getAttribute('data-k');g.classList.toggle('on',k<=n);g.classList.toggle('cur',k===n)});
+    bs.forEach(function(b,i){var k=i+1;b.classList.toggle('done',k<n);if(k===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+    cnt.textContent=n+' / '+N}
+  function stop(t){if(tm){clearInterval(tm);tm=null}play.textContent=t||'▶ 動きで見る'}
+  function run(){stop();set(1);play.textContent='■ 止める';
+    tm=setInterval(function(){if(s>=N){stop('▶ もう一度');return}set(s+1)},2400)}
+  play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
+  bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
+  set(1);
+  if(!calm&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();if(!touched)run()}})},{threshold:.45});
+    io.observe(f.querySelector('svg'));
+  }
+})();
+</script>
     <details class="more"><summary>くわしく<span>チェック 20</span></summary>
     <ul class="chk">
       <li><input type="checkbox" id="s10a"><label for="s10a">撤去中にケースを動かす前、「動かします」と声をかけ、通路が空くタイミングを見る</label></li>
