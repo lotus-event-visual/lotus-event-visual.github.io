@@ -441,7 +441,40 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .fk:not(.fj-js) .fk-hl{opacity:0}
 @media (prefers-reduced-motion:reduce){.fj-js.fk .fk-it{transition:none}.fj-js.fk [data-k]:not(.on) .fk-it{transform:none}}
 .np{margin:20px 0 6px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:0 12px 6px}.np-h{display:inline-flex;align-items:center;gap:6px;position:relative;top:-11px;margin:0 0 -8px -4px;padding:4px 12px 4px 9px;background:var(--tape);color:var(--tape-ink);font-weight:700;font-size:13.5px;line-height:1.4;border-radius:2px;transform:rotate(-1.5deg);box-shadow:0 1px 2px rgba(0,0,0,.12)}.np-h svg{width:15px;height:15px;flex:none}.np-s{margin:0 0 2px;font-size:13.5px;color:var(--sub);line-height:1.5}.np-l{list-style:none;margin:0;padding:0}.np-l li{position:relative;padding:8px 0 8px 20px;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.6}.np-l li:first-child{border-top:0}.np-l li::before{content:"";position:absolute;left:3px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--acc)}
-.box.m2 b{display:block;margin-bottom:2px}.sakiyomi{margin:4px 0 2px;padding-left:1.5em}.sakiyomi li{margin:4px 0;line-height:1.6}.sakiyomi li::marker{color:var(--acc);font-weight:700}#sakiyomi,#base{scroll-margin-top:110px}@media (max-width:560px){#sakiyomi,#base{scroll-margin-top:150px}}</style>
+.box.m2 b{display:block;margin-bottom:2px}.sakiyomi{margin:4px 0 2px;padding-left:1.5em}.sakiyomi li{margin:4px 0;line-height:1.6}.sakiyomi li::marker{color:var(--acc);font-weight:700}#sakiyomi,#base{scroll-margin-top:110px}@media (max-width:560px){#sakiyomi,#base{scroll-margin-top:150px}}/* 図:戻ってきたNGの流れ(M-06 続き、12/9 16時。倉庫の業務3。fig-jiritsu の .fj の枠・段の並びをそのまま使う。文は同じ段の key・チェック・先輩の日報の言葉だけ) */
+.fn .fn-gr{stroke:var(--line);stroke-width:2}
+.fn .fn-zok{fill:color-mix(in srgb,#30a46c 10%,transparent);stroke:#30a46c;stroke-width:2;stroke-dasharray:7 4}
+.fn .fn-zng{fill:color-mix(in srgb,#d93a2b 10%,transparent);stroke:#d93a2b;stroke-width:2;stroke-dasharray:7 4}
+.fn .fn-zt{font:800 14px/1 var(--f-body);text-anchor:middle}.fn .fn-zt.fn-g{fill:#30a46c}.fn .fn-zt.fn-r{fill:#d93a2b}
+.fn .fn-desk{fill:var(--sub)}.fn .fn-leg{stroke:var(--sub);stroke-width:2.5;stroke-linecap:round}
+.fn .fn-cs{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}
+.fn .fn-hd{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.fn .fn-tape{fill:#d93a2b}.fn .fn-tt{font:800 10px/1 var(--f-mono);fill:#fff;text-anchor:middle}
+.fn .fn-hl{fill:none;stroke:var(--tape);stroke-width:3;opacity:0}
+.fn .cur .fn-hl{opacity:1}
+.fn .fn-lens circle{fill:color-mix(in srgb,#fff 25%,transparent);stroke:var(--tape);stroke-width:3}.fn .fn-lens path{stroke:var(--tape);stroke-width:4;stroke-linecap:round}
+.fn .fn-ph{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}.fn .fn-phb{fill:var(--ink)}
+.fn .fn-bub{fill:#fff;stroke:var(--ink);stroke-width:1.5}.fn .fn-bl{stroke:var(--sub);stroke-width:2.2;stroke-linecap:round}
+.fn .fn-chip{fill:var(--tape)}.fn .fn-ct{font:800 12px/1 var(--f-body);fill:var(--tape-ink);text-anchor:middle}
+.fn .fn-sheet rect{fill:#fff;stroke:var(--ink);stroke-width:1.5}.fn .fn-sheet path{stroke:var(--sub);stroke-width:2;stroke-linecap:round}.fn .fn-sheet .fn-red{stroke:#d93a2b;stroke-width:2.6}
+.fn .fn-ar{stroke:var(--tape);stroke-width:3;stroke-dasharray:7 5;fill:none}.fn .fn-ar2{stroke:var(--tape);stroke-width:3;fill:none}.fn .fn-arh{fill:var(--tape)}
+.fn .fn-wr path{stroke:var(--ink);stroke-width:5;stroke-linecap:round}.fn .fn-wr circle{fill:none;stroke:var(--ink);stroke-width:3.5}
+.fn .fn-ban circle{fill:none;stroke:#d93a2b;stroke-width:3.5}.fn .fn-ban path{stroke:#d93a2b;stroke-width:3.5;stroke-linecap:round}
+.fn .fn-pen{stroke:var(--tape);stroke-width:4;stroke-linecap:round}
+.fn .fn-tx{font:700 14px/1 var(--f-body);fill:var(--ink);text-anchor:middle}.fn .fn-tx.s{font-size:13px}
+.fj-js.fn [data-k]{opacity:0;transition:opacity .35s ease}
+.fj-js.fn [data-k].on{opacity:1}
+.fj-js.fn .fn-stack{transition:opacity .35s ease}
+.fj-js.fn [data-k].on:not(.cur) .fn-stack{opacity:.28}
+.fj-js.fn .fn-it{transition:transform .45s ease}
+.fj-js.fn [data-k]:not(.on) .fn-it{transform:translateX(-36px)}
+.fj-js.fn .fn-m{opacity:0;transition:opacity .3s ease}
+.fj-js.fn .cur .fn-m{opacity:1}
+.fn:not(.fj-js) svg [data-k] .fn-m{display:none}
+.fn:not(.fj-js) .fn-stack{opacity:.28}
+.fn .fj-steps li:last-child span{color:var(--sub)}
+@media (prefers-reduced-motion:reduce){.fj-js.fn .fn-it{transition:none}.fj-js.fn [data-k]:not(.on) .fn-it{transform:none}}
+</style>
 
 <div class="wrap">
 <header class="top"><nav id="manual-switch" aria-label="マニュアルと会社サイト" style="padding:6px 16px;background:#17272d;display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap"><a id="manual-company-home" href="/" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 0;color:#d8e3de;text-decoration:underline;text-underline-offset:3px;font:400 12px/1.5 system-ui">← 会社サイトへ戻る</a><span style="display:inline-flex;flex-wrap:wrap;gap:8px"><a id="manual-junban" href="./#junban" style="display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:9px 15px;border:1px solid #cce0a0;border-radius:6px;color:#f3f6ed;text-decoration:none;font:600 14px/1.5 system-ui">← 役ごとの覚える順番へ</a><a href="kizai.html" style="display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:9px 15px;border:1px solid #cce0a0;border-radius:6px;color:#f3f6ed;text-decoration:none;font:600 14px/1.5 system-ui">機材マニュアルへ →</a></span></nav><nav class="mnav" aria-label="マニュアルの目次" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px"><a href="./" style="display:inline-block;padding:6px 11px;border:1px solid #9fb86b;border-radius:999px;background:#fff;color:#22301a;text-decoration:none;font:600 13px/1.4 system-ui">入口</a><a href="kata.html" style="display:inline-block;padding:6px 11px;border:1px solid #9fb86b;border-radius:999px;background:#fff;color:#22301a;text-decoration:none;font:600 13px/1.4 system-ui">そのままやる型</a><a href="tachimawari.html" style="display:inline-block;padding:6px 11px;border:1px solid #9fb86b;border-radius:999px;background:#fff;color:#22301a;text-decoration:none;font:600 13px/1.4 system-ui">立ち回りと報告</a><a href="gijutsu.html" style="display:inline-block;padding:6px 11px;border:1px solid #9fb86b;border-radius:999px;background:#fff;color:#22301a;text-decoration:none;font:600 13px/1.4 system-ui">技術</a><a href="kimari.html" style="display:inline-block;padding:6px 11px;border:1px solid #9fb86b;border-radius:999px;background:#fff;color:#22301a;text-decoration:none;font:600 13px/1.4 system-ui">決まり</a><a href="kizai.html" style="display:inline-block;padding:6px 11px;border:1px solid #9fb86b;border-radius:999px;background:#fff;color:#22301a;text-decoration:none;font:600 13px/1.4 system-ui">機材</a></nav>
@@ -1298,6 +1331,85 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <h3>メンテナンス・修理</h3>
     <p class="key">NGは正常品と絶対に混ぜない。症状と範囲を書いて、次の担当へ渡す。</p><div class="kref"><span>そのままやる型</span><a href="kata.html#t-kowashita">壊した・NGを見つけた</a></div>
     <aside class="np" aria-label="先輩の日報から"><p class="np-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 7l3 3" stroke="currentColor" stroke-width="2"/></svg>先輩の日報から</p><p class="np-s">現場の日報に、先輩が書いた気づき</p><ul class="np-l"><li>NGを見つけたら、どんな時に出たか（いつ・何をしていた時か）まで伝えられるようにしておく。</li><li>降ろしの時は、雨養生をしてあるタイルと普通のタイルを取り違えない。混ぜずに分けて置く。</li><li>チェックで覚えたことは、ほかの機材でも使えるように頭に入れておく。</li><li>使い方を教わった機材は、間をあけずに触って忘れないようにする。分からない機材・NG品は、触る前に担当に聞く。</li></ul></aside>
+    <figure class="fj fn" id="wt3-ng" aria-labelledby="fn-t">
+  <div class="fj-h"><span class="fj-t" id="fn-t">図で見る｜戻ってきたNGの流れ</span><span class="fj-c" aria-hidden="true">1 / 6</span><button type="button" class="fj-play">▶ 動きで見る</button></div>
+  <div class="fj-b">
+  <svg viewBox="0 0 320 236" role="img" aria-label="戻ってきたNGの流れの図。降ろしたらNGの印を探す、正常品と分けて置く、症状を書いてすぐ報告、現場の報告と機材シートの赤字を照らし合わせる、直せるか分からない物は触る前に担当に聞き、直せない物は自分で修理・通電せず担当者へ、書き残して次の担当へ、の6つ">
+    <line class="fn-gr" x1="6" y1="224" x2="314" y2="224"/>
+    <rect class="fn-zok" x="68" y="152" width="88" height="70" rx="4"/><text class="fn-zt fn-g" x="112" y="145">正常</text>
+    <rect class="fn-zng" x="166" y="152" width="74" height="70" rx="4"/><text class="fn-zt fn-r" x="203" y="145">NG</text>
+    <rect class="fn-desk" x="250" y="168" width="64" height="6" rx="2"/><path class="fn-leg" d="M256 174 V222 M308 174 V222"/>
+    <g data-k="1"><g class="fn-stack">
+      <rect class="fn-cs" x="12" y="190" width="42" height="32" rx="3"/><path class="fn-hd" d="M26 206 H40"/>
+      <rect class="fn-cs" x="12" y="156" width="42" height="32" rx="3"/><rect class="fn-tape" x="12" y="164" width="42" height="11"/><text class="fn-tt" x="33" y="173">NG</text>
+      <rect class="fn-cs" x="12" y="122" width="42" height="32" rx="3"/><path class="fn-hd" d="M26 138 H40"/>
+      <rect class="fn-hl" x="9" y="153" width="48" height="38" rx="4"/></g>
+      <g class="fn-m"><g class="fn-lens"><circle cx="70" cy="128" r="13"/><path d="M79 137 L90 148"/></g>
+      <text class="fn-tx" x="160" y="36">降ろしたら、NGの印を探す</text><text class="fn-tx s" x="160" y="60">バミリ＝案件名・日付・症状</text></g></g>
+    <g data-k="2"><g class="fn-it">
+      <rect class="fn-cs" x="74" y="188" width="36" height="32" rx="3"/><path class="fn-hd" d="M86 204 H98"/>
+      <rect class="fn-cs" x="114" y="188" width="36" height="32" rx="3"/><path class="fn-hd" d="M126 204 H138"/>
+      <rect class="fn-cs" x="114" y="156" width="36" height="30" rx="3"/><path class="fn-hd" d="M126 171 H138"/>
+      <rect class="fn-cs" x="184" y="188" width="38" height="32" rx="3"/><rect class="fn-tape" x="184" y="196" width="38" height="11"/><text class="fn-tt" x="203" y="205">NG</text>
+      <rect class="fn-hl" x="181" y="185" width="44" height="38" rx="4"/></g>
+      <g class="fn-m"><text class="fn-tx" x="160" y="36">正常品と分けて置く</text><text class="fn-tx s" x="160" y="60">混ぜない・印が無ければテープで</text></g></g>
+    <g data-k="3"><g class="fn-m">
+      <rect class="fn-ph" x="176" y="92" width="18" height="30" rx="3"/><circle class="fn-phb" cx="185" cy="117" r="1.8"/>
+      <path class="fn-bub" d="M206 84 H300 Q306 84 306 90 V112 Q306 118 300 118 H218 L208 126 L210 118 H206 Q200 118 200 112 V90 Q200 84 206 84 Z"/>
+      <path class="fn-bl" d="M210 95 H296 M210 103 H284 M210 111 H264"/>
+      <text class="fn-tx" x="160" y="36">症状を書いて、すぐ報告</text><text class="fn-tx s" x="160" y="60">いつ・何をしていた時か</text></g></g>
+    <g data-k="4"><g class="fn-m">
+      <rect class="fn-chip" x="168" y="98" width="66" height="26" rx="13"/><text class="fn-ct" x="201" y="115.5">番号・症状</text>
+      <path class="fn-ar2" d="M240 111 H254"/><path class="fn-arh" d="M242 106 L234 111 L242 116 Z M252 106 L260 111 L252 116 Z"/>
+      <g class="fn-sheet"><rect x="264" y="104" width="40" height="52" rx="3"/><path d="M270 116 H298 M270 124 H298 M270 140 H292"/><path class="fn-red" d="M270 132 H298"/></g>
+      <text class="fn-tx" x="160" y="36">現場の報告と照らし合わせる</text><text class="fn-tx s" x="160" y="60">機材シートの赤字と</text></g></g>
+    <g data-k="5"><g class="fn-m">
+      <g class="fn-wr"><path d="M196 96 L214 114"/><circle cx="192" cy="92" r="6"/></g><g class="fn-ban"><circle cx="203" cy="104" r="17"/><path d="M191 116 L215 92"/></g>
+      <path class="fn-ar" d="M226 104 H244"/><path class="fn-arh" d="M242 98 L254 104 L242 110 Z"/>
+      <text class="fn-tx s" x="285" y="109">担当者へ</text>
+      <text class="fn-tx" x="160" y="36">直せない物は担当者へ</text><text class="fn-tx s" x="160" y="60">自分で修理・通電しない</text></g></g>
+    <g data-k="6"><g class="fn-m">
+      <g class="fn-sheet"><rect x="196" y="88" width="40" height="52" rx="3"/><path d="M202 100 H230 M202 108 H230 M202 116 H224 M202 124 H230"/></g>
+      <path class="fn-pen" d="M226 134 L240 112"/>
+      <path class="fn-ar" d="M246 122 H282"/><path class="fn-arh" d="M280 116 L292 122 L280 128 Z"/>
+      <text class="fn-tx s" x="276" y="104">次の担当へ</text>
+      <text class="fn-tx" x="160" y="36">書き残して、次の担当へ</text><text class="fn-tx s" x="160" y="60">症状・入れ替え・メンテした範囲</text></g></g>
+  </svg>
+  <ol class="fj-steps">
+    <li><button type="button"><i>1</i><span><b>降ろしたら、NGの印を探す</b>戻ってきたNGのバミリ（案件名・日付・症状）が手がかり</span></button></li>
+    <li><button type="button"><i>2</i><span><b>正常品と分けて置く</b>NGは正常品と絶対に混ぜない。分けて置き、印が無い物にはテープで印を付ける（外したNGモジュールは待機場所へ）</span></button></li>
+    <li><button type="button"><i>3</i><span><b>症状を細かく書いて、すぐ報告</b>倉庫の責任者へすぐ言う。どんな時に出たか（いつ・何をしていた時か）まで伝える</span></button></li>
+    <li><button type="button"><i>4</i><span><b>現場の報告と照らし合わせる</b>現場から届いたNG報告（番号と症状）と、機材シートの赤字を照らし合わせる</span></button></li>
+    <li><button type="button"><i>5</i><span><b>直せない物は担当者へ</b>直せるか分からない物は、触る前に担当に聞く。直せない物・メーカー点検が要る物は、記録して担当者へ渡す（自分で修理・通電しない）。修理に出す物は不良箇所に印を付け、出した付属品と返ってきた付属品を分ける</span></button></li>
+    <li><button type="button"><i>6</i><span><b>書き残して、次の担当へ</b>不良症状・入れ替え・メンテした範囲を書き残し、次の案件の担当へ渡す</span></button></li>
+  </ol>
+  </div>
+  <p class="fj-safe"><b>SAFETY</b>NGは正常品と絶対に混ぜない（混ざると、NGが次の現場へ出て行く）。直せない物・メーカー点検が要る物は、自分で修理・通電しない。</p>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wt3-ng');if(!f||!f.querySelectorAll)return;
+  f.classList.add('fj-js');
+  var gs=[].slice.call(f.querySelectorAll('svg [data-k]')),
+      bs=[].slice.call(f.querySelectorAll('.fj-steps button')),cnt=f.querySelector('.fj-c'),play=f.querySelector('.fj-play'),
+      N=bs.length,s=1,tm=null,touched=false,
+      calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function set(n){s=n;
+    gs.forEach(function(g){var k=+g.getAttribute('data-k');g.classList.toggle('on',k<=n);g.classList.toggle('cur',k===n)});
+    bs.forEach(function(b,i){var k=i+1;b.classList.toggle('done',k<n);if(k===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+    cnt.textContent=n+' / '+N}
+  function stop(t){if(tm){clearInterval(tm);tm=null}play.textContent=t||'▶ 動きで見る'}
+  function run(){stop();set(1);play.textContent='■ 止める';
+    tm=setInterval(function(){if(s>=N){stop('▶ もう一度');return}set(s+1)},2200)}
+  play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
+  bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
+  set(1);
+  if(!calm&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();if(!touched)run()}})},{threshold:.45});
+    io.observe(f.querySelector('svg'));
+  }
+})();
+</script>
     <details class="more"><summary>くわしく<span>チェック 12</span></summary>
     <p>戻ってきたNGタイルのバミリ（案件名・日付・症状）が手がかり。どの現場で、いつ、どんな症状が出た個体かが分かると、再現と修理が速い。</p>
     <ul class="chk">
