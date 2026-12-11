@@ -3,4 +3,6 @@ Allow: /
 
 Sitemap: https://www.lotusvisual.info/sitemap.xml
 Sitemap: https://www.lotusvisual.info/sitemap-main.xml
+Sitemap: https://www.lotusvisual.info/sitemap-cleancare.xml
+Sitemap: https://www.lotusvisual.info/sitemap-video.xml
 
