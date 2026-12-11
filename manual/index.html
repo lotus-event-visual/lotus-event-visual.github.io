@@ -260,6 +260,9 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 
 /* M-05 12/10 4時:スマホで丸を押した後に「指を乗せた時」の色が残り、外した直後の丸が役の色のままに見える(前からの動き)→ 指を乗せた時の色はマウスなど乗せられる端末だけ(@media (hover:hover))。根拠:MDN hover https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/hover ・CSS-Tricks https://css-tricks.com/solving-sticky-hover-states-with-media-hover-hover/ */
 @media (hover:hover){.jbi:not(.done) .jbk:hover{border-color:var(--c)}}
+
+/* M-05 12/11 22時:「次はこれ」の丸を一段強く。枠 2→3px・役の色を薄く敷く・外に細い輪。色の違いだけでなく、線の太さと塗りでも今の行が分かるように。動きは足さない。根拠:W3C WCAG 3 下書き「今の段が見て分かる・プログラムでも分かる」https://www.w3.org/WAI/WCAG3/informative/layout/user-orientation/current-step-indicated/ ・eBay の進み具合の段 https://opensource.ebay.com/evo-web/components/progress-stepper/accessibility ・WCAG 2.2 1.4.1 色だけで伝えない https://www.w3.org/WAI/WCAG22/Understanding/use-of-color */
+.jbi.nx:not(.done) .jbk{border-width:3px;background:color-mix(in srgb,var(--c) 16%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)}
 </style>
 </head>
 <body>

@@ -539,6 +539,9 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .fj-js.fh .cur .fh-m{opacity:1}
 .fh:not(.fj-js) svg [data-k] .fh-m{display:none}
 @media (prefers-reduced-motion:reduce){.fj-js.fh [data-k] .fh-lp,.fj-js.fh .fh-m{transition:none}}
+/* 12/11 22時:撤去の「図で見る（八の字巻き）」と倉庫の業務4から #st8-hachi へ飛んだ時、図の見出しが上の帯(375 幅で 97px)の下に隠れていた → 吊り・展示会の図と同じ着地の余白 */
+.fh{scroll-margin-top:110px}
+@media (max-width:560px){.fh{scroll-margin-top:150px}}
 </style>
 
 <div class="wrap">
@@ -1564,7 +1567,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <div class="when">現場の前日まで</div>
     <h3>現場準備</h3>
     <p class="key">ピックリストで照合し、現場で出す順に詰める。必要なら仮組みして映るか確かめる。</p>
-    <a class="phl" href="#ph-p14" data-photo><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>写真で見る（配線図の読み方）</a>
+    <a class="phl" href="#ph-p14" data-photo><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>写真で見る（配線図の読み方）</a> <a class="phl" href="#st8-hachi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4v16M16 4v16" fill="none" stroke="currentColor" stroke-width="2"/></svg>図で見る（八の字巻き・撤去の段へ）</a>
     <aside class="np" aria-label="先輩の日報から"><p class="np-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 7l3 3" stroke="currentColor" stroke-width="2"/></svg>先輩の日報から</p><p class="np-s">現場の日報に、先輩が書いた気づき</p><ul class="np-l"><li>準備であいまいな所は、そのまま進めない。そのつど確かめて、二度手間をなくす。</li><li>仮組みは、パソコンとプロセッサーだけで終わらせない。現場を想定して、スケーラーやモニターまでつないで確かめる。</li><li>信号がどこから来てどこへ行くか、配線の流れを分かっておくと、入力と出力の差し間違いが減る。</li><li>甘刺し（コネクタが奥まで入っていない状態）がないか、念入りに確かめる。</li><li>バミリは、現場で誰が見ても分かるように貼る。</li><li>同じ日にほかの現場の準備もある時は、場所や機材が重なる所を声をかけ合って譲り合う。</li></ul></aside>
     <figure class="fj fq" id="wt4-jb" aria-labelledby="fq-t">
   <div class="fj-h"><span class="fj-t" id="fq-t">図で見る｜現場準備の流れ</span><span class="fj-c" aria-hidden="true">1 / 6</span><button type="button" class="fj-play">▶ 動きで見る</button></div>
