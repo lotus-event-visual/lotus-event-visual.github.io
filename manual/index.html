@@ -263,6 +263,9 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 
 /* M-05 12/11 22時:「次はこれ」の丸を一段強く。枠 2→3px・役の色を薄く敷く・外に細い輪。色の違いだけでなく、線の太さと塗りでも今の行が分かるように。動きは足さない。根拠:W3C WCAG 3 下書き「今の段が見て分かる・プログラムでも分かる」https://www.w3.org/WAI/WCAG3/informative/layout/user-orientation/current-step-indicated/ ・eBay の進み具合の段 https://opensource.ebay.com/evo-web/components/progress-stepper/accessibility ・WCAG 2.2 1.4.1 色だけで伝えない https://www.w3.org/WAI/WCAG22/Understanding/use-of-color */
 .jbi.nx:not(.done) .jbk{border-width:3px;background:color-mix(in srgb,var(--c) 16%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)}
+
+/* M-05 12/12 1時:「次はこれ」の札(.nxb)10.5px→12px。スマホで 12px より小さい字は読みにくい(Chrome Lighthouse の読みやすい字の大きさの点検は 12px が境)。右の札(.jbp 13px)より一段小さく、見出しの字(15px)より目立ちすぎない大きさ。上下の位置と左右の余白を字に合わせた。動きは足さない。根拠:https://developer.chrome.com/docs/lighthouse/seo/font-size */
+.nxb{font-size:12px;padding:1px 8px;vertical-align:1px}
 </style>
 </head>
 <body>
