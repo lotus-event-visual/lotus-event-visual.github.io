@@ -380,19 +380,24 @@ return{clock:clock,tree:tree,copy:copyText,esc:esc,reduce:reduce};
 var $=function(s){return document.querySelector(s)},D=window.DATA||{},E=LK.esc;
 LK.clock($('#tc'));
 $('#loop').innerHTML=(D.loop||[]).map(function(x,i){return (i?'<i>▸</i>':'')+'<span>'+E(x)+'</span>'}).join('');
-/* 図:段ごとに点ける */
+/* 図:段ごとに点ける(図の枠 440px 未満は 6 列・字を大きく) */
 (function(){
-  var cols=10,rows=4,tw=25,th=20,g=3,x0=34,y0=8,C=['var(--lotus)','#ff8fc0','#8fe0f0','var(--cyan)'];
-  var h='<svg viewBox="0 0 340 112" aria-hidden="true">';
+  var el=document.getElementById('wall');if(!el)return;
+  function draw(){
+  var nr=el.clientWidth<440,m=nr?'n':'w';if(el.dataset.m===m)return;el.dataset.m=m;
+  var cols=nr?6:10,rows=4,tw=25,th=20,g=3,x0=34,y0=8,C=['var(--lotus)','#ff8fc0','#8fe0f0','var(--cyan)'],W=nr?228:340;
+  var h='<svg viewBox="0 0 '+W+' 112"'+(nr?' style="max-width:300px;margin:0 auto"':'')+' aria-hidden="true">';
   for(var r=0;r<rows;r++){ /* r=0 が一番下の段 */
     var y=y0+(rows-1-r)*(th+g);
     h+='<g class="wr r'+r+'" style="--c:'+C[r]+'">';
     for(var c=0;c<cols;c++)h+='<rect x="'+(x0+c*(tw+g)).toFixed(1)+'" y="'+y+'" width="'+tw+'" height="'+th+'" rx="2"/>';
     h+='</g><text class="wk r'+r+'" x="'+(x0+cols*(tw+g)+6).toFixed(1)+'" y="'+(y+15)+'" font-family="DotGothic16,monospace" font-size="12" fill="var(--ready)">OK</text>';
-    h+='<text x="'+(x0-8).toFixed(1)+'" y="'+(y+14)+'" text-anchor="end" font-family="DotGothic16,monospace" font-size="10" fill="var(--muted)">'+(r+1)+'段</text>';
+    h+='<text x="'+(x0-8).toFixed(1)+'" y="'+(y+14)+'" text-anchor="end" font-family="DotGothic16,monospace" font-size="'+(nr?11:10)+'" fill="var(--muted)">'+(r+1)+'段</text>';
   }
-  h+='<line x1="'+x0+'" y1="'+(y0+rows*(th+g)+1)+'" x2="'+(x0+cols*(tw+g)-g)+'" y2="'+(y0+rows*(th+g)+1)+'" stroke="var(--rule)" stroke-width="2"/></svg><span class="cap">下の段から。途中で点けて確かめてから、次の段へ。</span>';
-  document.getElementById('wall').innerHTML=h;
+  h+='<line x1="'+x0+'" y1="'+(y0+rows*(th+g)+1)+'" x2="'+(x0+cols*(tw+g)-g)+'" y2="'+(y0+rows*(th+g)+1)+'" stroke="var(--rule)" stroke-width="2"/></svg><span class="cap">下の段から。途中で点けて確かめてから、<span style="white-space:nowrap">次の段へ。</span></span>';
+  el.innerHTML=h;
+  }
+  draw();window.addEventListener('resize',draw);
 })();
 /* 1 段 */
 var KEY='lotus-dan-v1',done={};
@@ -414,14 +419,15 @@ function paint(){
   });
   var NUM=S.filter(function(s){return /^\d+$/.test(String(s.n))}),nn=NUM.filter(function(s){return done[s.n]}).length;
   $('#pg').innerHTML=nn+'<small> / '+NUM.length+'</small>';
-  (function(){var N=S.length,bw=24,g=5,x0=(340-(N*(bw+g)-g))/2,h='<svg viewBox="0 0 340 96" aria-hidden="true">';
+  (function(){var st=document.getElementById('stairs'),nr=st.clientWidth<440,N=S.length,bw=nr?18:24,g=5,W=nr?256:340,x0=(W-(N*(bw+g)-g))/2,h='<svg viewBox="0 0 '+W+' 96"'+(nr?' style="max-width:300px;margin:0 auto"':'')+' aria-hidden="true">';st.dataset.m=nr?'n':'w';
     S.forEach(function(s,i){var ok=!!done[s.n],isN=next&&next.n===s.n,bh=14+i*6,x=x0+i*(bw+g),y=78-bh,col=ok?'var(--ready)':isN?'var(--amber)':'var(--off)';
-      h+='<rect x="'+x.toFixed(1)+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="3" fill="'+col+'" opacity="'+(ok||isN?1:.45)+'"/><text x="'+(x+bw/2).toFixed(1)+'" y="92" text-anchor="middle" font-family="DotGothic16,monospace" font-size="10" fill="'+(ok||isN?col:'var(--muted)')+'">'+(String(s.n).length>2?'随':s.n)+'</text>'});
+      h+='<rect x="'+x.toFixed(1)+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="3" fill="'+col+'" opacity="'+(ok||isN?1:.45)+'"/><text x="'+(x+bw/2).toFixed(1)+'" y="92" text-anchor="middle" font-family="DotGothic16,monospace" font-size="'+(nr?11:10)+'" fill="'+(ok||isN?col:'var(--muted)')+'">'+(String(s.n).length>2?'随':s.n)+'</text>'});
     h+='</svg>';document.getElementById('stairs').innerHTML=h})();
   $('#nx').textContent=next?next.title:'全部できた';$('#nxs').textContent=next?((/^\d+$/.test(String(next.n))?'ステップ'+next.n:next.n)+' ・ '+next.period):'';
 }
 $('#steps').addEventListener('change',function(ev){var c=ev.target;if(c.matches('input[data-n]')){done[c.dataset.n]=c.checked;if(!c.checked)delete done[c.dataset.n];save();paint()}});
 paint();
+window.addEventListener('resize',function(){var st=document.getElementById('stairs');if(st&&(st.clientWidth<440?'n':'w')!==st.dataset.m)paint()});
 $('#swap').innerHTML='<ul class="pl">'+(D.swap||[]).map(function(x){return '<li>'+E(x)+'</li>'}).join('')+'</ul>';
 $('#freq').innerHTML=(D.freq||[]).map(function(x){return '<li><b>'+E(x.name)+'</b>'+(x.note?' — '+E(x.note):'')+'</li>'}).join('');
 
