@@ -249,7 +249,7 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
   <h1>覚える順番は、<br>決まっている。</h1>
   <p>倉庫で毎日触る物から。1ステップずつ、同じ1周で進めます。</p>
   <div class="loop" id="loop"></div>
-  <div class="fig" id="wall" role="img" aria-label="LEDは下の段から組み、途中で点けて確かめてから次の段へ進む"></div>
+  <div class="fig" id="wall" style="max-width:760px" role="img" aria-label="LEDは下の段から組み、途中で点けて確かめてから次の段へ進む"></div>
 </section>
 
 <section class="sec" id="dan">
@@ -419,7 +419,7 @@ function paint(){
   });
   var NUM=S.filter(function(s){return /^\d+$/.test(String(s.n))}),nn=NUM.filter(function(s){return done[s.n]}).length;
   $('#pg').innerHTML=nn+'<small> / '+NUM.length+'</small>';
-  (function(){var st=document.getElementById('stairs'),nr=st.clientWidth<440,N=S.length,bw=nr?18:24,g=5,W=nr?256:340,x0=(W-(N*(bw+g)-g))/2,h='<svg viewBox="0 0 '+W+' 96"'+(nr?' style="max-width:300px;margin:0 auto"':'')+' aria-hidden="true">';st.dataset.m=nr?'n':'w';
+  (function(){var st=document.getElementById('stairs'),nr=st.clientWidth<440,N=S.length,bw=nr?18:24,g=5,W=nr?256:340,x0=(W-(N*(bw+g)-g))/2,h='<svg viewBox="0 0 '+W+' 96" style="max-width:'+(nr?300:742)+'px;margin:0 auto" aria-hidden="true">';st.dataset.m=nr?'n':'w';
     S.forEach(function(s,i){var ok=!!done[s.n],isN=next&&next.n===s.n,bh=14+i*6,x=x0+i*(bw+g),y=78-bh,col=ok?'var(--ready)':isN?'var(--amber)':'var(--off)';
       h+='<rect x="'+x.toFixed(1)+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="3" fill="'+col+'" opacity="'+(ok||isN?1:.45)+'"/><text x="'+(x+bw/2).toFixed(1)+'" y="92" text-anchor="middle" font-family="DotGothic16,monospace" font-size="'+(nr?11:10)+'" fill="'+(ok||isN?col:'var(--muted)')+'">'+(String(s.n).length>2?'随':s.n)+'</text>'});
     h+='</svg>';document.getElementById('stairs').innerHTML=h})();
