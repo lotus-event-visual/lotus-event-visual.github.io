@@ -272,6 +272,35 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 #first-henji.go b.k1,#first-henji.go .fk-tg .k1{animation-delay:.9s}#first-henji.go b.k2,#first-henji.go .fk-tg .k2{animation-delay:1.4s}#first-henji.go b.k3,#first-henji.go .fk-tg .k3{animation-delay:1.9s}
 @media(prefers-reduced-motion:reduce){.fk.go .fk-rp>li{animation:none}}
 @media(max-width:360px){.fk .fk-out{font-size:13.5px}.fk .fk-me{font-size:13.5px;max-width:100%}.fk .fk-in{font-size:12.5px}#first-henji .fk-tg{grid-template-columns:repeat(3,auto);gap:5px}#first-henji .fk-tg li{font-size:11.5px;padding:6px 2px;white-space:nowrap}}
+/* 本気の図(短い一言で本気を見せる) 12/13 16時の回 */
+.fk-stop{max-width:560px;border:1px solid color-mix(in srgb,var(--on) 60%,var(--rule));background:color-mix(in srgb,var(--on) 9%,var(--panel));border-radius:10px;padding:9px 11px 10px;display:grid;gap:8px}
+.fk .fk-stop p{margin:0;display:flex;gap:8px;align-items:flex-start;font-size:13.5px;font-weight:900;color:var(--text);line-height:1.6}
+.fk .fk-stop-i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--on);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:900;line-height:1;margin-top:1px}
+.fk-stop ul{list-style:none;margin:0;padding:0 0 0 32px;display:flex;flex-wrap:wrap;gap:6px}
+.fk-stop li{font-size:13px;font-weight:900;color:var(--text);border:1.5px solid var(--on);border-radius:999px;padding:2px 11px;line-height:1.6;white-space:nowrap}
+.fk-tg.n2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:300px}
+#first-honki .fk-rp>li.r3{--c:var(--cyan)}
+#first-honki .fk-tg{margin-left:auto;width:100%}
+#first-honki.go b.k1,#first-honki.go .fk-tg .k1{animation-delay:.9s}#first-honki.go b.k2,#first-honki.go .fk-tg .k2{animation-delay:1.4s}
+@media(max-width:360px){.fk .fk-stop p{font-size:13px}.fk-stop ul{padding-left:0}.fk-stop li{font-size:12.5px;padding:2px 9px}}
+#first-honki .fk-me{word-break:keep-all;overflow-wrap:anywhere}
+#first-honki .fk-ng em{font-style:normal;word-break:keep-all;overflow-wrap:anywhere;min-width:0}
+.fk .fk-stop-t{word-break:keep-all;overflow-wrap:anywhere;min-width:0}
+#first-honki .fk-x{font-style:normal;word-break:keep-all;overflow-wrap:anywhere;min-width:0}
+/* 信用の図(間違えた・壊した・落とした時) 12/13 16時の回 */
+.fk-st{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:560px;counter-reset:none}
+.fk-st>li{--c:var(--on);position:relative;display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:10px;row-gap:2px;align-items:start;border:1px solid var(--rule);border-left:4px solid var(--c);border-radius:10px;background:var(--panel-2);padding:9px 11px 10px}
+.fk-st>li.s2{--c:var(--amber)}.fk-st>li.s3{--c:var(--cyan)}
+.fk-st>li>i{grid-row:1 / span 2;font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--c);color:var(--ink);display:grid;place-items:center;font-family:"DotGothic16",monospace;font-size:14px;font-weight:900;line-height:1}
+.fk-st>li.s1>i{color:#fff}
+.fk-st-t{font-size:15px;font-weight:900;color:var(--text);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.fk-st-d{font-size:13px;color:var(--text);opacity:.86;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+.fk-st>li+li::before{content:"";position:absolute;left:24px;top:-11px;width:2px;height:10px;background:var(--rule)}
+#first-shinyo .fk-ng em{font-style:normal;min-width:0}#first-shinyo .fk-ng em i{font-style:normal;white-space:nowrap}#first-shinyo .fk-h{word-break:keep-all}
+.fk.go .fk-st>li{animation:fkin .5s ease-out both}.fk.go .fk-st>li.s2{animation-delay:.5s}.fk.go .fk-st>li.s3{animation-delay:1s}
+@media(prefers-reduced-motion:reduce){.fk.go .fk-st>li{animation:none}}
+@media(max-width:360px){.fk-st-t{font-size:14px}.fk-st-d{font-size:12.5px}}
+#first-shinyo .fk-st-d .nw{font-style:normal;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -508,8 +537,31 @@ var HJ='<div class="fk" id="first-henji"><p class="fk-h">図で見る｜LINEの�
 '</ol>'+
 '<p class="fk-ng"><span>×</span>既読だけ／返事なし／指示や確認にスタンプだけ</p>'+
 '<a class="fk-to" href="kata.html#t-henji">型で見る（連絡を読んだ・頼まれた）</a></div>';
-$('#bg').innerHTML=(D.beginner||[]).map(function(x,i){return '<div class="box '+cs[i%5]+'"><h3>'+E(x.title)+'</h3><p>'+E(x.body)+'</p>'+(x.title==='返事と反応をすぐ返す'?HJ:x.title==='復唱してから動く'?FK:x.title==='初報はすぐ、短く'?SH:'')+'</div>'}).join('');
-['first-henji','first-fukusho','first-shoho'].forEach(function(id){var f=document.getElementById(id);if(!f)return;
+var HK='<div class="fk" id="first-honki"><p class="fk-h">図で見る｜本気は短い一言で</p>'+
+'<div class="fk-stop" role="note"><p><span class="fk-stop-i" aria-hidden="true">止</span><span class="fk-stop-t">次の4つは、<wbr>自分の案を<wbr>言っても、<wbr>チーフの指示を<wbr>もらうまで<wbr>手を出さない。</span></p>'+
+'<ul><li>吊り</li><li>電源</li><li>高所</li><li>本番中の機材</li></ul></div>'+
+'<ol class="fk-rp">'+
+'<li class="r1"><p class="fk-in"><span>とき</span><em class="fk-x">初めての仕事・<wbr>担当を任された</em></p><p class="fk-out"><span>言う</span>短く前向きに、<wbr>口に出す</p>'+
+'<p class="fk-me">「やらせてください」<wbr>「挑戦してみます」</p></li>'+
+'<li class="r2"><p class="fk-in"><span>とき</span>固まった</p><p class="fk-out"><span>言う</span>黙って待たず、<wbr>自分の案を<wbr>言って確かめる</p>'+
+'<p class="fk-me">「<b class="k1">◯◯やろうと<wbr>思うんですけど</b>、<wbr><b class="k2">いいですか</b>」</p>'+
+'<ol class="fk-tg n2"><li class="k1"><i>1</i>自分の案</li><li class="k2"><i>2</i>確かめる</li></ol></li>'+
+'<li class="r3"><p class="fk-in"><span>とき</span>案が出ない</p><p class="fk-out"><span>言う</span>分からない所を<wbr>そのまま言う</p>'+
+'<p class="fk-me">「向きまでは<wbr>分かりました、<wbr>どの穴に<wbr>通すかが<wbr>分かりません」</p></li>'+
+'</ol>'+
+'<p class="fk-ng"><span>×</span><em>黙って待つ／<wbr>「やったことないので<wbr>無理です」</em></p>'+
+'<p class="fk-tos"><a class="fk-to" href="kata.html#t-makasareta">型で見る（任された）</a><a class="fk-to" href="kata.html#t-wakaranai">型で見る（分からない・聞きたい）</a></p></div>';
+var SN='<div class="fk" id="first-shinyo"><p class="fk-h">図で見る｜<wbr>間違えた・<wbr>壊した・<wbr>落とした時</p>'+
+'<ol class="fk-st">'+
+'<li class="s1"><i>1</i><span class="fk-st-t">危なければ、<wbr>先に手を止める</span><span class="fk-st-d">周りに声をかけ、<wbr>安全を確かめる</span></li>'+
+'<li class="s2"><i>2</i><span class="fk-st-t">その場で<wbr>すぐ言う</span><span class="fk-st-d">現場はチーフ、<wbr>倉庫は倉庫の責任者へ。<wbr>直す前にまず知らせる。<wbr>自分で壊した時は<wbr><i class="nw">「壊しました」と先に</i></span></li>'+
+'<li class="s3"><i>3</i><span class="fk-st-t">見てもらうまで<wbr>使わない</span><span class="fk-st-d">落とした物・<wbr>壊れたかもしれない物</span></li>'+
+'</ol>'+
+'<p class="fk-sf">嘘と隠し事は、小さい事ではない。</p>'+
+'<p class="fk-ng"><span>×</span><em><i>何も言わずに自分で直す／</i><wbr><i>隠す／</i><wbr><i>「現場で使えているから」と黙る</i></em></p>'+
+'<p class="fk-tos"><a class="fk-to" href="kata.html#t-kowashita">型で見る（壊した・NGを見つけた）</a><a class="fk-to" href="kata.html#t-miss">型で見る（ミスをした）</a></p></div>';
+$('#bg').innerHTML=(D.beginner||[]).map(function(x,i){return '<div class="box '+cs[i%5]+'"><h3>'+E(x.title)+'</h3><p>'+E(x.body)+'</p>'+(x.title==='返事と反応をすぐ返す'?HJ:x.title==='復唱してから動く'?FK:x.title==='初報はすぐ、短く'?SH:x.title==='短い一言で本気を見せる'?HK:x.title==='小さい事で信用をなくさない'?SN:'')+'</div>'}).join('');
+['first-henji','first-fukusho','first-shoho','first-honki','first-shinyo'].forEach(function(id){var f=document.getElementById(id);if(!f)return;
   if(!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){f.classList.add('on');return}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){f.classList.add('go');io.disconnect()}})},{threshold:.5});io.observe(f)});
 $('#pr').innerHTML=(D.principles||[]).map(function(x,i){return '<div class="box '+cs[i%5]+'"><h3>'+E(x.title)+'</h3><p>'+E(x.body)+'</p></div>'}).join('');
