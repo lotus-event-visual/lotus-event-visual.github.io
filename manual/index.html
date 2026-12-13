@@ -469,13 +469,15 @@ return{clock:clock,tree:tree,copy:copyText,esc:esc,reduce:reduce};
 var $=function(s){return document.querySelector(s)};
 LK.clock($('#tc'));
 (function(){
+  var el=document.getElementById('genba');if(!el)return;
+  function t(x,y,s,c,a,f){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'" font-size="'+(f||10.5)+'" font-weight="700" fill="'+(c||'var(--text)')+'">'+s+'</text>'}
+  function led(x0,y0,w,hh,px,py){var g='<g class="gw">';for(var r=0;r<4;r++)for(var c=0;c<8;c++){var k=(c+r)/10;g+='<rect x="'+(x0+c*px).toFixed(1)+'" y="'+(y0+r*py)+'" width="'+w+'" height="'+hh+'" rx="1.5" fill="'+(c<4?'var(--lotus)':'var(--cyan)')+'" style="animation-delay:'+(k*1.2).toFixed(2)+'s"/>'}return g+'</g>'}
+  function wide(){
   var h='<svg viewBox="0 0 340 196" aria-hidden="true" font-family="inherit">';
   /* トラス */
   h+='<path d="M60 10H280" stroke="var(--muted)" stroke-width="3"/><path d="M96 10V18M244 10V18M170 10V18" stroke="var(--muted)" stroke-width="1.5"/>';
   /* メインLED 8x4 */
-  h+='<g class="gw">';
-  for(var r=0;r<4;r++)for(var c=0;c<8;c++){var k=(c+r)/10;h+='<rect x="'+(92+c*19.5).toFixed(1)+'" y="'+(18+r*17)+'" width="18" height="15.5" rx="1.5" fill="'+(c<4?'var(--lotus)':'var(--cyan)')+'" style="animation-delay:'+(k*1.2).toFixed(2)+'s"/>'}
-  h+='</g>';
+  h+=led(92,18,18,15.5,19.5,17);
   /* サービス */
   h+='<rect x="26" y="34" width="44" height="36" rx="3" fill="var(--vio)" opacity=".7"/><rect x="270" y="34" width="44" height="36" rx="3" fill="var(--vio)" opacity=".7"/>';
   /* ステージ */
@@ -488,10 +490,24 @@ LK.clock($('#tc'));
   h+='<rect x="18" y="146" width="44" height="24" rx="3" fill="var(--panel-2)" stroke="var(--muted)" stroke-width="1.5"/><rect x="62" y="154" width="16" height="16" rx="3" fill="var(--panel-2)" stroke="var(--muted)" stroke-width="1.5"/><circle cx="30" cy="173" r="5" fill="var(--muted)"/><circle cx="66" cy="173" r="5" fill="var(--muted)"/>';
   h+='<path d="M48 144C52 122 60 110 70 103" stroke="var(--amber)" stroke-width="2" stroke-dasharray="3 4" fill="none"/><path d="M66 100l8 2-5 6z" fill="var(--amber)"/>';
   /* ラベル */
-  function t(x,y,s,c,a){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'" font-size="10.5" font-weight="700" fill="'+(c||'var(--text)')+'">'+s+'</text>'}
   h+=t(170,115,'ステージ','var(--muted)')+t(48,84,'サービス','var(--muted)')+t(292,84,'サービス','var(--muted)')+t(170,186,'プロセッサー席')+t(46,192,'倉庫から搬入','var(--amber)')+t(212,140,'信号の線','var(--cyan)','start')+t(284,26,'メインLED','var(--text)','start');
-  h+='</svg>';
-  document.getElementById('genba').innerHTML=h;
+  return h+'</svg>'}
+  /* 狭い幅(図の枠 440px 未満):同じ物を詰めて並べ、字を大きく(幅 305 で 12px) */
+  function narrow(){
+  var h='<svg viewBox="0 0 260 194" style="max-width:340px;margin:0 auto" aria-hidden="true" font-family="inherit">';
+  h+=t(130,13,'メインLED','var(--text)','middle',12);
+  h+='<path d="M50 22H210" stroke="var(--muted)" stroke-width="3"/><path d="M76 22V28M130 22V28M184 22V28" stroke="var(--muted)" stroke-width="1.5"/>';
+  h+=led(68.8,28,14,12,15.5,13.5);
+  h+='<rect x="13" y="36" width="38" height="30" rx="3" fill="var(--vio)" opacity=".7"/><rect x="209" y="36" width="38" height="30" rx="3" fill="var(--vio)" opacity=".7"/>';
+  h+='<rect x="8" y="90" width="244" height="8" rx="2" fill="var(--rule)"/>';
+  h+='<path d="M130 146V98" stroke="var(--cyan)" stroke-opacity=".35" stroke-width="2" fill="none"/><path class="fl" pathLength="100" d="M130 146V84" stroke="var(--cyan)" stroke-width="2.6" stroke-linecap="round" fill="none"/>';
+  h+='<rect x="106" y="146" width="68" height="22" rx="4" fill="var(--panel-2)" stroke="var(--amber)" stroke-width="1.5"/><circle cx="123" cy="157" r="3" fill="var(--ready)"/><circle cx="133" cy="157" r="3" fill="var(--on)"/><rect x="143" y="153" width="28" height="8" rx="2" fill="var(--amber)" opacity=".6"/>';
+  h+='<rect x="12" y="142" width="38" height="20" rx="3" fill="var(--panel-2)" stroke="var(--muted)" stroke-width="1.5"/><rect x="50" y="149" width="14" height="13" rx="3" fill="var(--panel-2)" stroke="var(--muted)" stroke-width="1.5"/><circle cx="22" cy="165" r="4.5" fill="var(--muted)"/><circle cx="55" cy="165" r="4.5" fill="var(--muted)"/>';
+  h+='<path d="M36 140C40 122 46 110 56 103" stroke="var(--amber)" stroke-width="2" stroke-dasharray="3 4" fill="none"/><path d="M52 100l8 2-5 6z" fill="var(--amber)"/>';
+  h+=t(94,114,'ステージ','var(--muted)','middle',12)+t(32,81,'サービス','var(--muted)','middle',12)+t(228,81,'サービス','var(--muted)','middle',12)+t(140,184,'プロセッサー席','var(--text)','middle',12)+t(44,184,'倉庫から搬入','var(--amber)','middle',12)+t(138,128,'信号の線','var(--cyan)','start',12);
+  return h+'</svg>'}
+  var mode='';function draw(){var m=el.clientWidth<440?'n':'w';if(m===mode)return;mode=m;el.dataset.m=m;el.innerHTML=m==='n'?narrow():wide()}
+  draw();window.addEventListener('resize',draw);
 })();
 var CAP={
  client:['決める人','クライアント・舞台監督',['交換する・しないを決めるのは相手。こちらは選択肢と、かかる時間を出す','異常は「時刻・場所・症状・今の影響」で伝える。原因を断定しない','窓口は一つ。ばらばらに説明しない'],'tachimawari.html#b-client-normal','クライアントへの言い方','ugoki.html#chief','動きのマニュアル(チーフ)'],
