@@ -3,6 +3,15 @@ const LEAD_URL='https://script.google.com/macros/s/AKfycbyIwcLKFORf3M9rwjf-pfr3R
 const r=document.getElementById('result'),m=document.getElementById('message'),e=document.getElementById('email'),st=document.getElementById('status');const q=new URLSearchParams(location.search).get('service');if(q){const c=f.querySelector('input[value="'+q+'"]');if(c)c.checked=true}
 if(/\/cleancare\/aircon\.html/.test(document.referrer)&&(!q||q==='aircon')){const a=f.querySelector('input[value="aircon"]');if(a&&q==='aircon')a.checked=false;const b=f.querySelector('input[value="business-aircon"]');if(b)b.checked=true;const d=document.getElementById('detail');if(d)d.placeholder='例：オフィスの天井カセット形 3 台。メーカー・型式と、作業できる曜日や時間帯。'}
 const P=new URLSearchParams(location.search);let pl=P.get('place');if(!pl&&/care-facility/.test(document.referrer))pl='care';if(pl){const o=[...document.getElementById('place').options].find(o=>o.dataset.k===pl);if(o)o.selected=true;if(pl==='care'){const c=f.querySelector('input[value="care"]');if(c)c.checked=true;const d=document.getElementById('detail');if(d)d.placeholder='例：特別養護老人ホーム 2 階の共用部(約40坪)と浴室・トイレ。月 2 回の定期清掃で検討しています。';}}
+/* 入口に合うメニューを先に、残りは「ほかの清掃も選ぶ」で開く(L-43) */
+{const s1=f.querySelector('.ct-step'),more=s1&&s1.querySelector('.ct-more'),note=s1&&s1.querySelector('.ct-note');
+if(more&&note){const all=[...s1.querySelectorAll('.ct-menu,.ct-detail-menu')],on=all.filter(l=>l.querySelector('input:checked'));
+const keep=on.length?on:[...s1.querySelectorAll('.ct-menu')],hid=all.filter(l=>!keep.includes(l));
+if(hid.length){const fs=document.createElement('style');fs.textContent='.ct-fold .ct-menu:not(.ct-keep),.ct-fold .ct-detail-menu:not(.ct-keep),.ct-fold .ct-more>h2,.ct-fold .ct-more>p,.ct-fold .ct-more h3{display:none!important}.ct-fold .ct-more{margin-top:14px}.ct-fold .ct-menus:not(:has(.ct-keep)){display:none}.ct-open-more{margin-top:18px;flex-direction:column;gap:4px}html body#top .ct .ct-btn.ct-sub.ct-open-more{line-height:1.4!important;padding:10px 20px!important}.ct-open-more small{font-size:13px;font-weight:700;color:#5b7079}';document.head.appendChild(fs);
+keep.forEach(l=>l.classList.add('ct-keep'));s1.classList.add('ct-fold');
+const ob=document.createElement('button');ob.type='button';ob.className='ct-btn ct-sub ct-open-more';ob.setAttribute('aria-expanded','false');ob.innerHTML='<span>ほかの清掃も選ぶ</span><small>あと '+hid.length+' 項目</small>';
+ob.addEventListener('click',()=>{s1.classList.remove('ct-fold');ob.remove();const i=hid[0]&&hid[0].querySelector('input');if(i)i.focus({preventScroll:true})});
+note.parentNode.insertBefore(ob,note)}}}
 const additionalMenus=new Set(['mirror-polish','tar-removal','screen-replacement']);
 const picked=()=>[...f.querySelectorAll('input[name=menu]:checked')].map(i=>i.dataset.name+(additionalMenus.has(i.value)?'（ほかのクリーニングと同時のみ）':''));
 function link(){const p=picked();e.href='mailto:office@lotusgroupholdings.com?subject='+encodeURIComponent('【清掃の相談】'+(p.length?p.join('・'):'内容から相談'))+'&body='+encodeURIComponent(m.value)}
