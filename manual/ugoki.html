@@ -403,6 +403,9 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .ft:not(.fj-js) svg [data-k]{display:none}
 .ft .fj-steps li:last-child span{color:var(--sub)}
 @media (prefers-reduced-motion:reduce){.fj-js.ft g.cur .ft-lit rect{opacity:.92;fill:#30a46c}}
+/* 図が小さく出る時(図の幅 330px 未満)だけ図の中の字を大きく(JS が .ft-n を付ける。12/14 10 時の回) */
+.ft.ft-n .ft-tx{font-size:17px}.ft.ft-n .ft-tx.s{font-size:16px}.ft.ft-n .ft-chip text{font-size:16px}
+.ft.ft-n .ft-num text{font-size:16px}.ft.ft-n .ft-lnum{font-size:15px}.ft.ft-n .ft-ngt{font-size:15px}.ft.ft-n .ft-bnum{font-size:16px}
 /* 図:積み込みの順番(M-06 続き、12/6 01:28。倉庫の業務2。fig-jiritsu の .fj の枠・段の並びをそのまま使う) */
 .fk .fk-gr{stroke:var(--line);stroke-width:2}
 .fk .fk-cab{fill:var(--panel);stroke:var(--sub);stroke-width:2;stroke-linejoin:round}
@@ -1164,13 +1167,25 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     gs.forEach(function(g){var k=+g.getAttribute('data-k');g.classList.toggle('on',k<=n);g.classList.toggle('cur',k===n)});
     xs.forEach(function(g){g.classList.toggle('gone',n>=+g.getAttribute('data-gone'))});
     bs.forEach(function(b,i){var k=i+1;b.classList.toggle('done',k<n);if(k===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
-    cnt.textContent=n+' / '+N}
+    cnt.textContent=n+' / '+N;if(typeof fit==='function')fit()}
   function stop(t){if(tm){clearInterval(tm);tm=null}play.textContent=t||'▶ 動きで見る'}
   function run(){stop();set(1);play.textContent='■ 止める';
     tm=setInterval(function(){if(s>=N){stop('▶ もう一度');return}set(s+1)},2200)}
   play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
   bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
   set(1);
+  /* 図が小さく出る時(図の幅 330px 未満=スマホ縦・2 列の幅)だけ字を大きくし、はみ出す字を少し寄せる(12/14 10 時の回)。大きく出る時は前と同じ。図に字を足す・並べ替える時は T[n] の番号と「21 個」の確かめを必ず見直す */
+  var sv=f.querySelector('svg'),T=f.querySelectorAll('svg text'),C=f.querySelectorAll('svg .ft-num circle'),L=f.querySelectorAll('svg .ft-lidc'),mode='',
+      nar=[[T[4],'x','249'],[T[7],'x','184'],[T[7],'y','151.5'],[T[8],'x','184'],[T[8],'y','187.5'],[T[9],'x','112'],[T[10],'x','112'],[T[11],'x','60'],[T[11],'y','118'],
+           [T[17],'x','241'],[T[17],'y','148'],[T[18],'x','270'],[T[18],'y','168'],
+           [C[0],'r','11'],[C[0],'cx','184'],[C[1],'r','11'],[C[1],'cx','184'],[L[0],'y','176'],[L[0],'height','16'],[L[1],'y','176'],[L[1],'height','16']];
+  if(T.length===21&&C.length===2&&L.length===2){
+    nar.forEach(function(a){a.push(a[0].getAttribute(a[1]))});
+    var fit=function(){var w=sv.getBoundingClientRect().width;if(!w)return;var m=w<330?'n':'w';if(m===mode)return;mode=m;
+      f.classList.toggle('ft-n',m==='n');nar.forEach(function(a){a[0].setAttribute(a[1],m==='n'?a[2]:a[3])})};
+    fit();
+    if('ResizeObserver' in window)new ResizeObserver(fit).observe(sv);else window.addEventListener('resize',fit);
+  }
   if(!calm&&'IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();if(!touched)run()}})},{threshold:.45});
     io.observe(f.querySelector('svg'));
