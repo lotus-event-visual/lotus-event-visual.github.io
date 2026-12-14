@@ -547,6 +547,8 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 /* 12/11 22時:撤去の「図で見る（八の字巻き）」と倉庫の業務4から #st8-hachi へ飛んだ時、図の見出しが上の帯(375 幅で 97px)の下に隠れていた → 吊り・展示会の図と同じ着地の余白 */
 .fh{scroll-margin-top:110px}
 @media (max-width:560px){.fh{scroll-margin-top:150px}}
+/* 図が小さく出る時(図の幅 330px 未満=スマホ縦・2 列の幅)だけ図の中の字を大きく(JS が #st8-hachi に .fh-n を付ける。12/14 16 時の回)。大きく出る時は前と同じ */
+#st8-hachi.fh-n .fh-tx{font-size:15.5px}#st8-hachi.fh-n .fh-tx.s,#st8-hachi.fh-n .fh-lb,#st8-hachi.fh-n .fh-ct,#st8-hachi.fh-n .fh-sm{font-size:14.5px}
 </style>
 
 <div class="wrap">
@@ -1263,6 +1265,15 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
   bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
   set(1);
+  /* 図が小さく出る時(図の幅 330px 未満=スマホ縦・2 列の幅)だけ .fh-n を付けて字を大きく(12/14 16 時の回)。大きく出る時は前と同じ */
+  /* 字を大きくした時は、輪の横の「同じ」「大きさ」の行の間を少し空け、「左手」を箱から少し離し、上の 2 行目をコネクタから少し離す(字は中身で探す。見つからない字は動かさない。2 行目の y=52 や「左手」の字を変えた・増やした時はここも見直す) */
+  var sv=f.querySelector('svg'),T=[].slice.call(f.querySelectorAll('svg text')),mode='',nar=[];
+  [['左手','x','38'],['同じ','y','153'],['大きさ','y','172']].forEach(function(a){T.forEach(function(e){if(e.textContent===a[0])nar.push([e,a[1],a[2]])})});
+  T.forEach(function(e){if(/(^| )s( |$)/.test(e.getAttribute('class')||'')&&e.getAttribute('y')==='52')nar.push([e,'y','51'])});
+  nar.forEach(function(a){a.push(a[0].getAttribute(a[1]))});
+  var fit=function(){var w=sv.getBoundingClientRect().width;if(!w)return;var m=w<330?'n':'w';if(m===mode)return;mode=m;f.classList.toggle('fh-n',m==='n');nar.forEach(function(a){a[0].setAttribute(a[1],m==='n'?a[2]:a[3])})};
+  fit();
+  if('ResizeObserver' in window)new ResizeObserver(fit).observe(sv);else window.addEventListener('resize',fit);
   if(!calm&&'IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();if(!touched)run()}})},{threshold:.45});
     io.observe(f.querySelector('svg'));
