@@ -517,6 +517,8 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .fq:not(.fj-js) svg [data-k] .fq-m{display:none}
 .fq:not(.fj-js) .fq-st{opacity:.35}
 @media (prefers-reduced-motion:reduce){.fj-js.fq .fq-it{transition:none}.fj-js.fq [data-k]:not(.on) .fq-it{transform:none}}
+/* 図が小さく出る時(図の幅 330px 未満=スマホ縦・2 列の幅)だけ図の中の字を大きく(JS が #wt4-jb に .fq-n を付ける。12/14 22 時の回)。大きく出る時は前と同じ */
+#wt4-jb.fq-n .fq-tx{font-size:15.5px}#wt4-jb.fq-n .fq-tx.s{font-size:14.5px}#wt4-jb.fq-n .fq-ct,#wt4-jb.fq-n .fq-tt,#wt4-jb.fq-n .fq-tt.b,#wt4-jb.fq-n .fq-cn,#wt4-jb.fq-n .fq-pt,#wt4-jb.fq-n .fq-pt.s,#wt4-jb.fq-n .fq-lb,#wt4-jb.fq-n .fq-no{font-size:14px}
 /* 図:八の字巻き(M-06 続き、12/10 4時。撤去 st8。fig-jiritsu の .fj の枠・段の並びをそのまま使う。文の元と根拠は順番表 M-06 の 12/10 4 時の行) */
 .fh{--fh-j:var(--acc);--fh-g:#e0702b}
 .fh .fh-cb{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
@@ -1699,6 +1701,19 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
   bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
   set(1);
+  /* 図が小さく出る時(図の幅 330px 未満=スマホ縦・2 列の幅)だけ .fq-n を付けて字を大きく(12/14 22 時の回)。大きく出る時は前と同じ */
+  /* 字を大きくした時は、小さいテープ「上手」・札「センター」・プロセッサーの箱 2 つを広げ、小さいテープと上のプロセッサーを少し左へ(枠・矢印との間を空ける)、下のプロセッサーと「LED」を少し左へ・「モニターまで」を少し右へ、プロセッサーとケースの番号の字を箱の真ん中へ(元の値で探す。見つからない物は動かさない。図の座標や字を変えた時はここも見直す) */
+  var sv=f.querySelector('svg'),mode='',nar=[];
+  [['rect.fq-tape','x','114','112'],['text.fq-tt','x','131','130'],['rect.fq-tape','width','34','36'],['rect.fq-tape','y','182','180'],['rect.fq-tape','height','15','19'],['text.fq-tt','y','193','194.5'],
+   ['rect.fq-tape','x','130','128'],['rect.fq-tape','width','62','66'],
+   ['rect.fq-pr','x','90','84'],['rect.fq-pr','width','88','96'],['text.fq-pt','x','134','132'],['text.fq-pt','y','115.5','116'],
+   ['rect.fq-pr','x','124','106'],['rect.fq-pr','width','72','92'],['text.fq-pt','x','160','152'],['text.fq-pt','y','159.5','160.5'],
+   ['text.fq-no','y','174','175'],['text.fq-no','y','193','194'],['text.fq-no','y','212','213']].forEach(function(a){
+    [].slice.call(sv.querySelectorAll(a[0])).forEach(function(e){if(e.getAttribute(a[1])===a[2])nar.push([e,a[1],a[3],a[2]])})});
+  [['モニターまで','x','246'],['LED','x','85']].forEach(function(a){[].slice.call(sv.querySelectorAll('text')).forEach(function(e){if(e.textContent===a[0])nar.push([e,a[1],a[2],e.getAttribute(a[1])])})});
+  var fit=function(){var w=sv.getBoundingClientRect().width;if(!w)return;var m=w<330?'n':'w';if(m===mode)return;mode=m;f.classList.toggle('fq-n',m==='n');nar.forEach(function(a){a[0].setAttribute(a[1],m==='n'?a[2]:a[3])})};
+  fit();
+  if('ResizeObserver' in window)new ResizeObserver(fit).observe(sv);else window.addEventListener('resize',fit);
   if(!calm&&'IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();if(!touched)run()}})},{threshold:.45});
     io.observe(f.querySelector('svg'));
