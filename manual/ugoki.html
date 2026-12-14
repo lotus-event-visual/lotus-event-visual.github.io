@@ -272,6 +272,8 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .fj-go{display:flex;align-items:center;min-height:44px;padding:0 14px;border-top:1px solid var(--line);font-size:14px;font-weight:700;color:var(--acc);text-decoration:none}
 @media (max-width:560px){.fj{margin-left:-54px}.fj-b{grid-template-columns:minmax(0,1fr);padding:8px 8px 2px}.fj svg{margin:0 auto}}
 @media (prefers-reduced-motion:reduce){.fj *{transition:none!important;animation:none!important}}
+/* 図が小さく出る時(図の幅 330px 未満=スマホ縦・2 列の幅)だけ図の中の字を大きく(JS が #fj-jiritsu に .fj-n を付ける。12/14 13 時の回)。大きく出る時は前と同じ */
+#fj-jiritsu.fj-n .tx{font-size:15px}#fj-jiritsu.fj-n .tx.s{font-size:14.3px}#fj-jiritsu.fj-n .ngt{font-size:14.3px}
 
 .fs{margin:12px 0 6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .fs-h{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -901,6 +903,13 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
   bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
   set(N);
+  /* 図が小さく出る時(図の幅 330px 未満)だけ .fj-n を付けて字を大きく(12/14 13 時の回)。大きく出る時は前と同じ */
+  /* 字を大きくした時は、右端の「通り」と左端の「固定」を少し内へ寄せる(図に字を足す・並べ替える時は T[n] の番号と「11 個」の確かめを見直す) */
+  var sv=f.querySelector('svg'),T=f.querySelectorAll('svg text'),mode='',nar=T.length===11&&T[4].textContent==='通り'&&T[6].textContent==='固定'?[[T[4],'x','288'],[T[6],'x','2']]:[];
+  nar.forEach(function(a){a.push(a[0].getAttribute(a[1]))});
+  var fit=function(){var w=sv.getBoundingClientRect().width;if(!w)return;var m=w<330?'n':'w';if(m===mode)return;mode=m;f.classList.toggle('fj-n',m==='n');nar.forEach(function(a){a[0].setAttribute(a[1],m==='n'?a[2]:a[3])})};
+  fit();
+  if('ResizeObserver' in window)new ResizeObserver(fit).observe(sv);else window.addEventListener('resize',fit);
   if(!calm&&'IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();if(!touched)run()}})},{threshold:.45});
     io.observe(f.querySelector('svg'));
