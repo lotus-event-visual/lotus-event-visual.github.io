@@ -479,6 +479,8 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .fn:not(.fj-js) .fn-stack{opacity:.28}
 .fn .fj-steps li:last-child span{color:var(--sub)}
 @media (prefers-reduced-motion:reduce){.fj-js.fn .fn-it{transition:none}.fj-js.fn [data-k]:not(.on) .fn-it{transform:none}}
+/* 図が小さく出る時(図の幅 330px 未満=スマホ縦・2 列の幅)だけ図の中の字を大きく(JS が #wt3-ng に .fn-n を付ける。12/14 19 時の回)。大きく出る時は前と同じ */
+#wt3-ng.fn-n .fn-tx{font-size:15.5px}#wt3-ng.fn-n .fn-tx.s{font-size:14.5px}#wt3-ng.fn-n .fn-ct,#wt3-ng.fn-n .fn-tt{font-size:14px}
 /* 図:現場準備の流れ(M-06 続き、12/9 22時。倉庫の業務4。fig-ng の .fj の枠・段の並びをそのまま使う。文は同じ段の key・チェック・先輩の日報の言葉だけ) */
 .fq .fq-gr{stroke:var(--line);stroke-width:2}
 .fq .fq-bd{fill:#fff;stroke:var(--ink);stroke-width:1.5}.fq .fq-clip{fill:var(--sub)}
@@ -1574,6 +1576,16 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
   bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
   set(1);
+  /* 図が小さく出る時(図の幅 330px 未満=スマホ縦・2 列の幅)だけ .fn-n を付けて字を大きく(12/14 19 時の回)。大きく出る時は前と同じ */
+  /* 字を大きくした時は、札「番号・症状」の幅を広げて左へ、NG のテープを高く、「担当者へ」「次の担当へ」を少し右へ(元の値で探す。見つからない物は動かさない。図の座標や字を変えた時はここも見直す) */
+  var sv=f.querySelector('svg'),mode='',nar=[];
+  [['rect.fn-chip','x','168','152'],['rect.fn-chip','width','66','82'],['text.fn-ct','x','201','193'],
+   ['rect.fn-tape','y','164','162'],['rect.fn-tape','y','196','194'],['text.fn-tt','y','173','174.5'],['text.fn-tt','y','205','206.5']].forEach(function(a){
+    [].slice.call(sv.querySelectorAll(a[0])).forEach(function(e){if(e.getAttribute(a[1])===a[2]){nar.push([e,a[1],a[3],a[2]]);if(a[0]==='rect.fn-tape')nar.push([e,'height','15','11'])}})});
+  [['担当者へ','x','287'],['次の担当へ','x','278']].forEach(function(a){[].slice.call(sv.querySelectorAll('text')).forEach(function(e){if(e.textContent===a[0])nar.push([e,a[1],a[2],e.getAttribute(a[1])])})});
+  var fit=function(){var w=sv.getBoundingClientRect().width;if(!w)return;var m=w<330?'n':'w';if(m===mode)return;mode=m;f.classList.toggle('fn-n',m==='n');nar.forEach(function(a){a[0].setAttribute(a[1],m==='n'?a[2]:a[3])})};
+  fit();
+  if('ResizeObserver' in window)new ResizeObserver(fit).observe(sv);else window.addEventListener('resize',fit);
   if(!calm&&'IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();if(!touched)run()}})},{threshold:.45});
     io.observe(f.querySelector('svg'));
