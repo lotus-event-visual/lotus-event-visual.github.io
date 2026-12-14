@@ -445,6 +445,8 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .fk .fj-steps li:last-child span{color:var(--sub)}
 .fk:not(.fj-js) .fk-hl{opacity:0}
 @media (prefers-reduced-motion:reduce){.fj-js.fk .fk-it{transition:none}.fj-js.fk [data-k]:not(.on) .fk-it{transform:none}}
+/* 図が小さく出る時(図の幅 330px 未満=スマホ縦・2 列の幅)だけ図の中の字を大きく(JS が #wt2-tsumi に .fk-n を付ける。12/15 1 時の回)。大きく出る時は前と同じ */
+#wt2-tsumi.fk-n .fk-tx{font-size:15.5px}#wt2-tsumi.fk-n .fk-tx.s{font-size:14.5px}#wt2-tsumi.fk-n .fk-num text{font-size:14px}#wt2-tsumi.fk-n .fk-chip text{font-size:16px}
 .np{margin:20px 0 6px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:0 12px 6px}.np-h{display:inline-flex;align-items:center;gap:6px;position:relative;top:-11px;margin:0 0 -8px -4px;padding:4px 12px 4px 9px;background:var(--tape);color:var(--tape-ink);font-weight:700;font-size:13.5px;line-height:1.4;border-radius:2px;transform:rotate(-1.5deg);box-shadow:0 1px 2px rgba(0,0,0,.12)}.np-h svg{width:15px;height:15px;flex:none}.np-s{margin:0 0 2px;font-size:13.5px;color:var(--sub);line-height:1.5}.np-l{list-style:none;margin:0;padding:0}.np-l li{position:relative;padding:8px 0 8px 20px;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.6}.np-l li:first-child{border-top:0}.np-l li::before{content:"";position:absolute;left:3px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--acc)}
 .box.m2 b{display:block;margin-bottom:2px}.sakiyomi{margin:4px 0 2px;padding-left:1.5em}.sakiyomi li{margin:4px 0;line-height:1.6}.sakiyomi li::marker{color:var(--acc);font-weight:700}#sakiyomi,#base{scroll-margin-top:110px}@media (max-width:560px){#sakiyomi,#base{scroll-margin-top:150px}}/* 図:戻ってきたNGの流れ(M-06 続き、12/9 16時。倉庫の業務3。fig-jiritsu の .fj の枠・段の並びをそのまま使う。文は同じ段の key・チェック・先輩の日報の言葉だけ) */
 .fn .fn-gr{stroke:var(--line);stroke-width:2}
@@ -1473,6 +1475,14 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
   bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
   set(1);
+  /* 図が小さく出る時(図の幅 330px 未満=スマホ縦・2 列の幅)だけ .fk-n を付けて字を大きく(12/15 1 時の回)。大きく出る時は前と同じ */
+  /* 字を大きくした時は、番号の丸を少し大きく(r 9→10)して 2 上へ・数字も 1.5 上へ(黄色い枠にくっつかないように。元の値で探す。見つからない物は動かさない。図の座標や字を変えた時はここも見直す) */
+  var sv=f.querySelector('svg'),mode='',nar=[];
+  [].slice.call(sv.querySelectorAll('.fk-num circle')).forEach(function(e){if(e.getAttribute('r')==='9'){var c=e.getAttribute('cy');nar.push([e,'r','10','9']);nar.push([e,'cy',String(+c-2),c])}});
+  [].slice.call(sv.querySelectorAll('.fk-num text')).forEach(function(e){var y=e.getAttribute('y');nar.push([e,'y',String(+y-1.5),y])});
+  var fit=function(){var w=sv.getBoundingClientRect().width;if(!w)return;var m=w<330?'n':'w';if(m===mode)return;mode=m;f.classList.toggle('fk-n',m==='n');nar.forEach(function(a){a[0].setAttribute(a[1],m==='n'?a[2]:a[3])})};
+  fit();
+  if('ResizeObserver' in window)new ResizeObserver(fit).observe(sv);else window.addEventListener('resize',fit);
   if(!calm&&'IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();if(!touched)run()}})},{threshold:.45});
     io.observe(f.querySelector('svg'));

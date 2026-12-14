@@ -266,6 +266,8 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 
 /* M-05 12/12 1時:「次はこれ」の札(.nxb)10.5px→12px。スマホで 12px より小さい字は読みにくい(Chrome Lighthouse の読みやすい字の大きさの点検は 12px が境)。右の札(.jbp 13px)より一段小さく、見出しの字(15px)より目立ちすぎない大きさ。上下の位置と左右の余白を字に合わせた。動きは足さない。根拠:https://developer.chrome.com/docs/lighthouse/seo/font-size */
 .nxb{font-size:12px;padding:1px 8px;vertical-align:1px}
+/* M-05 12/15 4時:役ごとの覚える順番の路線図(#jb-map)が小さく出る時(SVG の幅 330px 未満)だけ図の中の字を大きく(JS が .jm-n を付ける)。数字 16→17・段の名前 14→15.5・「0 / 6」13→15.5。幅 305 で最小 10.1→12.0px。大きく出る時は前と同じ。根拠:WCAG 2.2 1.4.10 https://www.w3.org/TR/WCAG22/ ・Chrome Lighthouse の字の大きさ 12px https://developer.chrome.com/docs/lighthouse/seo/font-size */
+#jb-map.jm-n text[font-size="16"]{font-size:17px}#jb-map.jm-n text[font-size="14"]{font-size:15.5px}#jb-map.jm-n text[font-size="13"]{font-size:15.5px}
 </style>
 </head>
 <body>
@@ -655,6 +657,10 @@ LK.tree($('#stage'),show);
   box.addEventListener('click',function(ev){var b=ev.target.closest('.jbk');if(!b)return;var k=b.dataset.k;if(done[k])delete done[k];else done[k]=1;save();draw()});
   document.querySelectorAll('[data-jb]').forEach(function(b){b.addEventListener('click',function(){cur=b.dataset.jb;save();draw()})});
   draw();
+  /* 路線図が小さく出る時(SVG の幅 330px 未満=画面 305〜約 360)だけ、#jb-map に .jm-n を付けて図の中の字を大きく(12/15 4 時の回)。広い時の SVG は前と同じ。役を替えて描き直しても .jm-n は残る */
+  var jmm='',jmf=function(){var sv=map.querySelector('svg');if(!sv)return;var w=sv.getBoundingClientRect().width;if(!w)return;var m=w<330?'n':'w';if(m===jmm)return;jmm=m;map.classList.toggle('jm-n',m==='n')};
+  jmf();
+  if('ResizeObserver' in window)new ResizeObserver(jmf).observe(map);else window.addEventListener('resize',jmf);
   if(hm){var sec=document.getElementById('junban');if(sec)sec.scrollIntoView()}
 })();
 </script>
