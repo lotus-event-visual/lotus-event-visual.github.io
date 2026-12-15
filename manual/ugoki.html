@@ -559,6 +559,63 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 @media (max-width:560px){.fh{scroll-margin-top:150px}}
 /* 図が小さく出る時(図の幅 330px 未満=スマホ縦・2 列の幅)だけ図の中の字を大きく(JS が #st8-hachi に .fh-n を付ける。12/14 16 時の回)。大きく出る時は前と同じ */
 #st8-hachi.fh-n .fh-tx{font-size:15.5px}#st8-hachi.fh-n .fh-tx.s,#st8-hachi.fh-n .fh-lb,#st8-hachi.fh-n .fh-ct,#st8-hachi.fh-n .fh-sm{font-size:14.5px}
+/* 図:一人ずつに渡す3つ(M-06 続き、12/15 16 時の回。チーフの ct6。.fj の枠・段の並びをそのまま使う。文は同じ段の key・GOOD/NG・チェック(c20a・c10a〜c10h・c20b)の言葉だけ) */
+.fw{--w1:#d6336c;--w2:#0c8599;--w3:#e0a800}
+.fw .fw-gr{stroke:var(--line);stroke-width:2}
+.fw .fw-wall rect{fill:#1c1f24;stroke:var(--sub);stroke-width:1.5}.fw .fw-wall path{stroke:#4a515c;stroke-width:1.2}
+.fw .fw-lb{font:700 12.5px/1 var(--f-body);fill:var(--sub);text-anchor:middle}
+.fw .p-l{fill:#3e63dd;stroke:#fff;stroke-width:1.4}.fw .p-g{fill:#30a46c;stroke:#fff;stroke-width:1.4}.fw .p-b{fill:var(--tape);stroke:#2a2100;stroke-width:1.4}
+.fw .p-no{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-dasharray:4 3}
+.fw .fw-chief use{fill:#15191c;stroke:#fff;stroke-width:1.6}.fw .fw-chief rect{fill:var(--tape)}.fw .fw-chief .fw-lb{fill:var(--ink)}
+.fw .fw-chip{fill:var(--tape)}.fw .fw-ct{font:800 13.5px/1 var(--f-body);fill:var(--tape-ink);text-anchor:middle}
+.fw .fw-chip.k{fill:var(--panel);stroke:var(--ink);stroke-width:1.6}.fw .fw-ct.k{fill:var(--ink)}
+.fw .fw-pl{font:800 16px/1 var(--f-body);fill:var(--ink);text-anchor:middle}
+.fw .fw-lt{font:700 13px/1 var(--f-body);fill:var(--ink)}.fw .fw-lt.b{text-anchor:middle}
+.fw .fw-q{font:800 17px/1 var(--f-body);fill:var(--ink);text-anchor:middle}
+.fw .fw-ar{stroke:var(--tape);stroke-width:3;stroke-dasharray:7 5;fill:none}.fw .fw-arh{fill:var(--tape)}
+.fw .fw-bl rect{fill:var(--panel);stroke:var(--ink);stroke-width:1.8}.fw .fw-bl path{stroke:var(--ink);stroke-width:5}.fw .fw-bl .dr{fill:var(--ink)}
+.fw .fw-ng{fill:var(--safe-bg);stroke:#d93a2b;stroke-width:2}.fw .fw-nt{font:800 14px/1 var(--f-body);fill:var(--safe-ink);text-anchor:middle}
+.fw .fw-hl{fill:none;stroke:var(--tape);stroke-width:3}.fw .fw-hl.d{stroke-dasharray:7 5}
+.fw .fw-bub{fill:#fff;stroke:var(--ink);stroke-width:1.5}.fw .fw-sp{font:700 15.5px/1 var(--f-body);fill:#1c1f24;text-anchor:middle}
+.fw .u1,.fw .u2,.fw .u3{stroke-width:4;stroke-linecap:round}.fw .u1{stroke:var(--w1)}.fw .u2{stroke:var(--w2)}.fw .u3{stroke:var(--w3)}
+.fw .fw-z2,.fw .fw-z3{fill:none;stroke-width:3;stroke-dasharray:6 4}.fw .fw-z2{stroke:var(--w2)}.fw .fw-z3{stroke:var(--w3)}
+.fw .fw-tg .c1{fill:var(--w1)}.fw .fw-tg .c2{fill:var(--w2)}.fw .fw-tg .c3{fill:var(--w3)}.fw .fw-tg text{font:800 13.5px/1 var(--f-body);fill:#fff;text-anchor:middle}.fw .fw-tg .c3+text{fill:#1c1f24}
+.fw .fw-wv{fill:none;stroke:var(--tape);stroke-width:3;stroke-linecap:round}
+.fw .fw-ps circle{fill:#d93a2b}.fw .fw-ps path{stroke:#fff;stroke-width:4;stroke-linecap:round}
+.fw .fw-tx{font:700 15px/1 var(--f-body);fill:var(--ink);text-anchor:middle}.fw .fw-tx.s{font-size:13.5px}
+.fw .fw-cc circle{fill:none;stroke:#1c1f24;stroke-width:1.5}
+.fw .fj-steps li:last-child span{color:var(--sub)}.fw .fj-steps li:last-child b{color:var(--ink)}.fw .fj-steps li:nth-child(3) span{color:var(--safe-ink)}.fw .fj-steps li:nth-child(3) b{color:var(--ink)}
+.fj-js.fw .fw-m{opacity:0;transition:opacity .3s ease}
+.fj-js.fw .cur .fw-m{opacity:1}
+.fw:not(.fj-js) .fw-m{display:none}.fw:not(.fj-js) [data-k="4"] .fw-m{display:inline}
+.fj-js.fw .p-mv{transition:transform 1.1s ease .3s}
+.fj-js.fw[data-s="6"] .p-mv{transform:translateX(232px)}
+#ct6-wata.fw-n .fw-tx{font-size:16.5px}#ct6-wata.fw-n .fw-tx.s{font-size:15px}#ct6-wata.fw-n .fw-lb,#ct6-wata.fw-n .fw-lt,#ct6-wata.fw-n .fw-ct,#ct6-wata.fw-n .fw-nt,#ct6-wata.fw-n .fw-tg text{font-size:15.1px}
+/* 図:先に話をつける相手(M-06 続き、12/15 16 時の回。チーフの ct8。.fj の枠・段の並びをそのまま使う。文は同じ段の key・チェック(c7a〜c7e・c31a)の言葉だけ) */
+.fy .fy-gr{stroke:var(--line);stroke-width:2}
+.fy .fy-bm{stroke:var(--sub);stroke-width:5;stroke-linecap:round}.fy .fy-ch{stroke:var(--ink);stroke-width:2}.fy .fy-mo{fill:#c9761a;stroke:var(--ink);stroke-width:1.2}
+.fy .fy-tr{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.fy .fy-wall rect{fill:#1c1f24;stroke:var(--sub);stroke-width:1.5}.fy .fy-wall path{stroke:#4a515c;stroke-width:1.2}
+.fy .fy-li{fill:#7a5bd6;stroke:var(--ink);stroke-width:1.2}
+.fy .fy-sp rect{fill:#3a4149;stroke:var(--sub);stroke-width:1.3}.fy .fy-sp circle{fill:#8b95a0}
+.fy .fy-st{fill:#a9793f;stroke:var(--ink);stroke-width:1.2}
+.fy .fy-pb{fill:#fff;stroke:var(--ink);stroke-width:1.8}.fy .fy-bo{fill:#d93a2b}
+.fj-js.fy .fy-x{opacity:.28;transition:opacity .35s ease}.fj-js.fy .fy-x.hit{opacity:1}
+.fy .fy-tg rect{fill:var(--tape)}.fy .fy-tg text{font:800 13px/1 var(--f-body);fill:var(--tape-ink);text-anchor:middle}.fy .fy-ld{stroke:var(--tape);stroke-width:3;fill:none;stroke-linecap:round}
+.fy .fy-ar{stroke:#d6336c;stroke-width:3.4;fill:none}.fy .fy-arh{fill:#d6336c}
+.fy .fy-dm{stroke:#0c8599;stroke-width:3;fill:none}
+.fy .fy-cp rect{fill:#fff;stroke:var(--ink);stroke-width:1.6}.fy .fy-cp path{stroke:#5a6168;stroke-width:2.4;stroke-linecap:round}
+.fy .fy-pt{fill:none;stroke:#d6336c;stroke-width:3.4}
+.fy .fy-zn{fill:color-mix(in srgb,var(--tape) 24%,transparent);stroke:var(--tape);stroke-width:2.6;stroke-dasharray:6 4}
+.fy .fy-zn.u{fill:none;stroke:#d6336c}.fy .fy-tg rect.u{fill:#d6336c}.fy .fy-tg text.u{fill:#fff}.fy .fy-bx rect{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}
+.fy .fy-ca{fill:none;stroke:#0c8599;stroke-width:3.4;stroke-linejoin:round}
+.fy .fy-hl{fill:none;stroke:var(--tape);stroke-width:3}.fy .fy-hl.p{stroke:#d6336c}.fy .fy-ld.p{stroke:#d6336c;stroke-width:3;fill:none}
+.fy .fy-bub{fill:#fff;stroke:var(--ink);stroke-width:1.5}.fy .fy-q{font:700 15px/1 var(--f-body);fill:#1c1f24;text-anchor:middle}
+.fy .fy-tx{font:700 15px/1 var(--f-body);fill:var(--ink);text-anchor:middle}.fy .fy-tx.s{font-size:13.5px}
+.fy .fj-steps li:last-child span{color:var(--sub)}.fy .fj-steps li:last-child b{color:var(--ink)}
+.fj-js.fy .fy-m{opacity:0;transition:opacity .3s ease}.fj-js.fy .cur .fy-m{opacity:1}
+.fy:not(.fj-js) .fy-m{display:none}
+#ct8-aite.fy-n .fy-tx{font-size:16.5px}#ct8-aite.fy-n .fy-tx.s{font-size:15.1px}#ct8-aite.fy-n .fy-tg text{font-size:15.1px}
 </style>
 
 <div class="wrap">
@@ -1558,10 +1615,10 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
       <text class="fn-tx s" x="285" y="109">担当者へ</text>
       <text class="fn-tx" x="160" y="36">直せない物は担当者へ</text><text class="fn-tx s" x="160" y="60">自分で修理・通電しない</text></g></g>
     <g data-k="6"><g class="fn-m">
-      <g class="fn-sheet"><rect x="196" y="88" width="40" height="52" rx="3"/><path d="M202 100 H230 M202 108 H230 M202 116 H224 M202 124 H230"/></g>
+      <g transform="translate(0 -13)"><g class="fn-sheet"><rect x="196" y="88" width="40" height="52" rx="3"/><path d="M202 100 H230 M202 108 H230 M202 116 H224 M202 124 H230"/></g>
       <path class="fn-pen" d="M226 134 L240 112"/>
       <path class="fn-ar" d="M246 122 H282"/><path class="fn-arh" d="M280 116 L292 122 L280 128 Z"/>
-      <text class="fn-tx s" x="276" y="104">次の担当へ</text>
+      <text class="fn-tx s" x="276" y="104">次の担当へ</text></g>
       <text class="fn-tx" x="160" y="36">書き残して、次の担当へ</text><text class="fn-tx s" x="160" y="60">症状・入れ替え・メンテした範囲</text></g></g>
   </svg>
   <ol class="fj-steps">
@@ -1879,6 +1936,108 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <h3>何人要るかを出し、一人ずつに仕事を渡す</h3>
     <p class="key">工程ごとに人数を出して足す。一人ずつに「担当・持ち場・終わったら次」を渡す。</p>
     <div class="box say"><div><span class="ok">GOOD</span>「◯◯さん、このカーゴ3台をLED溜め場の下手側までお願いします。終わったら声かけてください。」</div><div><span class="ng">NG</span>「それ、あっち持ってって」／何も渡さず「適当に手伝って」</div></div>
+    <figure class="fj fw" id="ct6-wata" aria-labelledby="fw-t">
+  <div class="fj-h"><span class="fj-t" id="fw-t">図で見る｜一人ずつに渡す3つ</span><span class="fj-c" aria-hidden="true">1 / 6</span><button type="button" class="fj-play">▶ 動きで見る</button></div>
+  <div class="fj-b">
+  <svg viewBox="0 0 320 250" role="img" aria-label="人を数えて仕事を渡す流れの図。工程ごとに人数を出して足す、足りないと分かった時点で会社へ上げる、高所・重量物・通電など危ない作業は経験のある人にだけ割り振る、一人ずつに担当・持ち場・終わったら次の3つを渡す、始まる前に全員へ今日の流れ・危ない所・異常時の連絡順を伝える、途中で進みを見て止まっている班から手の空いた人を動かす、の6つ">
+    <defs>
+      <symbol id="fw-p" viewBox="-12 -24 24 48"><circle cx="0" cy="-15" r="7.5"/><path d="M-10.5 22 V3 Q-10.5 -5.5 0 -5.5 Q10.5 -5.5 10.5 3 V22 Z"/></symbol>
+    </defs>
+    <g class="fw-base">
+      <g class="fw-wall"><rect x="106" y="158" width="108" height="56" rx="2"/><path d="M133 158 V214 M160 158 V214 M187 158 V214 M106 186 H214"/></g>
+      <path class="fw-gr" d="M6 226 H314"/>
+      <text class="fw-lb" x="46" y="243">下手</text><text class="fw-lb" x="274" y="243">上手</text>
+    </g>
+    <g data-k="1">
+      <g class="fw-crew">
+        <use class="p-l" href="#fw-p" x="18" y="178" width="24" height="48"/>
+        <use class="p-b p-mv" href="#fw-p" x="50" y="178" width="24" height="48"/>
+        <use class="p-l" href="#fw-p" x="112" y="178" width="24" height="48"/>
+        <use class="p-b" href="#fw-p" x="184" y="178" width="24" height="48"/>
+        <use class="p-g" href="#fw-p" x="246" y="178" width="24" height="48"/>
+      </g>
+      <g class="fw-m">
+        <g class="fw-lg"><use class="p-l" href="#fw-p" x="12" y="78" width="13" height="26"/><text class="fw-lt" x="30" y="97">スタッフ</text>
+          <use class="p-g" href="#fw-p" x="116" y="78" width="13" height="26"/><text class="fw-lt" x="134" y="97">外注さん</text>
+          <use class="p-b" href="#fw-p" x="214" y="78" width="13" height="26"/><text class="fw-lt" x="232" y="97">バイトさん</text></g>
+        <rect class="fw-chip k" x="8" y="120" width="52" height="26" rx="13"/><text class="fw-ct k" x="34" y="138">金具</text>
+        <text class="fw-pl" x="71" y="140">＋</text>
+        <rect class="fw-chip k" x="82" y="120" width="102" height="26" rx="13"/><text class="fw-ct k" x="133" y="138">LED取付</text>
+        <text class="fw-pl" x="195" y="140">＋</text>
+        <rect class="fw-chip k" x="206" y="120" width="66" height="26" rx="13"/><text class="fw-ct k" x="239" y="138">長引き</text><text class="fw-pl" x="293" y="140">＋…</text>
+        <text class="fw-tx" x="160" y="30">工程ごとに人数を出して、足す</text><text class="fw-tx s" x="160" y="54">人は3つに分けて数える</text></g></g>
+    <g data-k="2"><g class="fw-m">
+      <use class="p-no" href="#fw-p" x="282" y="178" width="24" height="48"/><text class="fw-q" x="294" y="216">？</text>
+      <path class="fw-ar" d="M292 170 C290 146 268 128 232 120"/><path class="fw-arh" d="M236 112 L222 117 L233 127 Z"/>
+      <g class="fw-bl"><rect x="172" y="82" width="42" height="56" rx="2"/><path d="M180 92 H188 M198 92 H206 M180 104 H188 M198 104 H206 M180 116 H188 M198 116 H206"/><rect class="dr" x="187" y="124" width="12" height="14"/></g>
+      <text class="fw-lt b" x="146" y="116">会社</text>
+      <text class="fw-tx" x="160" y="30">足りないと分かった時点で、会社へ</text><text class="fw-tx s" x="160" y="54">現場の当日より前に上げる</text></g></g>
+    <g data-k="3"><g class="fw-m">
+      <rect class="fw-ng" x="16" y="84" width="70" height="28" rx="6"/><text class="fw-nt" x="51" y="103">高所</text>
+      <rect class="fw-ng" x="102" y="84" width="70" height="28" rx="6"/><text class="fw-nt" x="137" y="103">通電</text>
+      <rect class="fw-ng" x="216" y="84" width="88" height="28" rx="6"/><text class="fw-nt" x="260" y="103">重量物</text>
+      <path class="fw-ar" d="M46 118 C44 134 36 146 32 158 M134 118 C134 134 128 146 126 158 M258 118 V158"/><path class="fw-arh" d="M25 156 L39 159 L29 169 Z M119 156 L133 158 L124 169 Z M251 157 H265 L258 169 Z"/>
+      <rect class="fw-hl" x="14" y="172" width="32" height="52" rx="5"/><rect class="fw-hl" x="108" y="172" width="32" height="52" rx="5"/><rect class="fw-hl" x="242" y="172" width="32" height="52" rx="5"/>
+      <text class="fw-tx" x="160" y="30">危ない作業は、</text><text class="fw-tx" x="160" y="54">経験のある人にだけ割り振る</text></g></g>
+    <g data-k="4"><g class="fw-m">
+      <path class="fw-bub" d="M22 72 H298 Q306 72 306 80 V128 Q306 136 298 136 H176 L160 150 L158 136 H22 Q14 136 14 128 V80 Q14 72 22 72 Z"/>
+      <path class="u2" d="M146 101 H174"/><path class="u1" d="M193 101 H236"/><path class="u3" d="M61 129 H243"/>
+      <g class="fw-cc"><circle cx="74.75" cy="89.5" r="6.4"/><circle cx="90.25" cy="89.5" r="6.4"/></g><text class="fw-sp" x="105.75 121.25 136.75 152.25 167.75 183.25 198.75 214.25 229.75 245.25" y="95">さんは下手の金具班。</text><text class="fw-sp" x="67 82.5 98 113.5 129 144.5 160 175.5 191 206.5 222 237.5 253" y="123">終わったら上手の長引きへ。</text>
+      <rect class="fw-z2" x="10" y="169" width="72" height="55" rx="6"/><rect class="fw-z3" x="238" y="169" width="72" height="55" rx="6"/>
+      <text class="fw-tx" x="160" y="30">一人ずつに、3つ渡す</text>
+      <g class="fw-tg"><rect class="c1" x="26" y="42" width="66" height="22" rx="11"/><text x="59" y="58">担当</text><rect class="c2" x="100" y="42" width="76" height="22" rx="11"/><text x="138" y="58">持ち場</text><rect class="c3" x="184" y="42" width="110" height="22" rx="11"/><text x="239" y="58">終わったら次</text></g></g></g>
+    <g data-k="5"><g class="fw-m">
+      <rect class="fw-chip" x="8" y="84" width="92" height="28" rx="14"/><text class="fw-ct" x="54" y="103">今日の流れ</text>
+      <rect class="fw-chip" x="106" y="84" width="76" height="28" rx="14"/><text class="fw-ct" x="144" y="103">危ない所</text>
+      <rect class="fw-chip" x="188" y="84" width="124" height="28" rx="14"/><text class="fw-ct" x="250" y="103">異常時の連絡順</text>
+      <path class="fw-wv" d="M147 150 Q160 139 173 150 M136 141 Q160 120 184 141"/><rect class="fw-hl d" x="8" y="166" width="304" height="58" rx="8"/>
+      <text class="fw-tx" x="160" y="30">始まる前に、全員へ</text><text class="fw-tx s" x="160" y="54">この3つを伝えてから始める</text></g></g>
+    <g data-k="6"><g class="fw-m">
+      <g class="fw-ps"><circle cx="42" cy="150" r="13"/><path d="M37.5 144 V156 M46.5 144 V156"/></g>
+      <path class="fw-ar" d="M66 168 C84 108 218 108 284 164"/><path class="fw-arh" d="M288 155 L294 172 L277 167 Z"/>
+      <text class="fw-lt b" x="51" y="128">止まっている</text>
+      <text class="fw-tx" x="160" y="30">止まっている班から、空いた人を動かす</text><text class="fw-tx s" x="160" y="54">終わらない見込みは、早めに会社へ</text></g></g>
+    <g class="fw-chief"><use href="#fw-p" x="146" y="172" width="28" height="56"/><rect x="148" y="202" width="24" height="6"/><text class="fw-lb" x="160" y="243">チーフ</text></g>
+  </svg>
+  <ol class="fj-steps">
+    <li><button type="button"><i>1</i><span><b>工程ごとに人数を出して、足す</b>搬入・金具・LED取付・配線長引き・プロセッサー・高所・本番・撤去・積み込み。LOTUSスタッフ・外注さん・バイトさんを分けて数える（積み込みはゲート2人＋積む人5人が目安）</span></button></li>
+    <li><button type="button"><i>2</i><span><b>足りないと分かった時点で、会社へ</b>現場の当日になってから気づかないようにする。同じ日の他の案件と人を取り合っていないかも、準備の前に確かめる</span></button></li>
+    <li><button type="button"><i>3</i><span><b>危ない作業は、経験のある人にだけ</b>高所・重量物・通電などは、経験のある人にだけ割り振る</span></button></li>
+    <li><button type="button"><i>4</i><span><b>一人ずつに「担当・持ち場・終わったら次」</b>「◯◯さんは下手の金具班。終わったら上手の長引きへ」。「それ、あっち持ってって」「適当に手伝って」で終わらせない</span></button></li>
+    <li><button type="button"><i>5</i><span><b>始まる前に、全員へ</b>今日の流れ・危ない所・異常時の連絡順を伝える。バイトさんの人数の配置と指示役（誰が何人を見るか）も決めておく</span></button></li>
+    <li><button type="button"><i>6</i><span><b>途中で進みを見て、人を動かす</b>止まっている班から、手の空いた人を動かす。終わらない見込みが出た時点で、早めに会社へ報告する</span></button></li>
+  </ol>
+  </div>
+  <a class="fj-go" href="kata.html#t-tanomu">そのままやる型（人に頼む）で言い方を見る →</a>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('ct6-wata');if(!f||!f.querySelectorAll)return;
+  f.classList.add('fj-js');
+  var gs=[].slice.call(f.querySelectorAll('svg [data-k]')),
+      bs=[].slice.call(f.querySelectorAll('.fj-steps button')),cnt=f.querySelector('.fj-c'),play=f.querySelector('.fj-play'),
+      N=bs.length,s=1,tm=null,touched=false,
+      calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function set(n){s=n;
+    gs.forEach(function(g){var k=+g.getAttribute('data-k');g.classList.toggle('on',k<=n);g.classList.toggle('cur',k===n)});f.setAttribute('data-s',n);
+    bs.forEach(function(b,i){var k=i+1;b.classList.toggle('done',k<n);if(k===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+    cnt.textContent=n+' / '+N}
+  function stop(t){if(tm){clearInterval(tm);tm=null}play.textContent=t||'▶ 動きで見る'}
+  function run(){stop();set(1);play.textContent='■ 止める';
+    tm=setInterval(function(){if(s>=N){stop('▶ もう一度');return}set(s+1)},2200)}
+  play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
+  bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
+  set(1);
+  /* 図が小さく出る時(図の幅 330px 未満=スマホ縦)だけ .fw-n を付けて図の中の字を大きく(ほかの図と同じ 330px) */
+  var sv=f.querySelector('svg'),fit=function(){var w=sv.getBoundingClientRect().width;if(w)f.classList.toggle('fw-n',w<330)};
+  fit();
+  if('ResizeObserver' in window)new ResizeObserver(fit).observe(sv);else window.addEventListener('resize',fit);
+  if(!calm&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();if(!touched)run()}})},{threshold:.45});
+    io.observe(f.querySelector('svg'));
+  }
+})();
+</script>
     <details class="more"><summary>くわしく<span>チェック 10</span></summary>
     <ul class="chk">
       <li><input type="checkbox" id="c20a"><label for="c20a">準備の前に、同じ日の他の案件と人を取り合っていないか確認し、人数・日数・集合と解散の時刻を相談する</label></li>
@@ -1915,6 +2074,81 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <div class="when">現場の前〜当日</div>
     <h3>現場で話をつける相手</h3>
     <p class="key">舞監・鳶・他セクション・電源と、施工の順番と取り合いを先に合わせる。</p>
+    <figure class="fj fy" id="ct8-aite" aria-labelledby="fy-t">
+  <div class="fj-h"><span class="fj-t" id="fy-t">図で見る｜先に話をつける相手</span><span class="fj-c" aria-hidden="true">1 / 5</span><button type="button" class="fj-play">▶ 動きで見る</button></div>
+  <div class="fj-b">
+  <svg viewBox="0 0 320 250" role="img" aria-label="先に話をつける相手を舞台の絵で示す図。舞台監督とは進行表・施工順・トラスを上げ下げするタイミング・本番タッパ・RHの時間、鳶とは吊り点・LEDと金具とケーブル込みの吊り荷重・モーターを動かすタイミング・高所作業の段取り、照明・音響・大道具とは溜め場・ケーブルルート・トラス下の作業が重なる時間と順番、電源担当とは分電位置・容量・通電のタイミング。他セクションの物を動かす時は先に担当へ声をかける">
+    <path class="fy-gr" d="M6 232 H314"/>
+    <g class="fy-x" data-x="2"><path class="fy-bm" d="M82 80 H274"/><path class="fy-ch" d="M114 80 V116 M242 80 V116"/><rect class="fy-mo" x="106" y="93" width="16" height="17" rx="2"/><rect class="fy-mo" x="234" y="93" width="16" height="17" rx="2"/></g>
+    <g class="fy-x" data-x="1 2"><path class="fy-tr" d="M94 116 H262 M94 128 H262 M94 116 L108 128 L122 116 L136 128 L150 116 L164 128 L178 116 L192 128 L206 116 L220 128 L234 116 L248 128 L262 116"/></g>
+    <g class="fy-x" data-x="1 2 4"><path class="fy-ch" d="M134 128 V137 M178 128 V137 M222 128 V137"/><g class="fy-wall"><rect x="122" y="137" width="112" height="48" rx="2"/><path d="M150 137 V185 M178 137 V185 M206 137 V185 M122 161 H234"/></g></g>
+    <g class="fy-x" data-x="3"><path class="fy-li" d="M103 130 V136 M97 136 H109 L113 149 H93 Z M253 130 V136 M247 136 H259 L263 149 H243 Z"/></g>
+    <g class="fy-x" data-x="3 5"><g class="fy-sp"><rect x="64" y="190" width="22" height="41" rx="2"/><circle cx="75" cy="200" r="4.5"/><circle cx="75" cy="217" r="7.5"/></g></g>
+    <g class="fy-x" data-x="3"><g class="fy-sp"><rect x="268" y="190" width="20" height="41" rx="2"/><circle cx="278" cy="200" r="4.2"/><circle cx="278" cy="217" r="7"/></g><path class="fy-st" d="M146 231 V221 H210 V231 Z"/></g>
+    <g class="fy-x" data-x="4"><rect class="fy-pb" x="292" y="198" width="23" height="33" rx="2"/><path class="fy-bo" d="M305 202 L297.5 215 H302 L300.5 226 L309 211.5 H304.5 Z"/></g>
+    <g data-k="1"><g class="fy-m">
+      <g class="fy-cp"><rect x="8" y="72" width="36" height="46" rx="3"/><path d="M15 84 H37 M15 94 H37 M15 104 H31"/></g>
+      <path class="fy-ar" d="M284 108 V136"/><path class="fy-arh" d="M277 110 L284 98 L291 110 Z M277 134 L284 146 L291 134 Z"/>
+      <path class="fy-dm" d="M90 128 H48 M48 128 V231 M42 231 H54"/>
+      <g class="fy-tg"><rect x="50" y="72" width="62" height="24" rx="12"/><text x="81" y="89">進行表</text><rect x="246" y="66" width="70" height="24" rx="12"/><text x="281" y="83">上げ下げ</text><rect x="4" y="160" width="84" height="24" rx="12"/><text x="46" y="177">本番タッパ</text></g>
+      <text class="fy-tx" x="160" y="28">舞台監督と、順番・時間・高さ</text><text class="fy-tx s" x="160" y="51">施工順と、RHの時間も</text></g></g>
+    <g data-k="2"><g class="fy-m">
+      <circle class="fy-pt" cx="114" cy="80" r="8"/><circle class="fy-pt" cx="242" cy="80" r="8"/>
+      <rect class="fy-hl p" x="115" y="131" width="126" height="60" rx="5"/><path class="fy-ld p" d="M229 191 V198"/>
+      <g class="fy-tg"><rect x="147" y="68" width="62" height="24" rx="12"/><text x="178" y="85">吊り点</text><rect x="28" y="90" width="72" height="24" rx="12"/><text x="64" y="107">モーター</text><rect x="192" y="194" width="74" height="24" rx="12"/><text x="229" y="211">吊り荷重</text></g>
+      <text class="fy-tx" x="160" y="28">鳶と、吊り点・重さ・高所の段取り</text><text class="fy-tx s" x="160" y="51">重さはLED・金具・ケーブル込み</text></g></g>
+    <g data-k="3"><g class="fy-m">
+      <rect class="fy-zn" x="5" y="190" width="54" height="41" rx="4"/><g class="fy-bx"><rect x="11" y="212" width="20" height="17" rx="2"/><rect x="33" y="212" width="20" height="17" rx="2"/><rect x="11" y="194" width="20" height="17" rx="2"/></g>
+      <rect class="fy-zn u" x="94" y="210" width="168" height="21" rx="4"/>
+      <path class="fy-ca" d="M222 137 V122 H266 V228 H292"/>
+      <g class="fy-tg"><rect x="4" y="160" width="62" height="24" rx="12"/><text x="35" y="177">溜め場</text><rect x="198" y="148" width="118" height="24" rx="12"/><text x="257" y="165">ケーブルルート</text><rect class="u" x="140" y="188" width="76" height="24" rx="12"/><text class="u" x="178" y="205">トラス下</text></g>
+      <text class="fy-tx" x="160" y="28">照明・音響・大道具と、場所と順番</text><text class="fy-tx s" x="160" y="51">重なる時間を先に合わせる</text></g></g>
+    <g data-k="4"><g class="fy-m">
+      <path class="fy-ca" d="M292 226 H266 V122 H222 V137"/>
+      <g class="fy-tg"><rect x="232" y="146" width="84" height="24" rx="12"/><text x="274" y="163">分電の位置</text><path class="fy-ld" d="M298 170 L303 194"/><rect x="36" y="200" width="54" height="24" rx="12"/><text x="63" y="217">容量</text><rect x="98" y="200" width="140" height="24" rx="12"/><text x="168" y="217">通電のタイミング</text></g>
+      <text class="fy-tx" x="160" y="28">電源担当と、位置・容量・通電</text><text class="fy-tx s" x="160" y="51">電源の位置は、早めに他セクションと決める</text></g></g>
+    <g data-k="5"><g class="fy-m">
+      <path class="fy-bub" d="M100 136 H232 Q240 136 240 144 V172 Q240 180 232 180 H116 L92 194 L98 179 Q92 178 92 172 V144 Q92 136 100 136 Z"/><text class="fy-q" x="166" y="163">担当に、先に声を</text>
+      <rect class="fy-hl" x="58" y="184" width="34" height="50" rx="5"/>
+      <text class="fy-tx" x="160" y="28">他セクションの物は、</text><text class="fy-tx" x="160" y="51">黙って動かさない</text></g></g>
+  </svg>
+  <ol class="fj-steps">
+    <li><button type="button"><i>1</i><span><b>舞台監督</b>進行表・施工順・トラスを上げ下げするタイミング・本番タッパ・RHの時間を確認する</span></button></li>
+    <li><button type="button"><i>2</i><span><b>鳶</b>吊り点・吊り荷重（LED・金具・ケーブル込みの重量）・モーターを動かすタイミング・高所作業の段取りを合わせる</span></button></li>
+    <li><button type="button"><i>3</i><span><b>照明・音響・大道具</b>溜め場、ケーブルルート、トラス下の作業が重なる時間と順番を合わせる</span></button></li>
+    <li><button type="button"><i>4</i><span><b>電源担当</b>分電位置・容量・通電のタイミングを確認する。電源の位置は、早めに他セクションと決める</span></button></li>
+    <li><button type="button"><i>5</i><span><b>物を動かす前に、ひと声</b>他セクションの物を動かす必要がある時は、その担当に先に声をかける</span></button></li>
+  </ol>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('ct8-aite');if(!f||!f.querySelectorAll)return;
+  f.classList.add('fj-js');
+  var gs=[].slice.call(f.querySelectorAll('svg [data-k]')),
+      bs=[].slice.call(f.querySelectorAll('.fj-steps button')),cnt=f.querySelector('.fj-c'),play=f.querySelector('.fj-play'),
+      N=bs.length,s=1,tm=null,touched=false,
+      calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function set(n){s=n;
+    gs.forEach(function(g){var k=+g.getAttribute('data-k');g.classList.toggle('on',k<=n);g.classList.toggle('cur',k===n)});[].forEach.call(f.querySelectorAll('.fy-x'),function(g){g.classList.toggle('hit',(' '+g.getAttribute('data-x')+' ').indexOf(' '+n+' ')>=0)});
+    bs.forEach(function(b,i){var k=i+1;b.classList.toggle('done',k<n);if(k===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+    cnt.textContent=n+' / '+N}
+  function stop(t){if(tm){clearInterval(tm);tm=null}play.textContent=t||'▶ 動きで見る'}
+  function run(){stop();set(1);play.textContent='■ 止める';
+    tm=setInterval(function(){if(s>=N){stop('▶ もう一度');return}set(s+1)},2200)}
+  play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
+  bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
+  set(1);
+  /* 図が小さく出る時(図の幅 330px 未満=スマホ縦)だけ .fy-n を付けて図の中の字を大きく(ほかの図と同じ 330px) */
+  var sv=f.querySelector('svg'),fit=function(){var w=sv.getBoundingClientRect().width;if(w)f.classList.toggle('fy-n',w<330)};
+  fit();
+  if('ResizeObserver' in window)new ResizeObserver(fit).observe(sv);else window.addEventListener('resize',fit);
+  if(!calm&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();if(!touched)run()}})},{threshold:.45});
+    io.observe(f.querySelector('svg'));
+  }
+})();
+</script>
     <details class="more"><summary>くわしく<span>チェック 8</span></summary>
     <ul class="chk">
       <li><input type="checkbox" id="c7a"><label for="c7a">舞台監督：進行表・施工順・トラスを上げ下げするタイミング・本番タッパ・RHの時間を確認する</label></li>
