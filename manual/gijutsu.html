@@ -233,6 +233,14 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 .kref span{flex-basis:100%;font-family:"DotGothic16",monospace;font-size:12px;color:var(--amber)}
 .kref a.chip{text-decoration:none;font-weight:700;font-size:13px;padding:8px 12px;border-radius:10px;border-color:var(--amber);color:var(--amber);background:transparent}
 .kref a.chip::after{content:" ›"}
+/* 図・写真・表へ直接飛ぶ札(型の .fg と同じ形) */
+.fgs{display:flex;flex-wrap:wrap;gap:8px}
+#isofg{margin:0 0 10px}
+.fg{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 14px 4px 6px;border-radius:999px;border:1px solid #706890;background:color-mix(in srgb,var(--amber) 10%,transparent);color:var(--text);font-size:14px;font-weight:700;line-height:1.35;text-decoration:none}
+.fg i{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--amber);color:var(--ink);font-style:normal;font-size:13px;font-weight:900}
+.fg .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (hover:hover){.fg:hover{border-color:var(--amber)}}
+.fgn{display:inline-block;margin-left:8px;color:var(--amber);font-weight:700}
 </style>
 </head>
 <body>
@@ -279,6 +287,7 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 <section class="sec" id="kiriwake">
   <h2><i>3</i>切り分けの順番</h2>
   <p class="mut">本番中なら、まず そのままやる型の <a href="kata.html#t-gamen">「画面の異常」</a> から。</p>
+  <div id="isofg"></div>
   <div class="fig" id="keiro" style="max-width:760px" role="img" aria-label="信号の通り道。入力からプロセッサー、送りの線、LEDへ。テストパターンはプロセッサーから先を見る。別のPCを直結して出れば元の入力側を疑う。本線は全部を通して確かめる"></div>
   <ol class="steps" id="iso"></ol>
 </section>
@@ -404,9 +413,23 @@ var KEY='lotus-dan-v1',done={};
 try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){done={}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
 var S=D.steps||[],PH=D.photos||{};
+/* 同じ話の図・写真・表(動きのページ)へ直接飛ぶ札。[種類, 飛び先, 札の字]。種類の一字目が丸の中に出る */
+var FG={
+ 1:[['図','wt2-tsumi','積み込みの順番'],['図','wt3-ng','戻ってきたNGの流れ'],['図','st8-hachi','八の字巻き'],['写真','ph-tame','搬入・溜め場']],
+ 2:[['図','fs-shingou','信号の道(線がつながる順番)'],['写真','ph-hai','配線・結線']],
+ 3:[['図','fj-jiritsu','自立の組み順'],['図','st11-hazusu','吊りタイルを外す時の決まり'],['表','led-kanagu','LEDごとの金具']],
+ 4:[['写真','ph-tsuri','吊りとロック']],
+ 5:[['図','st5-tenji','点灯チェックのタイミング']],
+ 6:[['図','fs-shingou','信号の道']],
+ 8:[['図','ft-tekkyo','撤去の流れ'],['写真','ph-yuka','床LED']],
+ 9:[['図','st7-shoho','本番中の異常はまず初報']],
+ 10:[['図','ct1-junbi','当日までの準備の流れ'],['図','ct7-route','ケーブルルートの決め方'],['図','ct6-wata','人数と、一人ずつに渡す3つ']]
+},FGK=[['図','st7-shoho','本番中の異常はまず初報'],['図','fs-shingou','信号の道']];
+function fgs(a){return a&&a.length?'<div class="fgs">'+a.map(function(x){return '<a class="fg" href="ugoki.html#'+x[1]+'"><i aria-hidden="true">'+x[0].charAt(0)+'</i><span><span class="sr">'+x[0]+'で見る:</span>'+E(x[2])+(x[0]==='写真'?'の写真':'')+'</span></a>'}).join('')+'</div>':''}
+function fgn(a){var k=[],c={};(a||[]).forEach(function(x){if(!c[x[0]]){c[x[0]]=0;k.push(x[0])}c[x[0]]++});return k.length?'<b class="fgn">'+k.map(function(x){return x==='図'&&c[x]>1?x+c[x]+'つ':x}).join('・')+'あり</b>':''}
 $('#steps').innerHTML=S.map(function(s,i){
-  return '<details class="st" data-n="'+E(s.n)+'"><summary><span class="no">'+E(s.n)+'</span><span><span class="tt">'+E(s.title)+'</span><span class="pd">'+E(s.period)+'</span></span><i class="lamp wait" style="position:static;margin:0"></i></summary><div class="in">'+
-    '<p class="goal">'+E(s.goal)+'</p><div class="chips">'+(s.items||[]).map(function(x){return '<span class="chip">'+E(x)+'</span>'}).join('')+'</div>'+
+  return '<details class="st" data-n="'+E(s.n)+'"><summary><span class="no">'+E(s.n)+'</span><span><span class="tt">'+E(s.title)+'</span><span class="pd">'+E(s.period)+fgn(FG[s.n])+'</span></span><i class="lamp wait" style="position:static;margin:0"></i></summary><div class="in">'+
+    '<p class="goal">'+E(s.goal)+'</p><div class="chips">'+(s.items||[]).map(function(x){return '<span class="chip">'+E(x)+'</span>'}).join('')+'</div>'+fgs(FG[s.n])+
     (PH[s.n]?'<div class="ph">'+PH[s.n].map(function(x){return '<figure><img src="dan-photos/'+E(x.f)+'" width="'+x.w+'" height="'+x.h+'" loading="lazy" alt="'+E(x.c)+'"><figcaption>'+E(x.c)+'</figcaption></figure>'}).join('')+'</div>':'')+
     (s.tip?'<p class="tip">'+E(s.tip)+'</p>':'')+'<label class="chk"><input type="checkbox" data-n="'+E(s.n)+'">ここまでできた</label></div></details>';
 }).join('');
@@ -462,6 +485,7 @@ $('#cats').addEventListener('click',function(ev){var b=ev.target.closest('[data-
 $('#q').addEventListener('input',function(){fq=this.value;drawL()});
 drawF();drawL();
 /* 3・4 */
+$('#isofg').innerHTML=fgs(FGK);
 $('#iso').innerHTML=(D.isolate||[]).map(function(x){return '<li>'+E(x.step)+(x.why?'<small>'+E(x.why)+'</small>':'')+'</li>'}).join('');
 $('#safe').innerHTML=(D.safety||[]).map(function(x){return '<li>'+E(x)+'</li>'}).join('');
 })();
