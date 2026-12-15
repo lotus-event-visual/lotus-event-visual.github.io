@@ -616,6 +616,27 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .fj-js.fy .fy-m{opacity:0;transition:opacity .3s ease}.fj-js.fy .cur .fy-m{opacity:1}
 .fy:not(.fj-js) .fy-m{display:none}
 #ct8-aite.fy-n .fy-tx{font-size:16.5px}#ct8-aite.fy-n .fy-tx.s{font-size:15.1px}#ct8-aite.fy-n .fy-tg text{font-size:15.1px}
+/* 図:画面の異常は、まず初報(M-05/M-06 続き、12/15 19 時の回。本番前の st7。.fj の枠・段の並びをそのまま使う。文は型 gamen(data/kata.json → kata.pub.json)の動く・言う・例・やらないと、同じ段のチェック s7m1(新人は触らない)、立ち回りの「画面の異常が直った時」の例の言葉だけ) */
+.fv .fv-wall rect{fill:#1f6f78;stroke:var(--sub);stroke-width:1.5}.fv .fv-wall path{stroke:#4a9aa2;stroke-width:1.2}
+.fv .fv-fl{fill:#2b8a94;stroke:#bfe3e6;stroke-width:1.1;stroke-linejoin:round}
+.fv .fv-dk{fill:#101215;stroke:#4a515c;stroke-width:1.1;transition:opacity .4s ease}.fv[data-s="5"] .fv-dk{opacity:0}
+.fv .fv-si{font:700 13px/1 var(--f-body);fill:var(--sub);text-anchor:middle}
+.fv .fv-pe{stroke:var(--ink);stroke-width:1.3}.fv .fv-pe.a{fill:var(--tape)}.fv .fv-pe.b{fill:#7a5bd6}
+.fv .fv-pn{font:700 13px/1 var(--f-body);fill:var(--ink);text-anchor:middle}
+.fv .fv-hl{fill:none;stroke:#e0447c;stroke-width:3.4;stroke-linejoin:round}.fv .fv-hl.g{stroke:#30a46c}
+.fv .fv-ok{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.fv .fv-st{fill:#d93a2b;stroke:#fff;stroke-width:2}.fv .fv-sw{font:800 18px/1 var(--f-body);fill:#fff;text-anchor:middle}
+.fv .fv-pr rect{fill:#3a4149;stroke:var(--ink);stroke-width:1.4}.fv .fv-pr path{stroke:#aeb6bf;stroke-width:2.2;stroke-linecap:round}.fv .fv-pr circle{fill:#30a46c}
+.fv .fv-no{stroke:#d93a2b;stroke-width:4.5;stroke-linecap:round}
+.fv .fv-tg rect{fill:var(--tape)}.fv .fv-tg text{font:800 13px/1 var(--f-body);fill:var(--tape-ink);text-anchor:middle}
+.fv .fv-tg.o rect{stroke:var(--panel);stroke-width:2.5}
+.fv .fv-bub{fill:#fff;stroke:var(--ink);stroke-width:1.5}.fv .fv-q{font:700 15px/1 var(--f-body);fill:#1c1f24;text-anchor:middle}
+.fv .fv-ck circle{fill:#fff;stroke:#1c1f24;stroke-width:2}.fv .fv-ck path{fill:none;stroke:#d6336c;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.fv .fv-tx{font:700 15px/1 var(--f-body);fill:var(--ink);text-anchor:middle}.fv .fv-tx.s{font-size:13.5px}
+.fv .fj-steps li:last-child span{color:var(--sub)}.fv .fj-steps li:last-child b{color:var(--ink)}
+.fj-js.fv .fv-m{opacity:0;transition:opacity .3s ease}.fj-js.fv .cur .fv-m{opacity:1}
+.fv:not(.fj-js) .fv-m{display:none}
+#st7-shoho.fv-n .fv-tx{font-size:16.5px}#st7-shoho.fv-n .fv-tx.s{font-size:15.1px}#st7-shoho.fv-n .fv-tg text,#st7-shoho.fv-n .fv-pn,#st7-shoho.fv-n .fv-si{font-size:15.1px}#st7-shoho.fv-n .fv-q{font-size:15.8px}
 </style>
 
 <div class="wrap">
@@ -1152,6 +1173,77 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <h3>縁切り → トラスUP → 本番タッパ → 本番画</h3>
     <p class="key">他セクションの場所に物を残さない。RH前に「何か起きたら誰が何をするか」を決める。</p><div class="kref"><span>そのままやる型</span><a href="kata.html#t-honbanmae">本番前チェックの時</a><a href="kata.html#t-gamen">画面の異常(本番中)</a><a href="kata.html#t-mochiba">持ち場を離れる・交代する</a></div>
     <aside class="np" aria-label="先輩の日報から"><p class="np-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 7l3 3" stroke="currentColor" stroke-width="2"/></svg>先輩の日報から</p><p class="np-s">現場の日報に、先輩が書いた気づき</p><ul class="np-l"><li>LEDの後ろにお客さんが入る時は、表示ランプを消すかどうかを責任者に確かめ、配線もきれいに整える。</li><li>透けて見えるLED（透過LED）は、分配器やタイルの表示ランプの光が漏れていないか見る。</li></ul></aside>
+    <figure class="fj fv" id="st7-shoho" aria-labelledby="fv-t">
+  <div class="fj-h"><span class="fj-t" id="fv-t">図で見る｜本番中の異常はまず初報</span><span class="fj-c" aria-hidden="true">1 / 5</span><button type="button" class="fj-play">▶ 動きで見る</button></div>
+  <div class="fj-b">
+  <svg viewBox="0 0 320 250" role="img" aria-label="本番中に床のLEDが1列だけ消えた時の初報の流れの図。まず危ない作業を止める。無断でプロセッサーを再起動しない。責任者へ、時刻・場所・症状・本番への影響の4つをすぐ言う。どこを触るかは責任者に聞き、いいと言われてから確かめ、次に報告する時刻も言う。新人は本番中のシステム機材とケーブルに触らない。直ったら、本番の画で欠けがないかまで見た事と、次にやる事を言う">
+    <g class="fv-wall"><rect x="70" y="64" width="180" height="50" rx="2"/><path d="M100 64 V114 M130 64 V114 M160 64 V114 M190 64 V114 M220 64 V114 M70 89 H250"/></g>
+    <path class="fv-fl" d="M60.0 124 H79.2 L46.8 168 H20.0 Z M79.2 124 H98.4 L73.6 168 H46.8 Z M98.4 124 H117.6 L100.4 168 H73.6 Z M117.6 124 H136.8 L127.2 168 H100.4 Z M136.8 124 H156.0 L154.0 168 H127.2 Z M164.0 124 H183.2 L192.8 168 H166.0 Z M183.2 124 H202.4 L219.6 168 H192.8 Z M202.4 124 H221.6 L246.4 168 H219.6 Z M221.6 124 H240.8 L273.2 168 H246.4 Z M240.8 124 H260.0 L300.0 168 H273.2 Z"/>
+    <path class="fv-dk" d="M98.4 124 H117.6 L100.4 168 H73.6 Z"/>
+    <text class="fv-si" x="36" y="112">下手</text><text class="fv-si" x="284" y="112">上手</text>
+    <g class="fv-pe a"><circle cx="34" cy="194" r="8.5"/><path d="M20 231 V217 Q20 205 34 205 Q48 205 48 217 V231 Z"/></g><text class="fv-pn" x="34" y="246">自分</text><g class="fv-pe b"><circle cx="286" cy="194" r="8.5"/><path d="M272 231 V217 Q272 205 286 205 Q300 205 300 217 V231 Z"/></g><text class="fv-pn" x="286" y="246">責任者</text>
+    <g data-k="1"><g class="fv-m">
+      <path class="fv-hl" d="M98.4 124 H117.6 L100.4 168 H73.6 Z"/>
+      <path class="fv-st" d="M214 130 H230 L241 141 V153 L230 164 H214 L203 153 V141 Z"/><text class="fv-sw" x="222" y="153.5">止</text>
+      <g class="fv-pr"><rect x="76" y="190" width="62" height="34" rx="3"/><path d="M84 200 H112 M84 208 H106"/><circle cx="124" cy="207" r="6"/></g><path class="fv-no" d="M80 187 L134 227 M134 187 L80 227"/>
+      <g class="fv-tg"><rect x="146" y="196" width="108" height="23" rx="11.5"/><text x="200" y="212.5">プロセッサー</text></g>
+      <text class="fv-tx" x="160" y="26">危ない作業を、まず止める</text><text class="fv-tx s" x="160" y="49">無断で再起動しない。自分だけで触らない</text></g></g>
+    <g data-k="2"><g class="fv-m">
+      <path class="fv-hl" d="M98.4 124 H117.6 L100.4 168 H73.6 Z"/><path class="fv-bub" d="M72 177 H246 Q254 177 254 185 V229 Q254 237 246 237 H72 Q64 237 64 229 V211 L51 203 L64 199 V185 Q64 177 72 177 Z"/>
+      <g class="fv-tg"><rect x="72" y="183" width="52" height="23" rx="11.5"/><text x="98" y="199.5">時刻</text><rect x="130" y="183" width="52" height="23" rx="11.5"/><text x="156" y="199.5">場所</text><rect x="188" y="183" width="52" height="23" rx="11.5"/><text x="214" y="199.5">症状</text><rect x="72" y="209" width="112" height="23" rx="11.5"/><text x="128" y="225.5">本番への影響</text></g>
+      <text class="fv-tx" x="160" y="26">責任者へ、4つをすぐ言う</text><text class="fv-tx s" x="160" y="49">原因が分からなくても、遅らせない</text></g></g>
+    <g data-k="3"><g class="fv-m">
+      <path class="fv-hl" d="M98.4 124 H117.6 L100.4 168 H73.6 Z"/><path class="fv-bub" d="M72 177 H246 Q254 177 254 185 V229 Q254 237 246 237 H72 Q64 237 64 229 V211 L51 203 L64 199 V185 Q64 177 72 177 Z"/>
+      <text class="fv-q" x="159" y="202">予備の経路を</text><text class="fv-q" x="159" y="224">確かめてもいいですか</text>
+      <text class="fv-tx" x="160" y="26">触る前に、責任者に聞く</text><text class="fv-tx s" x="160" y="49">止めるか続けるかも、責任者と決める</text></g></g>
+    <g data-k="4"><g class="fv-m">
+      <path class="fv-hl" d="M98.4 124 H117.6 L100.4 168 H73.6 Z"/><path class="fv-bub" d="M72 177 H246 Q254 177 254 185 V229 Q254 237 246 237 H72 Q64 237 64 229 V211 L51 203 L64 199 V185 Q64 177 72 177 Z"/>
+      <text class="fv-q" x="140" y="202">2分後に</text><text class="fv-q" x="140" y="224">また報告します</text>
+      <g class="fv-ck"><circle cx="226" cy="207" r="14"/><path d="M226 198 V207 L233 211"/></g>
+      <g class="fv-tg o"><rect x="266" y="159" width="44" height="23" rx="11.5"/><text x="288" y="175.5">OK</text></g>
+      <text class="fv-tx" x="160" y="26">いいと言われてから、確かめる</text><text class="fv-tx s" x="160" y="49">次に報告する時刻も言う</text></g></g>
+    <g data-k="5"><g class="fv-m">
+      <path class="fv-hl g" d="M98.4 124 H117.6 L100.4 168 H73.6 Z"/><path class="fv-ok" d="M84 148 L92 156 L108 136"/><path class="fv-bub" d="M72 177 H246 Q254 177 254 185 V229 Q254 237 246 237 H72 Q64 237 64 229 V211 L51 203 L64 199 V185 Q64 177 72 177 Z"/>
+      <text class="fv-q" x="159" y="202">本番の画で欠けなし</text><text class="fv-q" x="159" y="224">次は予備の場所を確認</text>
+      <text class="fv-tx" x="160" y="26">「直りました」だけで終わらない</text><text class="fv-tx s" x="160" y="49">欠けがないかまで見て、次にやる事を言う</text></g></g>
+  </svg>
+  <ol class="fj-steps">
+    <li><button type="button"><i>1</i><span><b>危ない作業を止める</b>無断でプロセッサーを再起動しない。本番中や映像が出ている線は、自分だけで触らない</span></button></li>
+    <li><button type="button"><i>2</i><span><b>責任者へ、4つをすぐ言う</b>時刻・場所・症状・本番への影響（本番の画に出ているか）。原因が分からなくても、最初の報告は遅らせない。例「14時3分から、下手フロア3列目だけ映像が出ていません、本番への影響はまだ分かりません」</span></button></li>
+    <li><button type="button"><i>3</i><span><b>触る前に、責任者に聞く</b>「予備の経路を確かめてもいいですか」。止めるか続けるか・どこを触るかは、責任者と決める</span></button></li>
+    <li><button type="button"><i>4</i><span><b>いいと言われてから、確かめる</b>次に報告する時刻も言う。「2分後にまた報告します」。新人は、本番中のシステム機材とケーブルに触らず、道具を持ってチーフの指示を待つ</span></button></li>
+    <li><button type="button"><i>5</i><span><b>直ったら、見た事と次にやる事</b>「直りました」だけで終わらせず、本番の画で欠けがないかまで見た事と、次にやる事を言う。本番中の機材に触る事なら、責任者にいいと言われてから</span></button></li>
+  </ol>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('st7-shoho');if(!f||!f.querySelectorAll)return;
+  f.classList.add('fj-js');
+  var gs=[].slice.call(f.querySelectorAll('svg [data-k]')),
+      bs=[].slice.call(f.querySelectorAll('.fj-steps button')),cnt=f.querySelector('.fj-c'),play=f.querySelector('.fj-play'),
+      N=bs.length,s=1,tm=null,touched=false,
+      calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function set(n){s=n;
+    gs.forEach(function(g){var k=+g.getAttribute('data-k');g.classList.toggle('on',k<=n);g.classList.toggle('cur',k===n)});f.setAttribute('data-s',n);
+    bs.forEach(function(b,i){var k=i+1;b.classList.toggle('done',k<n);if(k===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+    cnt.textContent=n+' / '+N}
+  function stop(t){if(tm){clearInterval(tm);tm=null}play.textContent=t||'▶ 動きで見る'}
+  function run(){stop();set(1);play.textContent='■ 止める';
+    tm=setInterval(function(){if(s>=N){stop('▶ もう一度');return}set(s+1)},2200)}
+  play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
+  bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
+  set(1);
+  /* 図が小さく出る時(図の幅 330px 未満=スマホ縦)だけ .fv-n を付けて図の中の字を大きく(ほかの図と同じ 330px) */
+  var sv=f.querySelector('svg'),fit=function(){var w=sv.getBoundingClientRect().width;if(w)f.classList.toggle('fv-n',w<330)};
+  fit();
+  if('ResizeObserver' in window)new ResizeObserver(fit).observe(sv);else window.addEventListener('resize',fit);
+  if(!calm&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();if(!touched)run()}})},{threshold:.45});
+    io.observe(f.querySelector('svg'));
+  }
+})();
+</script>
     <details class="more"><summary>くわしく<span>チェック 25</span></summary>
     <p>時間がない現場は一度ケーブルを縁切りしてトラスを上げ、他セクションの施工を待つ。前回と同じ順番だと決めつけない。</p>
     <ul class="chk">
