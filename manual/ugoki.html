@@ -271,6 +271,8 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .fj .fj-safe{max-width:none;margin:6px 12px 10px;padding:8px 12px;border-radius:8px;background:var(--safe-bg);color:var(--safe-ink);font-size:13.5px;line-height:1.6}.fj .fj-safe b{margin-right:6px;font-family:var(--f-mono);letter-spacing:.06em}
 .fj-go{display:flex;align-items:center;min-height:44px;padding:0 14px;border-top:1px solid var(--line);font-size:14px;font-weight:700;color:var(--acc);text-decoration:none}
 @media (max-width:560px){.fj{margin-left:-54px}.fj-b{grid-template-columns:minmax(0,1fr);padding:8px 8px 2px}.fj svg{margin:0 auto}}
+/* 2 列の境目(画面 561〜959px)は、2 列にすると図が 215〜439px に縮んで図の中の字が 10〜13px になるので、図を上・手順を下の 1 列のままにする(12/15 10 時の回)。960px からと、高さの低い画面(スマホ横向き=高さ 500px 未満。図と手順を並べて見せる)は前と同じ 2 列 */
+@media (min-width:561px) and (max-width:959px) and (min-height:500px){.fj-b{grid-template-columns:minmax(0,1fr)}.fj svg{margin:0 auto}}
 @media (prefers-reduced-motion:reduce){.fj *{transition:none!important;animation:none!important}}
 /* 図が小さく出る時(図の幅 330px 未満=スマホ縦・2 列の幅)だけ図の中の字を大きく(JS が #fj-jiritsu に .fj-n を付ける。12/14 13 時の回)。大きく出る時は前と同じ */
 #fj-jiritsu.fj-n .tx{font-size:15px}#fj-jiritsu.fj-n .tx.s{font-size:14.3px}#fj-jiritsu.fj-n .ngt{font-size:14.3px}
