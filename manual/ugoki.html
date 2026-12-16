@@ -323,6 +323,7 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
   .fs-chain span{margin-left:auto;text-align:right;min-width:0}
 }
 @media (prefers-reduced-motion:reduce){.fs *{transition:none!important;animation:none!important}}
+.fs-first{margin:6px 0 4px;font-weight:700}
 /* 図:ライブと展示会の組む順番(M-08) */
 .ft{margin:12px 0 0;padding:12px 12px 10px;border:1px solid var(--line);border-left:4px solid var(--tape);border-radius:8px;background:var(--panel)}
 .ft-h{font-weight:700;font-size:14px;margin:0 0 8px}
@@ -1321,7 +1322,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <h3>3段組んだら点灯チェック</h3>
     <p class="key">大きい画面は、全部組むまで待たない。NGは分けて、バミリに「案件・日付・症状」。</p><div class="kref"><span>そのままやる型</span><a href="kata.html#t-kowashita">壊した・NGを見つけた</a></div><p class="tenji-n"><b>展示会の小さい画面</b>は、LEDを全部組み終わってからまとめて点灯チェック（NGを探す）をすることが多い。どちらでやるかは、始める前に責任者に確かめる（<a href="#st5-tenji">ライブと展示会の違い</a>）。</p>
     <div class="box safe"><b>SAFETY</b>光らせる前に、高い所で作業している人（他セクションも）へ必ず声をかける。</div>
-    <div class="box safe"><b>覚えること</b>「LEDがRGBで光った」と「本番系統で本番画が出た」は別の確認。オペ卓→光/SDI→プロセッサー→LEDのどこかが違えば本番画は出ない。</div><figure class="fs" id="fs-shingou" aria-labelledby="fs-t">
+    <div class="box safe"><b>覚えること</b>「LEDがRGBで光った」と「本番系統で本番画が出た」は別の確認。オペ卓→光/SDI→プロセッサー→LEDのどこかが違えば本番画は出ない。</div><figure class="fs" id="fs-shingou" aria-labelledby="fs-t"><span class="fig-a" id="fs-shingou-1"></span><span class="fig-a" id="fs-shingou-2"></span><span class="fig-a" id="fs-shingou-3"></span><span class="fig-a" id="fs-shingou-4"></span><span class="fig-a" id="fs-shingou-5"></span>
   <div class="fs-h"><span class="fs-t" id="fs-t">図で見る｜信号の道</span><button type="button" class="fs-play">▶ 信号を流す</button></div>
   <p class="fs-lead">本番画が出ない・かくつく時は、<b>まず責任者に伝える</b>。そのうえで、この道を<b>1か所ずつ</b>たどって、どこで止まっているかを探す。押すと、そこで見る所が出ます。</p>
   <ol class="fs-chain">
@@ -1357,7 +1358,13 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     tm=setInterval(function(){if(s>=N){stop('▶ もう一度');return}set(s+1,true)},1500)}
   play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
   bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1,false)})});
-  set(1,false);
+  function jump(){var m=/^#fs-shingou-([1-9])$/.exec(location.hash||'');if(!m)return false;touched=true;stop();set(Math.min(N,+m[1]),false);first(ps[s-1]);return true}
+  /* 番号で飛ぶと上の「まず責任者に伝える」が画面の外に出ることがあるので、同じ決まりを開いた所の頭にも出す(2 と 5 は中に書いてある) */
+  function first(e){if(s===2||s===5||e.querySelector('.fs-first'))return;var d=document.createElement('p');d.className='fs-first';d.textContent='まず責任者に伝える。本番中や映像が出ている線は、自分だけで触らない。';var h=e.querySelector('ul');e.insertBefore(d,h)}
+  /* 番号で飛んだ時、スマホでは見る所が画面の下に隠れるので、全部見える所まで送る(見る所の頭は帯の下に残す) */
+  f.addEventListener('figland',function(){var r=ps[s-1].getBoundingClientRect(),d=Math.min(r.bottom+16-window.innerHeight,r.top-190);if(r.height&&d>0)window.scrollBy({top:d,behavior:'instant'})});
+  if(!jump())set(1,false);
+  window.addEventListener('hashchange',jump);
   if(!calm&&'IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();if(!touched)run()}})},{threshold:.45});
     io.observe(f.querySelector('.fs-chain'));
@@ -2014,7 +2021,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <p class="key">ピックリストで照合し、現場で出す順に詰める。必要なら仮組みして映るか確かめる。</p>
     <a class="phl" href="#ph-p14" data-photo><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>写真で見る（配線図の読み方）</a> <a class="phl" href="#st8-hachi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4v16M16 4v16" fill="none" stroke="currentColor" stroke-width="2"/></svg>図で見る（八の字巻き・撤去の段へ）</a> <a class="phl" href="#st15-ama"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4v16M16 4v16" fill="none" stroke="currentColor" stroke-width="2"/></svg>図で見る（あまざしをなくす挿し方・配線の段へ）</a>
     <aside class="np" aria-label="先輩の日報から"><p class="np-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 7l3 3" stroke="currentColor" stroke-width="2"/></svg>先輩の日報から</p><p class="np-s">現場の日報に、先輩が書いた気づき</p><ul class="np-l"><li>準備であいまいな所は、そのまま進めない。そのつど確かめて、二度手間をなくす。</li><li>仮組みは、パソコンとプロセッサーだけで終わらせない。現場を想定して、スケーラーやモニターまでつないで確かめる。</li><li>信号がどこから来てどこへ行くか、配線の流れを分かっておくと、入力と出力の差し間違いが減る。</li><li>甘刺し（コネクタが奥まで入っていない状態）がないか、念入りに確かめる。</li><li>バミリは、現場で誰が見ても分かるように貼る。</li><li>同じ日にほかの現場の準備もある時は、場所や機材が重なる所を声をかけ合って譲り合う。</li></ul></aside>
-    <figure class="fj fq" id="wt4-jb" aria-labelledby="fq-t">
+    <figure class="fj fq" id="wt4-jb" aria-labelledby="fq-t"><span class="fig-a" id="wt4-jb-1"></span><span class="fig-a" id="wt4-jb-2"></span><span class="fig-a" id="wt4-jb-3"></span><span class="fig-a" id="wt4-jb-4"></span><span class="fig-a" id="wt4-jb-5"></span><span class="fig-a" id="wt4-jb-6"></span>
   <div class="fj-h"><span class="fj-t" id="fq-t">図で見る｜現場準備の流れ</span><span class="fj-c" aria-hidden="true">1 / 6</span><button type="button" class="fj-play">▶ 動きで見る</button></div>
   <div class="fj-b">
   <svg viewBox="0 0 320 236" role="img" aria-label="現場準備の流れの図。ピックリストで出して数・付属品・型番を照合する、ケーブルを巻き直して行先ラベルとバミリを付ける、プロセッサーの設定は前日までに済ませ予備タイルにも先にデータを送る、必要な機材は仮組みしてモニターまでつないで映るか確かめる、現場で出す順にケースへ詰める、あいまいな所はそのつど確かめて違いは本番前に全員へ伝える、の6つ">
@@ -2096,7 +2103,9 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     tm=setInterval(function(){if(s>=N){stop('▶ もう一度');return}set(s+1)},2200)}
   play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
   bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
-  set(1);
+  function jump(){var m=/^#wt4-jb-([1-9])$/.exec(location.hash||'');if(!m)return false;touched=true;stop();set(Math.min(N,+m[1]));return true}
+  if(!jump())set(1);
+  window.addEventListener('hashchange',jump);
   /* 図が小さく出る時(図の幅 330px 未満=スマホ縦・2 列の幅)だけ .fq-n を付けて字を大きく(12/14 22 時の回)。大きく出る時は前と同じ */
   /* 字を大きくした時は、小さいテープ「上手」・札「センター」・プロセッサーの箱 2 つを広げ、小さいテープと上のプロセッサーを少し左へ(枠・矢印との間を空ける)、下のプロセッサーと「LED」を少し左へ・「モニターまで」を少し右へ、プロセッサーとケースの番号の字を箱の真ん中へ(元の値で探す。見つからない物は動かさない。図の座標や字を変えた時はここも見直す) */
   var sv=f.querySelector('svg'),mode='',nar=[];
@@ -3018,7 +3027,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     var sec=el.closest('section.role')||el.closest('[role=tabpanel]');
     if(sec){var tab=tabs.filter(function(t){return t.getAttribute('aria-controls')===sec.id})[0];if(tab)show(tab.id)}
     var d=el.closest('details');if(d)d.open=true;
-    setTimeout(function(){el.scrollIntoView({block:'start'})},60);
+    setTimeout(function(){el.scrollIntoView({block:'start'});if(el.className==='fig-a'&&el.parentNode.dispatchEvent)setTimeout(function(){el.parentNode.dispatchEvent(new Event('figland'))},60)},60);
   }
   window.addEventListener('hashchange',goHash);
 
@@ -3065,6 +3074,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
 
 <style>#led-kanagu{scroll-margin-top:110px}
 /* 図の箱・手順へ直接飛んだ時、見出しが固定の帯の下に隠れないようにする(帯は 561〜859px で 2 行に折れる) */
-.fj,.fs{scroll-margin-top:110px}
-@media (max-width:859px){.step,.scene,article.ph,.fj,.fs,.ft,.fz,.fh,#sakiyomi,#base,#claim,#led-kanagu{scroll-margin-top:150px}}</style>
+.fj,.fs,.fig-a{scroll-margin-top:110px}
+.fig-a{display:block;height:0}
+@media (max-width:859px){.step,.scene,article.ph,.fj,.fs,.fig-a,.ft,.fz,.fh,#sakiyomi,#base,#claim,#led-kanagu{scroll-margin-top:150px}}</style>
 </body></html>
