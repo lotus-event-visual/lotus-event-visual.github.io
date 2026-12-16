@@ -866,6 +866,28 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .nz .nz-ng circle{fill:#d93a2b;stroke:#fff;stroke-width:1.8}.nz .nz-ds{stroke:var(--sub);stroke-width:3.4;stroke-dasharray:5 5;fill:none}
 @media (max-width:759px){.nz .nz-c{grid-template-columns:minmax(0,1fr)}.nz .nz-in{padding:8px 10px 10px}.nz .nz-c>li{grid-template-rows:none;grid-row:auto}.nz .nz-tp{grid-template-columns:112px minmax(0,1fr);gap:10px;align-items:center}.nz .nz-tp svg{margin:0}}
 @media (max-width:339px){.nz .nz-tp{grid-template-columns:92px minmax(0,1fr)}}
+/* 図:着いてから、動き出すまで */
+.cq .cq-fl{fill:var(--bg,#f2f2ef);stroke:var(--line);stroke-width:1.6}
+.cq .cq-wl rect{fill:#1c1f24;stroke:#0c8599;stroke-width:2}.cq .cq-wl text{font:800 13.5px/1 var(--f-body);fill:#fff;text-anchor:middle}
+.cq .cq-mn circle,.cq .cq-mn path{stroke:#1c1f24;stroke-width:1.5}.cq .cq-mn.o circle,.cq .cq-mn.o path{fill:#8b95a0}.cq .cq-mn.c circle,.cq .cq-mn.c path{fill:#f0a020}.cq .cq-mn.m circle,.cq .cq-mn.m path{fill:#0c8599}
+.cq .cq-me{transform:translate(44px,211px);transition:transform .8s cubic-bezier(.4,0,.2,1)}
+.cq[data-s="2"] .cq-me{transform:translate(126px,139px)}.cq[data-s="3"] .cq-me{transform:translate(190px,206px)}.cq[data-s="4"] .cq-me{transform:translate(130px,139px)}.cq[data-s="5"] .cq-me{transform:translate(130px,139px)}.cq[data-s="6"] .cq-me{transform:translate(130px,139px)}
+.cq .cq-pl{fill:#0b6b7a}.cq .cq-pt{font:800 13.5px/1 var(--f-body);fill:#fff;text-anchor:middle}
+.cq .cq-zn{fill:none;stroke:#6b7480;stroke-width:1.8;stroke-dasharray:6 4}
+.cq .cq-cs rect{fill:#4a525c;stroke:#1c1f24;stroke-width:1.5}.cq .cq-cs path{stroke:#c9d0d6;stroke-width:2;fill:none}
+.cq .cq-dr{fill:#0c8599}.cq .cq-sh{fill:#8b95a0;stroke:#1c1f24;stroke-width:1.4}.cq .cq-sl{stroke:#1c1f24;stroke-width:1.2}
+.cq .cq-nm{font:700 13.5px/1 var(--f-body);fill:var(--ink);text-anchor:middle}.cq .cq-nm.l{text-anchor:start}.cq .cq-lo{transition:opacity .3s ease}.cq[data-s="6"] .cq-lo{opacity:0}
+.cq .cq-tx{font:700 15px/1 var(--f-body);fill:var(--ink);text-anchor:middle}.cq .cq-tx.s{font-size:13.5px}
+.cq .cq-tg rect{fill:var(--tape)}.cq .cq-tg text{font:800 13.5px/1 var(--f-body);fill:var(--tape-ink);text-anchor:middle}.cq .cq-tg rect.r{fill:#c92a2a}.cq .cq-tg text.r{fill:#fff}
+.cq .cq-sy rect,.cq .cq-sy path{fill:#fff;stroke:#1c1f24;stroke-width:1.6;stroke-linejoin:round}.cq .cq-sy rect{stroke:#1c1f24}.cq .cq-sy text{font:800 13.5px/1 var(--f-body);fill:#1c1f24;text-anchor:middle}
+.cq .cq-ck circle{fill:var(--panel);stroke:var(--ink);stroke-width:3}.cq .cq-ck .sec{fill:none}.cq .cq-ck .h{fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:round}
+.cq .cq-ey{fill:none;stroke:#0c8599;stroke-width:3;stroke-dasharray:5 4;stroke-linecap:round}.cq .cq-hl{fill:none;stroke:var(--tape);stroke-width:4}
+.cq .cq-cd{fill:var(--panel);stroke:var(--ink);stroke-width:1.6}.cq .b0{fill:#4a525c}.cq .b1{fill:#0b6b7a}.cq .b2{fill:#6741a8}.cq .b3{fill:#a84300}.cq .b4{fill:#4a525c}.cq text.cq-bt{font:800 14px/1 var(--f-body);fill:#fff;text-anchor:middle}
+.cq .cq-ar{fill:none;stroke:#0c8599;stroke-width:4;stroke-linecap:round}.cq .cq-ah{fill:#0c8599}
+.fj-js.cq .cq-m{opacity:0;transition:opacity .3s ease}.fj-js.cq .cur .cq-m{opacity:1;transition-delay:.35s}
+.cq:not(.fj-js) .cq-m{display:none}.cq:not(.fj-js) [data-k="1"] .cq-m{display:inline}
+.cq .fj-steps li:last-child span{color:var(--sub)}.cq .fj-steps li:last-child b{color:var(--ink)}
+#st1-chaku.cq-n .cq-tx{font-size:16.5px}#st1-chaku.cq-n .cq-tx.s,#st1-chaku.cq-n .cq-nm,#st1-chaku.cq-n .cq-tg text,#st1-chaku.cq-n .cq-wl text,#st1-chaku.cq-n .cq-sy text,#st1-chaku.cq-n .cq-pt,#st1-chaku.cq-n text.cq-bt{font-size:15.1px}
 </style>
 
 <div class="wrap">
@@ -935,7 +957,7 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
   <summary><h2>先輩5,067件の振り返り</h2><span>退勤のあとの振り返りを、言葉で分けて多い順に</span></summary>
   <p class="vlead">先輩たちが現場の帰りに書いた振り返り5,067件を言葉で分けると、よく出てくる中身はこの順です。同じ失敗は、だいたい同じ所で起きています。先に読んだ人から、同じ所でつまずかなくなります。</p>
   <details class="quiz"><summary><span class="qtag">先に当ててみる</span><span class="qq">先輩の振り返りにいちばん多く出てくるのは？　①安全　②準備・段取り　③機材の知識</span><span class="qopen">答えを見る</span></summary><div class="qa"><b>③機材の知識（のべ829件）。</b>2位は準備・段取りと手際・速度が、のべ656件で並ぶ。安全は5位（のべ355件）。知ることと、準備で確かめること。この二つで上位がほぼ埋まります。</div></details>
-  <ol class="vrank"><li><span class="vr">1</span><div class="vb"><div class="vt"><b>機材・操作の知識を身につける</b><span>のべ829</span></div><div class="vbar"><i style="width:100%"></i></div><p class="va">触った機材は、その日のうちに名前と操作を一つ覚える</p><p class="vq">「プロセッサーについて教えてもらった」</p></div></li><li><span class="vr">2</span><div class="vb"><div class="vt"><b>事前の準備・段取りを整える</b><span>のべ656</span></div><div class="vbar"><i style="width:79%"></i></div><p class="va">金具やスペーサーの長さまで、準備の段階で確かめる</p><p class="vq">「カニクランプのスペーサーの長さ違いがあり、手こずった → 準備から確認する」</p></div></li><li><span class="vr">2</span><div class="vb"><div class="vt"><b>手際・速度・効率を上げる</b><span>のべ656</span></div><div class="vbar"><i style="width:79%"></i></div><p class="va">交換の前に、要る物を先にそろえてから手を出す</p><p class="vq">「モジュール交換をスムーズにできなかった → 何が必要か先を考えて動く」</p></div></li><li><span class="vr">4</span><div class="vb"><div class="vt"><b>確認・点検の精度を上げる</b><span>のべ380</span></div><div class="vbar"><i style="width:46%"></i></div><p class="va">一つ終わるごとに、自分の目で確かめてから次へ行く</p><p class="vq">「甘差しチェックは念入りに行う」</p></div></li><li><span class="vr">5</span><div class="vb"><div class="vt"><b>安全・周囲・動線を守る</b><span>のべ355</span></div><div class="vbar"><i style="width:43%"></i></div><p class="va">手を動かす前に、周りの人と足元を一度見る</p><p class="vq">「周りをよく見て行動する」</p></div></li><li><span class="vr">6</span><div class="vb"><div class="vt"><b>役割を分けて指示する</b><span>のべ328</span></div><div class="vbar"><i style="width:40%"></i></div><p class="va">バラしの前に、誰が何をやるかを決めて声に出す</p><p class="vq">「バラしに手間取った → バラし前に役割分担を決める」</p></div></li><li><span class="vr">7</span><div class="vb"><div class="vt"><b>先を読んで自分から動く</b><span>のべ304</span></div><div class="vbar"><i style="width:37%"></i></div><p class="va">言われる前に、次に要る物を取りに行く</p><p class="vq">「出だしの指示や行動が遅い → 自分が中心という気持ちで動く」</p></div></li><li><span class="vr">8</span><div class="vb"><div class="vt"><b>ケースの置場と中身を整理する</b><span>のべ238</span></div><div class="vbar"><i style="width:29%"></i></div><p class="va">溜め場に置く前に、ケースの中を開けて確かめる</p><p class="vq">「空ケースと中身入りのケースを混ぜて置いてしまった」</p></div></li><li><span class="vr">9</span><div class="vb"><div class="vt"><b>NG・トラブルの原因を切り分ける</b><span>のべ235</span></div><div class="vbar"><i style="width:28%"></i></div><p class="va">エラーが出た場所と、何をしたら消えたかを書き残す</p><p class="vq">「リハ中にエラーが急増 → 差し直しとエアダスターで処置、その後エラーなし」</p></div></li><li><span class="vr">10</span><div class="vb"><div class="vt"><b>ケーブルを整理して這わせる</b><span>のべ204</span></div><div class="vbar"><i style="width:25%"></i></div><p class="va">ケーブルは撤去の順まで考えて、まとめて這わせる</p><p class="vq">「配線の多い現場では、特にケーブル処理をきれいに行う」</p></div></li><li><span class="vr">11</span><div class="vb"><div class="vt"><b>積込・搬入出の流れを整える</b><span>のべ185</span></div><div class="vbar"><i style="width:22%"></i></div><p class="va">形の変わった物は、積む前に置き場所を決めておく</p><p class="vq">「特殊な形の物はトラックに積む時、収め方に特に注意が要る」</p></div></li><li><span class="vr">12</span><div class="vb"><div class="vt"><b>情報・変更・引継ぎを伝える</b><span>のべ180</span></div><div class="vbar"><i style="width:22%"></i></div><p class="va">変わったことは、その場でチーフと次の人に伝える</p><p class="vq">「引き継ぎ事項を明確にする」</p></div></li></ol>
+  <ol class="vrank"><li><span class="vr">1</span><div class="vb"><div class="vt"><b>機材・操作の知識を身につける</b><span>のべ829</span></div><div class="vbar"><i style="width:100%"></i></div><p class="va">触った機材は、その日のうちに名前と操作を一つ覚える</p><p class="vq">「プロセッサーについて教えてもらった」</p></div></li><li><span class="vr">2</span><div class="vb"><div class="vt"><b>事前の準備・段取りを整える</b><span>のべ656</span></div><div class="vbar"><i style="width:79%"></i></div><p class="va">金具やスペーサーの長さまで、準備の段階で確かめる</p><p class="vq">「カニクランプのスペーサーの長さ違いがあり、手こずった → 準備から確認する」</p></div></li><li><span class="vr">2</span><div class="vb"><div class="vt"><b>手際・速度・効率を上げる</b><span>のべ656</span></div><div class="vbar"><i style="width:79%"></i></div><p class="va">交換の前に、要る物を先にそろえてから手を出す</p><p class="vq">「モジュール交換をスムーズにできなかった → 何が必要か先を考えて動く」</p></div></li><li><span class="vr">4</span><div class="vb"><div class="vt"><b>確認・点検の精度を上げる</b><span>のべ380</span></div><div class="vbar"><i style="width:46%"></i></div><p class="va">一つ終わるごとに、自分の目で確かめてから次へ行く</p><p class="vq">「甘刺しチェックは念入りに行う」</p></div></li><li><span class="vr">5</span><div class="vb"><div class="vt"><b>安全・周囲・動線を守る</b><span>のべ355</span></div><div class="vbar"><i style="width:43%"></i></div><p class="va">手を動かす前に、周りの人と足元を一度見る</p><p class="vq">「周りをよく見て行動する」</p></div></li><li><span class="vr">6</span><div class="vb"><div class="vt"><b>役割を分けて指示する</b><span>のべ328</span></div><div class="vbar"><i style="width:40%"></i></div><p class="va">バラしの前に、誰が何をやるかを決めて声に出す</p><p class="vq">「バラしに手間取った → バラし前に役割分担を決める」</p></div></li><li><span class="vr">7</span><div class="vb"><div class="vt"><b>先を読んで自分から動く</b><span>のべ304</span></div><div class="vbar"><i style="width:37%"></i></div><p class="va">言われる前に、次に要る物を取りに行く</p><p class="vq">「出だしの指示や行動が遅い → 自分が中心という気持ちで動く」</p></div></li><li><span class="vr">8</span><div class="vb"><div class="vt"><b>ケースの置場と中身を整理する</b><span>のべ238</span></div><div class="vbar"><i style="width:29%"></i></div><p class="va">溜め場に置く前に、ケースの中を開けて確かめる</p><p class="vq">「空ケースと中身入りのケースを混ぜて置いてしまった」</p></div></li><li><span class="vr">9</span><div class="vb"><div class="vt"><b>NG・トラブルの原因を切り分ける</b><span>のべ235</span></div><div class="vbar"><i style="width:28%"></i></div><p class="va">エラーが出た場所と、何をしたら消えたかを書き残す</p><p class="vq">「リハ中にエラーが急増 → 差し直しとエアダスターで処置、その後エラーなし」</p></div></li><li><span class="vr">10</span><div class="vb"><div class="vt"><b>ケーブルを整理して這わせる</b><span>のべ204</span></div><div class="vbar"><i style="width:25%"></i></div><p class="va">ケーブルは撤去の順まで考えて、まとめて這わせる</p><p class="vq">「配線の多い現場では、特にケーブル処理をきれいに行う」</p></div></li><li><span class="vr">11</span><div class="vb"><div class="vt"><b>積込・搬入出の流れを整える</b><span>のべ185</span></div><div class="vbar"><i style="width:22%"></i></div><p class="va">形の変わった物は、積む前に置き場所を決めておく</p><p class="vq">「特殊な形の物はトラックに積む時、収め方に特に注意が要る」</p></div></li><li><span class="vr">12</span><div class="vb"><div class="vt"><b>情報・変更・引継ぎを伝える</b><span>のべ180</span></div><div class="vbar"><i style="width:22%"></i></div><p class="va">変わったことは、その場でチーフと次の人に伝える</p><p class="vq">「引き継ぎ事項を明確にする」</p></div></li></ol>
   <details class="quiz"><summary><span class="qtag">うまくいった話</span><span class="qq">積み込みで、余分な物を現場へ持って行かずに済んだ。先輩は何をした？</span><span class="qopen">答えを見る</span></summary><div class="qa"><b>流す人と積む人で、二人で確かめた。</b>「積む段階でもチェックしておく事が大切と知りました」。積む前の一回のダブルチェックで、現場での探し物と持ち帰りが減ります。</div></details>
 </details>
 
@@ -998,6 +1020,57 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <h3>現着・挨拶</h3>
     <p class="key">集合の20分前に着いて、自分から挨拶。チーフに今日の持ち場を聞く。</p><div class="kref"><span>そのままやる型</span><a href="kata.html#t-tsuita">現場に着いた</a><a href="kata.html#t-okure">遅れそう(遅刻)</a></div>
     <div class="box say"><div><span class="ok">GOOD</span>「おはようございます。LOTUSの◯◯です。本日よろしくお願いします。」</div><div><span class="ng">NG</span>無言で入る／挨拶されるまで待つ／スマホを見ながら返事</div></div>
+    <figure class="fj cq" id="st1-chaku" data-s="1" aria-labelledby="cq-t">
+  <div class="fj-h"><span class="fj-t" id="cq-t">図で見る｜着いてからの動き</span><span class="fj-c" aria-hidden="true">1 / 6</span><button type="button" class="fj-play">▶ 動きで見る</button></div>
+  <div class="fj-b">
+  <svg viewBox="0 0 320 250" role="img" aria-label="現場に着いてから動き出すまでを、会場の見取り図で順に示した図。自分が入口から入り、集合の20分前に着く。着いたら、チーフに着いたと報告する。元請の担当者や他社の人に、自分から名前まで言って挨拶する。搬入口と溜め場（機材の仮置き場）を自分の目で見て、聞けた事はチーフにも伝える。チーフに今日の持ち場を聞く。進行表で、搬入・設営・RH・本番・撤去の時間を見る。任されている範囲なら「◯◯やっておきます」と一言伝えて動く。電源・高所・吊り物などに響く事は、聞いて、いいと言われてからにする">
+    <g class="cq-bs"><rect class="cq-fl" x="10" y="62" width="300" height="178" rx="4"/><g class="cq-wl"><rect x="84" y="66" width="152" height="24" rx="2"/><text x="160" y="83">画面を組む所</text></g><g class="cq-mn o" transform="translate(42 139) scale(1)"><circle cx="0" cy="-36" r="9"/><path d="M-15 0 V-13 Q-15 -25 0 -25 Q15 -25 15 -13 V0 Z"/></g><g class="cq-mn o" transform="translate(78 139) scale(1)"><circle cx="0" cy="-36" r="9"/><path d="M-15 0 V-13 Q-15 -25 0 -25 Q15 -25 15 -13 V0 Z"/></g><text class="cq-nm" x="60" y="157">元請・他社</text><g class="cq-mn c" transform="translate(180 139) scale(1)"><circle cx="0" cy="-36" r="9"/><path d="M-15 0 V-13 Q-15 -25 0 -25 Q15 -25 15 -13 V0 Z"/></g><text class="cq-nm" x="180" y="157">チーフ</text><rect class="cq-zn" x="226" y="104" width="78" height="76" rx="8"/><text class="cq-nm" x="265" y="122">溜め場</text><g class="cq-cs"><rect x="232" y="130" width="30" height="20" rx="3"/><path d="M237 140 H257"/></g><g class="cq-cs"><rect x="268" y="130" width="30" height="20" rx="3"/><path d="M273 140 H293"/></g><g class="cq-cs"><rect x="232" y="154" width="30" height="20" rx="3"/><path d="M237 164 H257"/></g><g class="cq-cs"><rect x="268" y="154" width="30" height="20" rx="3"/><path d="M273 164 H293"/></g><rect class="cq-dr" x="22" y="234" width="44" height="10" rx="2"/><text class="cq-nm l cq-lo" x="72" y="236">入口</text><rect class="cq-sh" x="226" y="232" width="78" height="12" rx="2"/><path class="cq-sl" d="M236 232 V244 M248 232 V244 M260 232 V244 M272 232 V244 M284 232 V244 M296 232 V244"/><text class="cq-nm cq-lo" x="265" y="226">搬入口</text></g>
+    <g class="cq-me"><g class="cq-mn m"><circle cx="0" cy="-36" r="9"/><path d="M-15 0 V-13 Q-15 -25 0 -25 Q15 -25 15 -13 V0 Z"/></g><rect class="cq-pl" x="-20" y="2" width="40" height="20" rx="10"/><text class="cq-pt" x="0" y="17">自分</text></g>
+    <g data-k="1"><g class="cq-m"><text class="cq-tx" x="160" y="26">集合の20分前に着く</text><text class="cq-tx s" x="160" y="49">着いたら、チーフに着いたと報告する</text><g class="cq-ck"><circle cx="122" cy="196" r="24"/><path class="sec" d="M122 196 L122 177 A19 19 0 1 0 138.500 205.500 Z" /><path class="h" d="M122 196 V180 M122 196 L133 202.500"/></g><g class="cq-tg"><rect class="" x="152" y="184" width="72" height="24" rx="12"/><text class="" x="188" y="201">20分前</text></g></g></g>
+    <g data-k="2"><g class="cq-m"><text class="cq-tx" x="160" y="26">自分から、名前まで言って挨拶</text><text class="cq-tx s" x="160" y="49">LOTUSだけで固まらない</text><g class="cq-sy"><path d="M119 187 L126 166 L133 187 Z"/><rect x="46" y="184" width="168" height="30" rx="9"/><text x="130" y="204">「LOTUSの◯◯です」</text></g></g></g>
+    <g data-k="3"><g class="cq-m"><text class="cq-tx" x="160" y="26">搬入口と溜め場を、見ておく</text><text class="cq-tx s" x="160" y="49">聞けた事は、チーフにも伝える</text><path class="cq-ey" d="M206 190 L222 164 M208 206 L224 224"/><rect class="cq-hl" x="222" y="100" width="86" height="84" rx="10"/><rect class="cq-hl" x="222" y="208" width="86" height="39" rx="8"/><g class="cq-tg"><rect class="" x="32" y="186" width="132" height="24" rx="12"/><text class="" x="98" y="203">自分の目で見る</text></g></g></g>
+    <g data-k="4"><g class="cq-m"><text class="cq-tx" x="160" y="26">チーフに、今日の持ち場を聞く</text><text class="cq-tx s" x="160" y="49">作業の指示は、チーフから受ける</text><g class="cq-sy"><path d="M123 187 L130 166 L137 187 Z"/><rect x="58" y="184" width="168" height="30" rx="9"/><text x="142" y="204">「持ち場はどこですか」</text></g></g></g>
+    <g data-k="5"><g class="cq-m"><text class="cq-tx" x="160" y="26">進行表で、時間を見る</text><text class="cq-tx s" x="160" y="49">何時から何が始まるか</text><rect class="cq-cd" x="14" y="91" width="292" height="156" rx="10"/><g class="cq-tg"><rect class="" x="122" y="106" width="76" height="24" rx="12"/><text class="" x="160" y="123">進行表</text></g><rect class="b0" x="31" y="138" width="47" height="34" rx="5"/><text class="cq-bt b0" x="54.5" y="160">搬入</text><rect class="b1" x="84" y="138" width="47" height="34" rx="5"/><text class="cq-bt b1" x="107.5" y="160">設営</text><rect class="b2" x="137" y="138" width="47" height="34" rx="5"/><text class="cq-bt b2" x="160.5" y="160">RH</text><rect class="b3" x="190" y="138" width="47" height="34" rx="5"/><text class="cq-bt b3" x="213.5" y="160">本番</text><rect class="b4" x="243" y="138" width="47" height="34" rx="5"/><text class="cq-bt b4" x="266.5" y="160">撤去</text><path class="cq-ar" d="M36 196 H272"/><path class="cq-ah" d="M270 187 L284 196 L270 205 Z"/><text class="cq-nm" x="160" y="226">この順に進む</text></g></g>
+    <g data-k="6"><g class="cq-m"><text class="cq-tx" x="160" y="26">一言伝えて、動く</text><text class="cq-tx s" x="160" y="49">任されている範囲なら</text><g class="cq-sy"><path d="M123 175 L130 164 L137 175 Z"/><rect x="52" y="172" width="168" height="30" rx="9"/><text x="136" y="192">「◯◯やっておきます」</text></g><g class="cq-tg"><rect class="r" x="18" y="206" width="284" height="24" rx="12"/><text class="r" x="160" y="223">電源・高所・吊り物などは、聞いてから</text></g></g></g>
+  </svg>
+  <ol class="fj-steps">
+    <li><button type="button"><i>1</i><span><b>集合の20分前に着く</b>着いたら、チーフに着いたと報告する。入館や集合の時刻に指定がある時は、それに従う。遅れる時は、分かった時点でチーフへ連絡</span></button></li>
+    <li><button type="button"><i>2</i><span><b>自分から、名前まで言って挨拶</b>「おはようございます。LOTUSの◯◯です。本日よろしくお願いします。」元請の担当者、舞台監督、ほかの会社の人にも</span></button></li>
+    <li><button type="button"><i>3</i><span><b>搬入口と溜め場を、自分の目で見ておく</b>溜め場は、機材の仮置き場。搬入の順番や溜め場の場所など、聞けた事はチーフにも伝える</span></button></li>
+    <li><button type="button"><i>4</i><span><b>チーフに、今日の持ち場を聞く</b>作業の指示はチーフから受ける。ほかの人から聞いた事は、チーフにも伝える</span></button></li>
+    <li><button type="button"><i>5</i><span><b>進行表で、時間を見る</b>搬入・設営・RH（リハーサル）・本番・撤去が、何時からか</span></button></li>
+    <li><button type="button"><i>6</i><span><b>一言伝えて、動く</b>任されている範囲なら「◯◯やっておきます」。担当の外・機材の操作・電源・高所・吊り物・他社の作業に響く事は「◯◯を先にやっていいですか」と聞いて、いいと言われてから</span></button></li>
+  </ol>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('st1-chaku');if(!f||!f.querySelectorAll)return;
+  f.classList.add('fj-js');
+  var gs=[].slice.call(f.querySelectorAll('svg [data-k]')),
+      bs=[].slice.call(f.querySelectorAll('.fj-steps button')),cnt=f.querySelector('.fj-c'),play=f.querySelector('.fj-play'),
+      N=bs.length,s=1,tm=null,touched=false,
+      calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function set(n){s=n;
+    gs.forEach(function(g){var k=+g.getAttribute('data-k');g.classList.toggle('on',k<=n);g.classList.toggle('cur',k===n)});f.setAttribute('data-s',n);
+    bs.forEach(function(b,i){var k=i+1;b.classList.toggle('done',k<n);if(k===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+    cnt.textContent=n+' / '+N}
+  function stop(t){if(tm){clearInterval(tm);tm=null}play.textContent=t||'▶ 動きで見る'}
+  function run(){stop();set(1);play.textContent='■ 止める';
+    tm=setInterval(function(){if(s>=N){stop('▶ もう一度');return}set(s+1)},2200)}
+  play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
+  bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
+  set(1);
+  /* 図が小さく出る時(図の幅 330px 未満=スマホ縦)だけ .cq-n を付けて図の中の字を大きく(ほかの図と同じ 330px) */
+  var sv=f.querySelector('svg'),fit=function(){var w=sv.getBoundingClientRect().width;if(w)f.classList.toggle('cq-n',w<330)};
+  fit();
+  if('ResizeObserver' in window)new ResizeObserver(fit).observe(sv);else window.addEventListener('resize',fit);
+  if(!calm&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();if(!touched)run()}})},{threshold:.45});
+    io.observe(f.querySelector('svg'));
+  }
+})();
+</script>
     <div class="box m2" id="sakiyomi"><b>先読みの順番（2手先が目安）</b><ol class="sakiyomi"><li>今の作業の終わりを見通す</li><li>次の工程で要る物と、置き場所を考える</li><li>誰の動きや通り道に響くか、自分がやっていい範囲かを確かめる</li><li>伝えて動く。任されている範囲なら「終わりました。次は◯◯やります」。担当の外・機材の操作・他社の作業に響く事は「◯◯を先に用意すると進みやすそうです。ここに置いていいですか」と聞いてから</li></ol></div>
     <details class="more"><summary>くわしく<span>チェック 10</span></summary>
     <p>LOTUSだけで固まらず、クライアント・関係会社・他セクションへも自分から。</p>
@@ -1441,7 +1514,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
       <text class="oq-tx" x="160" y="26">毎朝、つなぎ目を見る</text><text class="oq-tx s" x="160" y="49">本番が続くと、だんだん緩む</text></g></g>
   </svg>
   <ol class="fj-steps">
-    <li><button type="button"><i>1</i><span><b>あまざしは、奥まで入っていない状態</b>「甘挿し・甘刺し」も同じ意味。すき間が残る事があるが、すき間だけでは分かりにくい物もある。挿したその場で、種類ごとの印（7）を確かめる</span></button></li>
+    <li><button type="button"><i>1</i><span><b>あまざしは、奥まで入っていない状態</b>「甘刺し」とも書く。すき間が残る事があるが、すき間だけでは分かりにくい物もある。挿したその場で、種類ごとの印（7）を確かめる</span></button></li>
     <li><button type="button"><i>2</i><span><b>挿す前に、向きを合わせる</b>出っぱりと溝を合わせる。入らない時は、力で押し込まずに向きを見直す</span></button></li>
     <li><button type="button"><i>3</i><span><b>イーサコン：つめがかかるまで押す</b>まっすぐ、止まるまで。延長のつなぎ目も同じ</span></button></li>
     <li><button type="button"><i>4</i><span><b>トゥルーコン：右に回して「カチッ」</b>「カチッ」と鳴って、銀色のつまみが受け口の▽の印の所に来ていれば、止まっている。<br>どちらかが違う時は、そのまま使わない。チーフか電源担当に言う。<br>▽やつまみが見当たらない形の物は、見る所を先に聞く</span></button></li>
@@ -1998,7 +2071,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <figure class="fj fk" id="wt2-tsumi" aria-labelledby="fk-t">
   <div class="fj-h"><span class="fj-t" id="fk-t">図で見る｜積み込みの順番</span><span class="fj-c" aria-hidden="true">1 / 7</span><button type="button" class="fj-play">▶ 動きで見る</button></div>
   <div class="fj-b">
-  <svg viewBox="0 0 320 236" role="img" aria-label="トラックの積み込みの図。積み図と人数を確かめる、ゲートは荷物が積みきったのを目で見て声を出してから動かす、LEDケースから積み図どおりの場所に、カゴとフライトケース、絶縁トランスと電源ボックス、脚立と金具・レール、インカム・ヘルメットは最後、リストと照合して終わり、降ろしは逆で最後に積んだ物から、の7つ">
+  <svg viewBox="0 0 320 236" role="img" aria-label="トラックの積み込みの図。積み図と人数を確かめる、ゲートは荷物が積みきったのを目で見て声を出してから動かす、LEDケースから積み図どおりの場所に、カゴとフライトケース、絶縁トランスと電源ボックス、脚立と金具・レール、インカムと現場で使うヘルメットは最後（積む人がかぶっている分は、積み込みとゲートの操作が全部終わるまで外さない）、リストと照合して終わり、降ろしは逆で最後に積んだ物から、の7つ">
     <line class="fk-gr" x1="6" y1="224" x2="314" y2="224"/>
     <path class="fk-cab" d="M10 208 V150 Q10 138 22 138 H42 Q48 138 52 146 L60 162 V208 Z"/>
     <path class="fk-win" d="M18 146 H40 L50 164 H18 Z"/>
@@ -2033,7 +2106,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
       <g class="fk-it"><rect class="fk-rl" x="232" y="190" width="26" height="4" rx="1"/><rect class="fk-rl" x="232" y="195" width="26" height="5" rx="1"/><rect class="fk-rl" x="234" y="185" width="22" height="4" rx="1"/><rect class="fk-hl" x="231" y="183" width="28" height="17" rx="2"/>
       <g class="fk-num"><circle cx="245" cy="171" r="9"/><text x="245" y="175.5">7</text></g></g>
       <g class="fk-it"><path class="fk-hm" d="M270 200 V196 Q270 184 278 184 Q286 184 286 196 V200 Z"/><rect class="fk-hl" x="268" y="182" width="20" height="18" rx="3"/></g>
-      <g class="fk-m"><text class="fk-tx" x="160" y="36">脚立 → 金具・レール</text><text class="fk-tx s" x="160" y="60">インカム・ヘルメットは最後に</text></g></g>
+      <g class="fk-m"><text class="fk-tx" x="160" y="36">脚立 → 金具・レール</text><text class="fk-tx s" x="160" y="60">インカム・現場用ヘルメットは最後に</text></g></g>
     <g data-k="7"><g class="fk-m"><path class="fk-in" d="M100 90 H262"/><path class="fk-inh" d="M260 84 L272 90 L260 96 Z"/>
       <text class="fk-tx" x="160" y="36">リストと照合して終わり</text><text class="fk-tx s" x="160" y="60">降ろしは逆（最後に積んだ物から）</text></g></g>
   </svg>
@@ -2043,7 +2116,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <li><button type="button"><i>3</i><span><b>LEDケースから</b>積み図どおりの場所に</span></button></li>
     <li><button type="button"><i>4</i><span><b>カゴ → フライトケース</b></span></button></li>
     <li><button type="button"><i>5</i><span><b>絶縁トランス → 電源ボックス</b>プロセッサーを絶縁トランスの上に載せる時は、落ちないよう固定する</span></button></li>
-    <li><button type="button"><i>6</i><span><b>脚立 → 金具・レール</b>インカム・ヘルメットは最後に積んで、現場で最初に出せるようにする</span></button></li>
+    <li><button type="button"><i>6</i><span><b>脚立 → 金具・レール</b>インカムと、現場で使うヘルメットは最後に積んで、現場で最初に出せるようにする。積む人がかぶっている分は、積み込みとゲートの操作が全部終わるまで外さない</span></button></li>
     <li><button type="button"><i>7</i><span><b>リストと照合する</b>積み忘れ・取り違えがないか。積み図を記録に残し、次も同じ積み方で。降ろしは積みの逆</span></button></li>
   </ol>
   </div>
@@ -2090,7 +2163,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
       <li><input type="checkbox" id="w2d"><label for="w2d">プロセッサーを絶縁トランスの上に載せる時は、落ちないよう固定する</label></li>
       <li><input type="checkbox" id="w2e"><label for="w2e">積み忘れ・集めた物の取り違えがないか、リストと照合する</label></li>
       <li><input type="checkbox" id="w31a"><label for="w31a">トラックの積み図を記録に残し、次も同じ積み方で積む</label></li>
-      <li><input type="checkbox" id="w31b"><label for="w31b">インカム・ヘルメットは最後に積んで、最初に出せるようにする</label></li>
+      <li><input type="checkbox" id="w31b"><label for="w31b">インカムと、現場で使うヘルメットは最後に積んで、最初に出せるようにする。積む人がかぶっている分は、積み込みとゲートの操作が全部終わるまで外さない</label></li>
     </ul>
     <dl class="terms">
       <div><dt>積み図</dt><dd>何をどういう順番で積むかの図面</dd></div>
