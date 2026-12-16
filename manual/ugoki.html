@@ -807,6 +807,31 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .fj-js.tq .tq-m{opacity:0;transition:opacity .3s ease}.fj-js.tq .cur .tq-m{opacity:1}
 .tq:not(.fj-js) .tq-m{display:none}.tq:not(.fj-js) [data-k="1"] .tq-m{display:inline}
 #st3-tame.tq-n .tq-tx{font-size:16.5px}#st3-tame.tq-n .tq-tx.s,#st3-tame.tq-n .tq-tg text,#st3-tame.tq-n .tq-nm,#st3-tame.tq-n .tq-ot text,#st3-tame.tq-n .tq-me text,#st3-tame.tq-n .tq-wl text{font-size:15.1px}
+/* 図:積み降ろしのヘルメットがいる車 */
+.mt .mt-in{padding:10px 12px 12px}
+.mt p{max-width:none}.mt .mt-ld{margin:0 0 10px;font-size:14px;line-height:1.6}.mt .mt-ld b{font-weight:700}
+.mt .mt-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.mt .mt-g li{margin:0;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px;display:flex;flex-direction:column;gap:6px}
+.mt .mt-g li::before{content:none}
+.mt .mt-tr{display:block;width:100%;max-width:250px;height:auto;margin:0 auto}
+.mt .mt-tn{font-family:var(--f-display);font-weight:900;font-size:17px;line-height:1.35}
+.mt .mt-ty{font-size:14px;line-height:1.55}
+.mt .mt-wh{font-size:14px;line-height:1.5;font-weight:700;border-left:4px solid var(--tape);padding-left:8px}
+.mt .mt-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mt .mt-ok{display:inline-flex;flex:none;align-items:center;gap:5px;background:var(--tape);color:var(--tape-ink);font-weight:700;font-size:15px;border-radius:999px;padding:3px 12px 3px 9px;line-height:1.4}
+.mt .mt-ok svg{display:block;width:24px;height:19px;flex:none;margin:0}
+.mt .mt-el{display:flex;gap:10px;align-items:center;margin:10px 0 0;padding:10px;border:2px solid var(--tape);border-radius:10px;font-size:14px;line-height:1.6;font-weight:700}
+.mt .mt-el svg{display:block;width:34px;height:26px;flex:none;margin:0}
+.mt .mt-q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 0}
+.mt .mt-q p{margin:0;font-size:14px;line-height:1.55;background:var(--acc-soft);border-radius:8px;padding:8px 10px}.mt .mt-q b{display:block;font-weight:700}
+.mt .gr{stroke:var(--sub);stroke-width:2}.mt .bd{fill:#c9d0d6;stroke:#1c1f24;stroke-width:2}.mt .in{fill:#5a636e;stroke:#1c1f24;stroke-width:2}.mt .cb{fill:#0c8599;stroke:#1c1f24;stroke-width:2}.mt .wn{fill:#e8f4f6;stroke:#1c1f24;stroke-width:1.5}
+.mt .wh{fill:#1c1f24;stroke:#8b95a0;stroke-width:3}.mt .ch{fill:#1c1f24}.mt .gt{fill:#f2c230;stroke:#1c1f24;stroke-width:2}.mt .arm{stroke:#1c1f24;stroke-width:4;stroke-linecap:round}.mt .cs{fill:#4a525c;stroke:#1c1f24;stroke-width:1.5}.mt .cl{stroke:#c9d0d6;stroke-width:2;fill:none}
+.mt .mv{stroke:#d93a2b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}.mt .lb{font:700 14px/1 var(--f-body);fill:#1c1f24;text-anchor:middle}
+.mt .hm{fill:#fff;stroke:#1c1f24;stroke-width:2;stroke-linejoin:round}.mt .mt-el .hm{fill:var(--tape)}
+@media (max-width:699px){.mt .mt-g,.mt .mt-q{grid-template-columns:minmax(0,1fr)}.mt .mt-in{padding:8px 10px 10px}.mt .mt-tr{max-width:220px}}
+@media (min-width:430px) and (max-width:699px){.mt .mt-g li{display:grid;grid-template-columns:190px minmax(0,1fr);column-gap:12px;align-items:center}.mt .mt-tr{grid-row:1 / span 3}}
+.mt .mt-cp{font:700 14px/1 var(--f-body);fill:var(--ink);text-anchor:middle}
+.mt .mt-nb{display:inline-block}.mt .mt-nt{margin:10px 0 0;padding:0 0 0 1.2em;font-size:14px;line-height:1.65;color:var(--ink)}
 </style>
 
 <div class="wrap">
@@ -961,6 +986,20 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <h3>まず機材を降ろす</h3>
     <p class="key">頼む時は「何を・何台・どこへ」。伝わったかは返事と動きで確かめる。</p><div class="kref"><span>そのままやる型</span><a href="kata.html#t-tanomu">人に頼む</a><a href="kata.html#t-koekake">渡す・動かす・光らせる</a></div>
     <div class="box safe"><b>SAFETY</b>声が届いていない状態で機材を動かさない。重量物の進行方向に人がいたら止める。ゲート（テールゲートリフター）を操作するのは、特別教育を受けた人だけ（法律で決まっている）。スイッチだけでなく、ゲートの板を開く・たたむ、板についているストッパーを立てる・倒すも操作に入る。受けていない人は、頼まれても操作しない（外注さん・バイトさんも同じ）。受けた人がいない時は、ゲートを動かさずにチーフに言う。特別教育を受けた人も、動かし方は現場ルールと担当者の指示に従う。<br>積み降ろしの時にヘルメット（「墜落時保護用」の表示がある物）をかぶると法律で決まっている車：①最大積載量 5t 以上の車は、どの車でも。②2t 以上 5t 未満で、平ボディ・ウイング車など、荷台の横が開く車・横に壁が無い車は、ゲートを使っても使わなくても。③2t 以上 5t 未満で、ゲートが付いた箱車などは、ゲートを使って積み降ろす時。それ以外の車でも、荷台に上がる時など落ちるおそれがある時はかぶる（国もすすめている）。何トンの車か分からなければドライバーに聞く。かぶる物が無い時は、積み降ろしを始める前にチーフに言う。</div>
+    <figure class="fj mt" id="st2-met" aria-labelledby="mt-t">
+  <div class="fj-h"><span class="fj-t" id="mt-t">図で見る｜積み降ろしで<span class="mt-nb">ヘルメットをかぶる車</span></span></div>
+  <div class="mt-in">
+    <p class="mt-ld">積み降ろしでかぶると<b>法律で決まっている</b>のは、下の3つ。車の大きさ（<b>最大積載量</b>＝積める重さ）と形で決まる。</p>
+    <ul class="mt-g">
+      <li><svg class="mt-tr" viewBox="0 14 220 92" role="img" aria-label="大きい箱型のトラックの絵"><path class="gr" d="M4 102 H216"/><rect class="ch" x="14" y="80" width="190" height="8"/><path class="cb" d="M8 86 V44 Q8 36 16 36 H28 Q34 36 37 42 L44 58 V86 Z" transform="translate(52 0) scale(-1 1)"/><path class="wn" d="M14 58 L20 43 H32 V58 Z"/><rect class="bd" x="48" y="20" width="160" height="62" rx="2"/><text class="lb" x="128" y="57">5t 以上</text><circle class="wh" cx="30" cy="92" r="9"/><circle class="wh" cx="64" cy="92" r="9"/><circle class="wh" cx="160" cy="92" r="9"/><circle class="wh" cx="184" cy="92" r="9"/></svg><span class="mt-hd"><span class="mt-tn">5t 以上</span><span class="mt-ok"><svg viewBox="0 0 34 26" aria-hidden="true"><path class="hm" d="M4 19 Q4 5 17 5 Q30 5 30 19 Z"/><path class="hm" d="M1 19 H33 V23 H1 Z"/><path class="hm" d="M14 5.5 V13 M20 5.5 V13" fill="none"/></svg>かぶる</span></span><span class="mt-ty">どの車でも</span><span class="mt-wh">積み降ろしの時は、いつも</span></li>
+      <li><svg class="mt-tr" viewBox="0 4 220 122" role="img" aria-label="荷台の横に壁が無い平ボディの車と、荷台の横が上に開くウイング車の絵"><path class="gr" d="M4 102 H216"/><g transform="translate(2 0)"><rect class="ch" x="4" y="80" width="94" height="7"/><path class="cb" d="M2 86 V44 Q2 36 10 36 H22 Q28 36 31 42 L38 58 V86 Z" transform="translate(40 0) scale(-1 1)"/><path class="wn" d="M8 58 L14 43 H26 V58 Z"/><rect class="cs" x="46" y="52" width="24" height="20" rx="2"/><path class="cl" d="M46 59 H70"/><rect class="cs" x="72" y="52" width="24" height="20" rx="2"/><path class="cl" d="M72 59 H96"/><rect class="bd" x="41" y="72" width="60" height="10"/><circle class="wh" cx="20" cy="92" r="9"/><circle class="wh" cx="78" cy="92" r="9"/></g><g transform="translate(110 0)"><rect class="ch" x="4" y="80" width="94" height="7"/><path class="cb" d="M2 86 V44 Q2 36 10 36 H22 Q28 36 31 42 L38 58 V86 Z" transform="translate(40 0) scale(-1 1)"/><path class="wn" d="M8 58 L14 43 H26 V58 Z"/><rect class="in" x="41" y="36" width="60" height="46"/><rect class="cs" x="46" y="60" width="24" height="20" rx="2"/><path class="cl" d="M46 67 H70"/><rect class="cs" x="72" y="60" width="24" height="20" rx="2"/><path class="cl" d="M72 67 H96"/><path class="bd" d="M41 36 L41 30 H101 V36 Z"/><path class="bd" d="M41 30 L47 8 H107 L101 30 Z"/><circle class="wh" cx="20" cy="92" r="9"/><circle class="wh" cx="78" cy="92" r="9"/></g><text class="mt-cp" x="54" y="120">平ボディ</text><text class="mt-cp" x="162" y="120">ウイング車</text></svg><span class="mt-hd"><span class="mt-tn">2t 以上 5t 未満</span><span class="mt-ok"><svg viewBox="0 0 34 26" aria-hidden="true"><path class="hm" d="M4 19 Q4 5 17 5 Q30 5 30 19 Z"/><path class="hm" d="M1 19 H33 V23 H1 Z"/><path class="hm" d="M14 5.5 V13 M20 5.5 V13" fill="none"/></svg>かぶる</span></span><span class="mt-ty">平ボディ・ウイング車など、荷台の横が開く車・横に壁が無い車</span><span class="mt-wh">ゲートを使っても、使わなくても</span></li>
+      <li><svg class="mt-tr" viewBox="0 22 220 104" role="img" aria-label="後ろに荷物を上げ下げするゲートが付いた箱車の絵"><path class="gr" d="M4 102 H216"/><rect class="ch" x="14" y="80" width="130" height="7"/><path class="cb" d="M8 86 V44 Q8 36 16 36 H28 Q34 36 37 42 L44 58 V86 Z" transform="translate(52 0) scale(-1 1)"/><path class="wn" d="M14 58 L20 43 H32 V58 Z"/><rect class="bd" x="48" y="26" width="96" height="56" rx="2"/><circle class="wh" cx="28" cy="92" r="9"/><circle class="wh" cx="120" cy="92" r="9"/><path class="arm" d="M140 84 L152 72"/><rect class="gt" x="146" y="68" width="52" height="7" rx="2"/><rect class="cs" x="160" y="48" width="24" height="20" rx="2"/><path class="cl" d="M160 55 H184"/><path class="mv" d="M207 90 V48 M201 56 L207 48 L213 56 M201 82 L207 90 L213 82"/><text class="mt-cp" x="172" y="120">ゲート</text><text class="lb" x="96" y="59">箱車</text></svg><span class="mt-hd"><span class="mt-tn">2t 以上 5t 未満</span><span class="mt-ok"><svg viewBox="0 0 34 26" aria-hidden="true"><path class="hm" d="M4 19 Q4 5 17 5 Q30 5 30 19 Z"/><path class="hm" d="M1 19 H33 V23 H1 Z"/><path class="hm" d="M14 5.5 V13 M20 5.5 V13" fill="none"/></svg>かぶる</span></span><span class="mt-ty">ゲートが付いた箱車など</span><span class="mt-wh">ゲートを使って積み降ろす時</span></li>
+    </ul>
+    <p class="mt-el"><svg viewBox="0 0 34 26" aria-hidden="true"><path class="hm" d="M4 19 Q4 5 17 5 Q30 5 30 19 Z"/><path class="hm" d="M1 19 H33 V23 H1 Z"/><path class="hm" d="M14 5.5 V13 M20 5.5 V13" fill="none"/></svg><span>上の3つ以外の車（2t 未満の車、ゲートを使わない箱車など）でも、荷台に上がる時など、落ちるおそれがある時はかぶる。</span></p>
+    <div class="mt-q"><p><b>何トンの車か分からない</b>ドライバーに聞く</p><p><b>かぶる物が無い</b>積み降ろしを始める前に、チーフに言う（倉庫では、チーフか倉庫の責任者）</p></div>
+    <ul class="mt-nt"><li>ヘルメットは「墜落時保護用」の表示がある物。</li><li>ゲートを操作するのは、特別教育を受けた人だけ。</li></ul>
+  </div>
+</figure>
     <details class="more"><summary>くわしく<span>チェック 7</span></summary>
     <ul class="chk">
       <li><input type="checkbox" id="s2a"><label for="s2a">バイトさんには「何を・何台・どこへ」まで言う（例：このカーゴ3台、LED溜め場の下手側まで）</label></li>
@@ -1909,6 +1948,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <ol class="order"><li>LEDケース</li><li>カゴ</li><li>フライトケース</li><li>絶縁トランス</li><li>電源ボックス</li><li>脚立</li><li>金具・レール</li></ol>
     <p class="note">降ろしは積みの逆。</p>
     <div class="box safe"><b>SAFETY</b>声を出さずにゲートを上げると、荷物が倒れて機材が壊れたり、人が下敷きになる。LOTUSが一番大きな声を出す。<br>ゲート：「アップ」「ダウン」「上げるよ」「下げるよ」／積む人：「離すよ」<br>ゲートを操作するのは、特別教育を受けた人だけ（法律で決まっている）。スイッチだけでなく、ゲートの板を開く・たたむ、板についているストッパーを立てる・倒すも操作に入る。受けていない人は、頼まれても操作しない（外注さん・バイトさんも同じ）。受けた人がいない時は、ゲートを動かさずにチーフに言う。<br>積み降ろしの時にヘルメット（「墜落時保護用」の表示がある物）をかぶると法律で決まっている車：①最大積載量 5t 以上の車は、どの車でも。②2t 以上 5t 未満で、平ボディ・ウイング車など、荷台の横が開く車・横に壁が無い車は、ゲートを使っても使わなくても。③2t 以上 5t 未満で、ゲートが付いた箱車などは、ゲートを使って積み降ろす時。それ以外の車でも、荷台に上がる時など落ちるおそれがある時はかぶる（国もすすめている）。何トンの車か分からなければドライバーに聞く。かぶる物が無い時は、積み降ろしを始める前にチーフか倉庫の責任者に言う。</div>
+    <a class="phl" href="#st2-met"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4v16M16 4v16" fill="none" stroke="currentColor" stroke-width="2"/></svg>図で見る（ヘルメットをかぶる車・搬入の段の図へ）</a>
     <figure class="fj fk" id="wt2-tsumi" aria-labelledby="fk-t">
   <div class="fj-h"><span class="fj-t" id="fk-t">図で見る｜積み込みの順番</span><span class="fj-c" aria-hidden="true">1 / 7</span><button type="button" class="fj-play">▶ 動きで見る</button></div>
   <div class="fj-b">
