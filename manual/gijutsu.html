@@ -241,6 +241,7 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 .fg .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (hover:hover){.fg:hover{border-color:var(--amber)}}
 .fgn{display:inline-block;margin-left:8px;color:var(--amber);font-weight:700}
+.tr .fgs{margin-top:10px}
 </style>
 </head>
 <body>
@@ -416,7 +417,7 @@ var S=D.steps||[],PH=D.photos||{};
 /* 同じ話の図・写真・表(動きのページ)へ直接飛ぶ札。[種類, 飛び先, 札の字]。種類の一字目が丸の中に出る */
 var FG={
  1:[['図','wt2-tsumi','積み込みの順番'],['図','wt3-ng','戻ってきたNGの流れ'],['図','st8-hachi','八の字巻き'],['写真','ph-tame','搬入・溜め場']],
- 2:[['図','fs-shingou','信号の道(線がつながる順番)'],['写真','ph-hai','配線・結線']],
+ 2:[['図','st15-ama','あまざしをなくす挿し方'],['図','fs-shingou','信号の道(線がつながる順番)'],['写真','ph-hai','配線・結線']],
  3:[['図','fj-jiritsu','自立の組み順'],['図','st11-hazusu','吊りタイルを外す時の決まり'],['表','led-kanagu','LEDごとの金具']],
  4:[['写真','ph-tsuri','吊りとロック']],
  5:[['図','st5-tenji','点灯チェックのタイミング']],
@@ -424,7 +425,8 @@ var FG={
  8:[['図','ft-tekkyo','撤去の流れ'],['写真','ph-yuka','床LED']],
  9:[['図','st7-shoho','本番中の異常はまず初報']],
  10:[['図','ct1-junbi','当日までの準備の流れ'],['図','ct7-route','ケーブルルートの決め方'],['図','ct6-wata','人数と、一人ずつに渡す3つ']]
-},FGK=[['図','st7-shoho','本番中の異常はまず初報'],['図','fs-shingou','信号の道']];
+},FGK=[['図','st7-shoho','本番中の異常はまず初報'],['図','fs-shingou','信号の道']],
+FGT=[['図','st15-ama','あまざしをなくす挿し方']];
 function fgs(a){return a&&a.length?'<div class="fgs">'+a.map(function(x){return '<a class="fg" href="ugoki.html#'+x[1]+'"><i aria-hidden="true">'+x[0].charAt(0)+'</i><span><span class="sr">'+x[0]+'で見る:</span>'+E(x[2])+(x[0]==='写真'?'の写真':'')+'</span></a>'}).join('')+'</div>':''}
 function fgn(a){var k=[],c={};(a||[]).forEach(function(x){if(!c[x[0]]){c[x[0]]=0;k.push(x[0])}c[x[0]]++});return k.length?'<b class="fgn">'+k.map(function(x){return x==='図'&&c[x]>1?x+c[x]+'つ':x}).join('・')+'あり</b>':''}
 $('#steps').innerHTML=S.map(function(s,i){
@@ -477,7 +479,7 @@ function drawL(){
   $('#list').innerHTML=r.map(function(t){
     var c=(CAT[t.cat]||['',''])[1];
     return '<div class="tr" style="--c:'+c+'"><div class="sy">'+E(t.sym)+'</div><dl>'+
-      (t.cause?'<dt>なぜ</dt><dd>'+E(t.cause)+'</dd>':'')+(t.fix?'<dt>こうした</dt><dd>'+E(t.fix)+'</dd>':'')+(t.prevent?'<dt>次から</dt><dd class="pv">'+E(t.prevent)+'</dd>':'')+'</dl></div>';
+      (t.cause?'<dt>なぜ</dt><dd>'+E(t.cause)+'</dd>':'')+(t.fix?'<dt>こうした</dt><dd>'+E(t.fix)+'</dd>':'')+(t.prevent?'<dt>次から</dt><dd class="pv">'+E(t.prevent)+'</dd>':'')+'</dl>'+(/甘挿|挿さり/.test(t.sym+t.cause+t.prevent)?fgs(FGT):'')+'</div>';
   }).join('')||'<p class="mut">当てはまる事例がありません。ことばを変えてみてください。</p>';
 }
 $('#chain').addEventListener('click',function(ev){var b=ev.target.closest('[data-w]');if(!b)return;fw=fw===b.dataset.w?null:b.dataset.w;drawF();drawL()});

@@ -748,6 +748,39 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .fj-js.fg .fg-m{opacity:0;transition:opacity .3s ease}.fj-js.fg .cur .fg-m{opacity:1}
 .fg:not(.fj-js) .fg-m{display:none}
 #ct11-chui.fg-n .fg-tx{font-size:16.5px}#ct11-chui.fg-n .fg-tx.s,#ct11-chui.fg-n .fg-nm,#ct11-chui.fg-n .fg-tg text{font-size:15.1px}
+/* 図:あまざしをなくす挿し方 */
+.oq .oq-cb{fill:none;stroke:#6b7480;stroke-linecap:butt}.oq .oq-bt{fill:#454d56;stroke:var(--ink);stroke-width:1.2}.oq .oq-bd{fill:#2f353c;stroke:var(--ink);stroke-width:1.5}
+.oq .oq-mt{fill:#c9d0d6;stroke:#1c1f24;stroke-width:1.5}.oq .oq-sk{fill:#8b95a0;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}.oq .oq-hl{fill:#eef1f3}
+.oq .oq-rg rect{fill:var(--tape);stroke:#1c1f24;stroke-width:1.5}.oq .oq-rg path{stroke:#1c1f24;stroke-width:1.6}
+.oq .oq-gp{fill:#d93a2b;fill-opacity:.2;stroke:#d93a2b;stroke-width:2.4;stroke-dasharray:5 3}
+.oq .oq-nt{fill:#1c1f24}.oq .oq-lt{fill:var(--tape);stroke:#1c1f24;stroke-width:1.6;stroke-linejoin:round}.oq .oq-rl{fill:none;stroke:var(--tape);stroke-width:4}
+.oq .oq-fp>circle{fill:#2f353c;stroke:var(--ink);stroke-width:1.8}.oq .oq-fp .p{fill:#e8c15a;stroke:none}.oq .oq-fp .oq-cbe{fill:#6b7480;stroke:#1c1f24}.oq .oq-key{fill:var(--tape);stroke:#1c1f24;stroke-width:1.6}
+.oq .oq-fs>rect{fill:#8b95a0;stroke:var(--ink);stroke-width:1.6}.oq .oq-fs .h{fill:#eef1f3;stroke:#1c1f24;stroke-width:1.6}.oq .oq-fs .oq-slt{fill:#eef1f3;stroke:var(--tape);stroke-width:3.4}.oq .oq-fs .p{fill:#1c1f24}
+.oq .oq-ds{stroke:var(--tape);stroke-width:3;stroke-dasharray:7 5}
+.oq .oq-ar{fill:none;stroke:#0c8599;stroke-width:4;stroke-linecap:round}.oq .oq-ah{fill:#0c8599}.oq .oq-ld{stroke:var(--ink);stroke-width:1.6}
+.oq .oq-bub{fill:#fff;stroke:#1c1f24;stroke-width:1.6;stroke-linejoin:round}.oq .oq-q{font:800 17px/1 var(--f-body);fill:#1c1f24;text-anchor:middle}
+.oq .oq-dv{stroke:var(--line);stroke-width:1.6}.oq .oq-tp{fill:#3aa66a;fill-opacity:.82;stroke:#1c1f24;stroke-width:1.4;stroke-linejoin:round}
+.oq .oq-hd{fill:#f2c9a1;stroke:#1c1f24;stroke-width:1.5;stroke-linejoin:round}
+.oq .oq-bx rect{fill:#5b6470;stroke:var(--ink);stroke-width:1.6}.oq .oq-bx circle{fill:#1c1f24;stroke:#c9d0d6;stroke-width:2}.oq .oq-sp{fill:none;stroke:#6b7480;stroke-width:4;stroke-linecap:round}
+.oq .oq-tg rect{fill:var(--tape)}.oq .oq-tg text{font:800 13.5px/1 var(--f-body);fill:var(--tape-ink);text-anchor:middle}.oq .oq-tg rect.r{fill:#d93a2b}.oq .oq-tg rect.g{fill:#20794b}.oq .oq-tg text.r,.oq .oq-tg text.g{fill:#fff}
+.oq .oq-nm{font:700 13.5px/1 var(--f-body);fill:var(--ink);text-anchor:middle}.oq .oq-nm.l{text-anchor:start}
+.oq .oq-no circle{fill:var(--ink)}.oq .oq-no text{font:800 14px/1 var(--f-body);fill:var(--panel);text-anchor:middle}
+.oq .oq-x circle{fill:#d93a2b;stroke:#fff;stroke-width:1.8}.oq .oq-x path{stroke:#fff;stroke-width:3;stroke-linecap:round}
+.oq .oq-ck circle{fill:#30a46c;stroke:#fff;stroke-width:1.8}.oq .oq-ck path{fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.oq .oq-tx{font:700 15px/1 var(--f-body);fill:var(--ink);text-anchor:middle}.oq .oq-tx.s{font-size:13.5px}
+.oq .fj-steps li:last-child span{color:var(--sub)}.oq .fj-steps li:last-child b{color:var(--ink)}
+.fj-js.oq .oq-m{opacity:0;transition:opacity .3s ease}.fj-js.oq .cur .oq-m{opacity:1}
+.oq:not(.fj-js) .oq-m{display:none}.oq:not(.fj-js) [data-k="1"] .oq-m{display:inline}
+@media (prefers-reduced-motion:no-preference){
+.fj-js.oq .cur .oq-in{animation:oq-push 1.1s cubic-bezier(.3,.7,.3,1) both}
+.fj-js.oq .cur .oq-lt{animation:oq-drop .25s .95s ease-in both}
+.fj-js.oq .cur .oq-tn{transform-box:view-box;transform-origin:80px 142px;animation:oq-turn 1.1s .2s ease-in-out both}
+.fj-js.oq .cur .oq-pl{animation:oq-tug .9s .3s ease-in-out 2}}
+@keyframes oq-push{from{transform:translateX(-44px)}to{transform:none}}
+@keyframes oq-drop{from{transform:translateY(-12px)}to{transform:none}}
+@keyframes oq-turn{from{transform:rotate(-70deg)}to{transform:none}}
+@keyframes oq-tug{0%,100%{transform:none}50%{transform:translateX(-7px)}}
+#st15-ama.oq-n .oq-tx{font-size:16.5px}#st15-ama.oq-n .oq-tx.s,#st15-ama.oq-n .oq-tg text,#st15-ama.oq-n .oq-nm,#st15-ama.oq-n .oq-no text{font-size:15.1px}#st15-ama.oq-n .oq-q{font-size:17.5px}
 </style>
 
 <div class="wrap">
@@ -1175,6 +1208,94 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <p class="key">引く前にルートと長さを確かめる。面ごとに順番に、ばらしやすい所を通す。</p>
     <a class="phl" href="#ph-hai" data-photo><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>写真で見る（7枚）</a>
     <div class="box safe"><b>SAFETY</b>カムロック（電源のコネクタ）は、自分だけで差したり抜いたりしない。差す前も抜く前も、電源担当に、電源が切れているか・その現場のやり方・誰がやるかを確かめる。電源担当が誰か分からなければ、責任者に聞く。差す順はアース（E の印）から先。電源の容量や回路は責任者が決める。</div>
+    <figure class="fj oq" id="st15-ama" aria-labelledby="oq-t">
+  <div class="fj-h"><span class="fj-t" id="oq-t">図で見る｜あまざしをなくす挿し方</span><span class="fj-c" aria-hidden="true">1 / 8</span><button type="button" class="fj-play">▶ 動きで見る</button></div>
+  <div class="fj-b">
+  <svg viewBox="0 0 320 250" role="img" aria-label="あまざし（コネクタが奥まで入っていない状態）をなくす挿し方を順に示した図。あまざしは、持つ所と受け口の間にすき間が残る。挿す前に、出っぱりと溝の向きを合わせる。イーサコンは、つめがかかって止まるまで押す。トゥルーコンは、挿してから右に回し、カチッと止まるまで。ソカペは、挿してからまわりの輪を止まるまで締める。SDIは挿してから回して止め、HDMIは抜けないよう養生で止める。挿したら軽く引いて、動かないかを確かめる。毎朝、電源BOXの差し口や、ソカペとスパイダーのつなぎ目に緩みがないかを見る">
+    <g data-k="1"><g class="oq-m">
+      <rect class="oq-hl" x="172" y="86" width="44" height="28"/><g transform="translate(-24 0)"><g class=""><path class="oq-cb" style="stroke-width:10" d="M50 100 H100"/><rect class="oq-bt" x="94" y="89" width="24" height="22" rx="4"/><rect class="oq-bd" x="114" y="80" width="58" height="40" rx="5"/><rect class="oq-mt" x="172" y="88" width="40" height="24" rx="2"/></g></g><path class="oq-sk" d="M172 68 H242 V132 H172 V114 H216 V86 H172 Z"/><rect class="oq-gp" x="148" y="66" width="24" height="68" rx="3"/><g class="oq-tg"><rect class="r" x="82" y="62" width="62" height="24" rx="12"/><text class="r" x="113" y="79">すき間</text></g><g class="oq-x"><circle cx="282" cy="100" r="12"/><path d="M277 95 L287 105 M287 95 L277 105"/></g>
+      <rect class="oq-hl" x="172" y="182" width="44" height="28"/><g transform="translate(0 0)"><g class=""><path class="oq-cb" style="stroke-width:10" d="M50 196 H100"/><rect class="oq-bt" x="94" y="185" width="24" height="22" rx="4"/><rect class="oq-bd" x="114" y="176" width="58" height="40" rx="5"/><rect class="oq-mt" x="172" y="184" width="40" height="24" rx="2"/></g></g><path class="oq-sk" d="M172 164 H242 V228 H172 V210 H216 V182 H172 Z"/><g class="oq-ck"><circle cx="282" cy="196" r="12"/><path d="M276.5 196 L280.5 200.5 L288 191.5"/></g><g class="oq-tg"><rect class="g" x="66" y="222" width="108" height="24" rx="12"/><text class="g" x="120" y="239">すき間なし</text></g>
+      <text class="oq-tx" x="160" y="26">あまざしは、すき間が残る</text><text class="oq-tx s" x="160" y="49">奥まで入ると、すき間がなくなる</text></g></g>
+    <g data-k="2"><g class="oq-m">
+      <g class="oq-tn"><g class="oq-fp"><circle cx="80" cy="142" r="44"/><rect class="oq-key" x="73" y="89" width="14" height="14" rx="2"/><circle class="p" cx="67" cy="151" r="4.5"/><circle class="p" cx="93" cy="151" r="4.5"/><circle class="p" cx="80" cy="129" r="4.5"/></g></g><g class="oq-fs"><rect x="180" y="82" width="120" height="120" rx="8"/><circle class="h" cx="240" cy="142" r="44"/><rect class="oq-slt" x="232" y="87" width="16" height="16" rx="2"/><circle class="p" cx="227" cy="151" r="4.5"/><circle class="p" cx="253" cy="151" r="4.5"/><circle class="p" cx="240" cy="129" r="4.5"/></g><path class="oq-ds" d="M96 92 H228"/>
+      <g class="oq-tg"><rect class="" x="34" y="212" width="92" height="24" rx="12"/><text class="" x="80" y="229">出っぱり</text><rect class="" x="216" y="212" width="48" height="24" rx="12"/><text class="" x="240" y="229">溝</text></g>
+      <text class="oq-tx" x="160" y="26">先に、向きを合わせる</text><text class="oq-tx s" x="160" y="49">入らない時は、力で押し込まない</text></g></g>
+    <g data-k="3"><g class="oq-m">
+      <rect class="oq-hl" x="176" y="126.4" width="61.6" height="39.2"/><g class="oq-in"><g class=""><path class="oq-cb" style="stroke-width:14" d="M26.8 146 H75.2"/><rect class="oq-bt" x="66.8" y="130.6" width="33.6" height="30.8" rx="5.6"/><rect class="oq-bd" x="94.8" y="118" width="81.2" height="56" rx="7"/><rect class="oq-mt" x="176" y="129.2" width="56" height="33.6" rx="2.8"/></g><rect class="oq-nt" x="189" y="129" width="20" height="10"/></g><path class="oq-sk" d="M176 101.2 H279.6 V190.8 H176 V165.6 H237.6 V126.4 H176 Z"/>
+      <rect class="oq-hl" x="189" y="100" width="20" height="28"/><path class="oq-lt" d="M262 92 V102 H207 L207 128 Q207 136 199 136 Q191 136 191 128 V100 Q191 92 199 92 Z"/><circle class="oq-rl" cx="199" cy="122" r="27"/>
+      <path class="oq-ar" d="M40 206 H127"/><path class="oq-ah" d="M125 198 L136 206 L125 214 Z"/><g class="oq-tg"><rect class="" x="232" y="62" width="60" height="24" rx="12"/><text class="" x="262" y="79">つめ</text></g><path class="oq-ld" d="M246 86 L238 92"/>
+      <text class="oq-tx" x="160" y="26">イーサコン：つめがかかるまで</text><text class="oq-tx s" x="160" y="49">まっすぐ、止まるまで押す</text></g></g>
+    <g data-k="4"><g class="oq-m">
+      <g class="oq-no"><circle cx="22" cy="80" r="11"/><text x="22" y="85.5">1</text></g><text class="oq-nm l" x="40" y="85">挿す</text><rect class="oq-hl" x="84" y="121.32" width="27.28" height="17.36"/><g transform="translate(0 0)"><g class=""><path class="oq-cb" style="stroke-width:6.2" d="M19.64 130 H39.36"/><rect class="oq-bt" x="35.64" y="123.18" width="14.88" height="13.64" rx="2.48"/><rect class="oq-bd" x="48.04" y="117.6" width="35.96" height="24.8" rx="3.1"/><rect class="oq-mt" x="84" y="122.56" width="24.8" height="14.88" rx="1.24"/></g></g><path class="oq-sk" d="M84 110.16 H122.44 V149.84 H84 V138.68 H111.28 V121.32 H84 Z"/><path class="oq-ar" d="M30 172 H91"/><path class="oq-ah" d="M89 164 L100 172 L89 180 Z"/>
+      <g class="oq-no"><circle cx="150" cy="80" r="11"/><text x="150" y="85.5">2</text></g><text class="oq-nm l" x="168" y="85">右に回す</text><g class="oq-fp"><circle cx="192" cy="148" r="28"/><rect class="oq-key" x="186" y="112" width="12" height="12" rx="2"/><circle class="oq-cbe" cx="192" cy="148" r="11"/></g><path class="oq-ar" d="M153.9 126.0 A44 44 0 0 1 231.9 129.4"/><path class="oq-ah" d="M219.9 125.4 L237.9 121.4 L234.4 139.4 Z"/>
+      <g class="oq-no"><circle cx="248" cy="80" r="11"/><text x="248" y="85.5">3</text></g><text class="oq-nm l" x="264" y="85">止まる</text><path class="oq-bub" d="M246 118 H312 Q317 118 317 123 V151 Q317 156 312 156 H286 L276 170 L274 156 H246 Q241 156 241 151 V123 Q241 118 246 118 Z"/><text class="oq-q" x="279" y="143">カチッ</text><g class="oq-ck"><circle cx="279" cy="194" r="12"/><path d="M273.5 194 L277.5 198.5 L285 189.5"/></g>
+      <g class="oq-tg"><rect class="r" x="46" y="220" width="228" height="24" rx="12"/><text class="r" x="160" y="237">止まらない時は、使わない</text></g>
+      <text class="oq-tx" x="160" y="26">トゥルーコン：カチッと止まるまで</text><text class="oq-tx s" x="160" y="49">挿して、右に回す</text></g></g>
+    <g data-k="5"><g class="oq-m">
+      <rect class="oq-hl" x="184" y="130.4" width="61.6" height="39.2"/><g class=""><path class="oq-cb" style="stroke-width:14" d="M34.8 150 H83.2"/><rect class="oq-bt" x="74.8" y="134.6" width="33.6" height="30.8" rx="5.6"/><rect class="oq-bd" x="102.8" y="122" width="81.2" height="56" rx="7"/><g class="oq-rg"><rect x="147.6" y="116.4" width="36.4" height="67.2" rx="4.2"/><path d="M156 119.2 V180.8 M165.8 119.2 V180.8 M175.6 119.2 V180.8"/></g><rect class="oq-mt" x="184" y="133.2" width="56" height="33.6" rx="2.8"/></g><path class="oq-sk" d="M184 105.2 H287.6 V194.8 H184 V169.6 H245.6 V130.4 H184 Z"/>
+      <path class="oq-ar" d="M148 108 C140 84 190 80 186 100"/><path class="oq-ah" d="M175 98 L197 98 L185 112 Z"/>
+      <path class="oq-ld" d="M166 188 V206"/><g class="oq-tg"><rect class="" x="106" y="206" width="120" height="24" rx="12"/><text class="" x="166" y="223">輪を締める</text></g>
+      <text class="oq-tx" x="160" y="26">ソカペ：輪を止まるまで締める</text><text class="oq-tx s" x="160" y="49">奥まで挿してから、まわりの輪を回す</text></g></g>
+    <g data-k="6"><g class="oq-m">
+      <text class="oq-nm l" x="14" y="84">SDI</text><rect class="oq-hl" x="150" y="94.8" width="35.2" height="22.4"/><g transform="translate(0 0)"><g class=""><path class="oq-cb" style="stroke-width:8" d="M63.6 106 H92.4"/><rect class="oq-bt" x="87.6" y="97.2" width="19.2" height="17.6" rx="3.2"/><rect class="oq-bd" x="103.6" y="90" width="46.4" height="32" rx="4"/><g class="oq-rg"><rect x="129.2" y="86.8" width="20.8" height="38.4" rx="2.4"/><path d="M134 88.4 V123.6 M139.6 88.4 V123.6 M145.2 88.4 V123.6"/></g><rect class="oq-mt" x="150" y="96.4" width="32" height="19.2" rx="1.6"/></g></g><path class="oq-sk" d="M150 80.4 H206 V131.6 H150 V117.2 H185.2 V94.8 H150 Z"/><path class="oq-ar" d="M126 82 C122 64 154 62 151 76"/><path class="oq-ah" d="M141 74 L161 74 L150 87 Z"/><g class="oq-tg"><rect class="" x="212" y="94" width="106" height="24" rx="12"/><text class="" x="265" y="111">回して止める</text></g>
+      <path class="oq-dv" d="M14 152 H306"/>
+      <text class="oq-nm l" x="14" y="180">HDMI</text><rect class="oq-hl" x="150" y="190.8" width="35.2" height="22.4"/><g transform="translate(0 0)"><g class=""><path class="oq-cb" style="stroke-width:8" d="M63.6 202 H92.4"/><rect class="oq-bt" x="87.6" y="193.2" width="19.2" height="17.6" rx="3.2"/><rect class="oq-bd" x="103.6" y="186" width="46.4" height="32" rx="4"/><rect class="oq-mt" x="150" y="192.4" width="32" height="19.2" rx="1.6"/></g></g><path class="oq-sk" d="M150 176.4 H206 V227.6 H150 V213.2 H185.2 V190.8 H150 Z"/><path class="oq-tp" d="M112 178 H178 V226 H112 Z"/><g class="oq-tg"><rect class="" x="212" y="190" width="106" height="24" rx="12"/><text class="" x="265" y="207">養生で止める</text></g>
+      <text class="oq-tx" x="160" y="26">SDIは、回して止める</text><text class="oq-tx s" x="160" y="49">HDMIは抜けやすいので、養生で止める</text></g></g>
+    <g data-k="7"><g class="oq-m">
+      <rect class="oq-hl" x="196" y="105.8" width="57.2" height="36.4"/><g transform="translate(0 0)"><g class=""><path class="oq-cb" style="stroke-width:13" d="M42.6 124 H102.4"/><rect class="oq-bt" x="94.6" y="109.7" width="31.2" height="28.6" rx="5.2"/><rect class="oq-bd" x="120.6" y="98" width="75.4" height="52" rx="6.5"/><rect class="oq-mt" x="196" y="108.4" width="52" height="31.2" rx="2.6"/></g></g><path class="oq-sk" d="M196 82.4 H287 V165.6 H196 V142.2 H253.2 V105.8 H196 Z"/><g class="oq-pl"><path class="oq-hd" d="M60 250 L112 158 Q116 148 128 148 H176 Q188 148 188 160 V168 Q188 182 174 184 L150 188 L116 250 Z"/><rect class="oq-hd" x="122" y="100" width="17" height="60" rx="8"/><rect class="oq-hd" x="138.5" y="96" width="17" height="64" rx="8"/><rect class="oq-hd" x="155" y="96" width="17" height="64" rx="8"/><rect class="oq-hd" x="171.5" y="100" width="17" height="60" rx="8"/></g>
+      <path class="oq-ar" d="M112 76 H47"/><path class="oq-ah" d="M49 68 L38 76 L49 84 Z"/><text class="oq-nm l" x="122" y="81">軽く引く</text>
+      <g class="oq-ck"><circle cx="186" cy="197" r="12"/><path d="M180.5 197 L184.5 201.5 L192 192.5"/></g><text class="oq-nm l" x="204" y="202">動かない</text><g class="oq-x"><circle cx="186" cy="229" r="12"/><path d="M181 224 L191 234 M191 224 L181 234"/></g><text class="oq-nm l" x="204" y="234">動く＝あまざし</text>
+      <text class="oq-tx" x="160" y="26">挿したら、その場で軽く引く</text><text class="oq-tx s" x="160" y="49">動いたら、もう一度挿し直す</text></g></g>
+    <g data-k="8"><g class="oq-m">
+      <path class="oq-cb" style="stroke-width:9" d="M66 128 H256"/><g class="oq-bx"><rect x="12" y="92" width="56" height="72" rx="5"/><circle cx="40" cy="112" r="7"/><circle cx="40" cy="142" r="7"/></g><rect class="oq-bd" x="66" y="116" width="26" height="24" rx="4"/>
+      <rect class="oq-bd" x="164" y="114" width="26" height="28" rx="4"/><g class="oq-rg"><rect x="190" y="111" width="20" height="34" rx="3"/></g><rect class="oq-bd" x="210" y="116" width="20" height="24" rx="4"/>
+      <path class="oq-sp" d="M230 128 C262 128 262 98 304 98 M230 128 C262 128 270 118 304 118 M230 128 C262 128 270 138 304 138 M230 128 C262 128 262 158 304 158"/>
+      <circle class="oq-rl" cx="72" cy="128" r="27"/><circle class="oq-rl" cx="197" cy="128" r="31"/>
+      <text class="oq-nm" x="40" y="84">電源BOX</text><text class="oq-nm" x="132" y="116">ソカペ</text><text class="oq-nm" x="274" y="84">スパイダー</text>
+      <g class="oq-tg"><rect class="" x="32" y="176" width="80" height="24" rx="12"/><text class="" x="72" y="193">差し口</text><rect class="" x="150" y="176" width="94" height="24" rx="12"/><text class="" x="197" y="193">つなぎ目</text></g><text class="oq-nm" x="160" y="228">緩みを見つけたら、触る前にチーフへ</text>
+      <text class="oq-tx" x="160" y="26">毎朝、つなぎ目を見る</text><text class="oq-tx s" x="160" y="49">本番が続くと、だんだん緩む</text></g></g>
+  </svg>
+  <ol class="fj-steps">
+    <li><button type="button"><i>1</i><span><b>あまざしは、すき間が残る</b>コネクタが奥まで入っていない状態（甘挿し・甘刺し）。見た目で分かりにくい物もあるので、挿した時に、その場で引いて確かめる</span></button></li>
+    <li><button type="button"><i>2</i><span><b>挿す前に、向きを合わせる</b>出っぱりと溝を合わせる。入らない時は、力で押し込まずに向きを見直す</span></button></li>
+    <li><button type="button"><i>3</i><span><b>イーサコン：つめがかかるまで押す</b>まっすぐ、止まるまで。延長のつなぎ目も同じ</span></button></li>
+    <li><button type="button"><i>4</i><span><b>トゥルーコン：右に回して「カチッ」</b>カチッと止まらない時は、そのまま使わずチーフか電源担当に言う</span></button></li>
+    <li><button type="button"><i>5</i><span><b>ソカペ：輪を止まるまで締める</b>奥まで挿してから、まわりの輪を回す。スパイダーとのつなぎ目は、特にあまざしに気をつける</span></button></li>
+    <li><button type="button"><i>6</i><span><b>SDIは回す。HDMIは養生で止める</b>SDIは挿してから、右に少し（4分の1ほど）回すと止まる。HDMIは抜けやすい</span></button></li>
+    <li><button type="button"><i>7</i><span><b>挿したら、その場で軽く引く</b>線ではなく、コネクタの持つ所を持って引く。動いたら、あまざし。挿し直す。タイルにつなぐODUは特に起きやすい。HDMIは引かずに、奥まで入っているかを目で見る</span></button></li>
+    <li><button type="button"><i>8</i><span><b>毎朝、つなぎ目を見る</b>電源BOXの差し口、ソカペとスパイダーの間、延長のつなぎ目。緩みを見つけたら、触る前にチーフへ</span></button></li>
+  </ol>
+  </div>
+  <p class="fj-safe"><b>SAFETY</b>電源の線（トゥルーコン・ソカペなど）は、電気が切れているかを電源担当に確かめてから、挿す・抜く（電源担当が誰か分からなければ、責任者に聞く）。カムロックは自分だけで差したり抜いたりしない。本番中や電源が入っている時は、どの線も、緩みを見つけても自分だけで触らない。</p>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('st15-ama');if(!f||!f.querySelectorAll)return;
+  f.classList.add('fj-js');
+  var gs=[].slice.call(f.querySelectorAll('svg [data-k]')),
+      bs=[].slice.call(f.querySelectorAll('.fj-steps button')),cnt=f.querySelector('.fj-c'),play=f.querySelector('.fj-play'),
+      N=bs.length,s=1,tm=null,touched=false,
+      calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function set(n){s=n;
+    gs.forEach(function(g){var k=+g.getAttribute('data-k');g.classList.toggle('on',k<=n);g.classList.toggle('cur',k===n)});f.setAttribute('data-s',n);
+    bs.forEach(function(b,i){var k=i+1;b.classList.toggle('done',k<n);if(k===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+    cnt.textContent=n+' / '+N}
+  function stop(t){if(tm){clearInterval(tm);tm=null}play.textContent=t||'▶ 動きで見る'}
+  function run(){stop();set(1);play.textContent='■ 止める';
+    tm=setInterval(function(){if(s>=N){stop('▶ もう一度');return}set(s+1)},2200)}
+  play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
+  bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
+  set(1);
+  /* 図が小さく出る時(図の幅 330px 未満=スマホ縦)だけ .oq-n を付けて図の中の字を大きく(ほかの図と同じ 330px) */
+  var sv=f.querySelector('svg'),fit=function(){var w=sv.getBoundingClientRect().width;if(w)f.classList.toggle('oq-n',w<330)};
+  fit();
+  if('ResizeObserver' in window)new ResizeObserver(fit).observe(sv);else window.addEventListener('resize',fit);
+  if(!calm&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();if(!touched)run()}})},{threshold:.45});
+    io.observe(f.querySelector('svg'));
+  }
+})();
+</script>
     <aside class="np" aria-label="先輩の日報から"><p class="np-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 7l3 3" stroke="currentColor" stroke-width="2"/></svg>先輩の日報から</p><p class="np-s">現場の日報に、先輩が書いた気づき</p><ul class="np-l"><li>線を後から足した時は、付け終わったあとにもう一度、差し忘れがないかを見る。SDI も甘刺しになっていないか確かめる。</li><li>モニターは1台ずつ。線を引いたら、信号が来たのを見てから次へ。できたら周りに伝える。</li><li>台の上の人と下の人、両方が確かめてからケーブルを渡す。</li><li>上げ下げするケーブルは、少しゆとりを持たせて、地面につかない長さに。ピックする前に、どこにも引っかからないかを見る。</li><li>画面の後ろに照明のラダーがある時は、ケーブルの立ち下ろしをラダーとぶつからない所にする。</li></ul></aside>
     <details class="more"><summary>くわしく<span>チェック 14</span></summary>
     <ul class="chk">
@@ -1891,7 +2012,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <div class="when">現場の前日まで</div>
     <h3>現場準備</h3>
     <p class="key">ピックリストで照合し、現場で出す順に詰める。必要なら仮組みして映るか確かめる。</p>
-    <a class="phl" href="#ph-p14" data-photo><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>写真で見る（配線図の読み方）</a> <a class="phl" href="#st8-hachi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4v16M16 4v16" fill="none" stroke="currentColor" stroke-width="2"/></svg>図で見る（八の字巻き・撤去の段へ）</a>
+    <a class="phl" href="#ph-p14" data-photo><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>写真で見る（配線図の読み方）</a> <a class="phl" href="#st8-hachi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4v16M16 4v16" fill="none" stroke="currentColor" stroke-width="2"/></svg>図で見る（八の字巻き・撤去の段へ）</a> <a class="phl" href="#st15-ama"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4v16M16 4v16" fill="none" stroke="currentColor" stroke-width="2"/></svg>図で見る（あまざしをなくす挿し方・配線の段へ）</a>
     <aside class="np" aria-label="先輩の日報から"><p class="np-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 7l3 3" stroke="currentColor" stroke-width="2"/></svg>先輩の日報から</p><p class="np-s">現場の日報に、先輩が書いた気づき</p><ul class="np-l"><li>準備であいまいな所は、そのまま進めない。そのつど確かめて、二度手間をなくす。</li><li>仮組みは、パソコンとプロセッサーだけで終わらせない。現場を想定して、スケーラーやモニターまでつないで確かめる。</li><li>信号がどこから来てどこへ行くか、配線の流れを分かっておくと、入力と出力の差し間違いが減る。</li><li>甘刺し（コネクタが奥まで入っていない状態）がないか、念入りに確かめる。</li><li>バミリは、現場で誰が見ても分かるように貼る。</li><li>同じ日にほかの現場の準備もある時は、場所や機材が重なる所を声をかけ合って譲り合う。</li></ul></aside>
     <figure class="fj fq" id="wt4-jb" aria-labelledby="fq-t">
   <div class="fj-h"><span class="fj-t" id="fq-t">図で見る｜現場準備の流れ</span><span class="fj-c" aria-hidden="true">1 / 6</span><button type="button" class="fj-play">▶ 動きで見る</button></div>
