@@ -888,6 +888,53 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .cq:not(.fj-js) .cq-m{display:none}.cq:not(.fj-js) [data-k="1"] .cq-m{display:inline}
 .cq .fj-steps li:last-child span{color:var(--sub)}.cq .fj-steps li:last-child b{color:var(--ink)}
 #st1-chaku.cq-n .cq-tx{font-size:16.5px}#st1-chaku.cq-n .cq-tx.s,#st1-chaku.cq-n .cq-nm,#st1-chaku.cq-n .cq-tg text,#st1-chaku.cq-n .cq-wl text,#st1-chaku.cq-n .cq-sy text,#st1-chaku.cq-n .cq-pt,#st1-chaku.cq-n text.cq-bt{font-size:15.1px}
+/* 図:始める前に見せる4つ */
+.mz .mz-in{padding:10px 12px 12px}.mz p{max-width:none;margin:0}.mz .mz-nb{display:inline-block}
+.mz .mz-ld{margin:0 0 10px;font-size:14px;line-height:1.6}
+.mz .mz-c{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.mz .mz-c>li{margin:0;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px;display:grid;grid-template-rows:subgrid;grid-row:span 2;gap:10px;min-width:0}
+.mz .mz-c>li::before,.mz .mz-n li::before{content:none}
+.mz .mz-tp{display:grid;gap:6px;align-content:start}.mz .mz-tp svg{display:block;width:100%;max-width:210px;height:auto;margin:0 auto}
+.mz .mz-t{display:flex;align-items:center;gap:7px;font-family:var(--f-display);font-weight:900;font-size:17px;line-height:1.35}
+.mz .mz-t i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--tape);color:var(--tape-ink);font:800 13px/1 var(--f-mono);font-style:normal}
+.mz .mz-w{font-size:13.5px;line-height:1.5;color:var(--ink);margin-top:2px}
+.mz .mz-s{position:relative;align-self:start;background:var(--panel);color:var(--ink);border:1.6px solid var(--ink);border-radius:10px;padding:8px 10px;font-size:14px;font-weight:700;line-height:1.6}
+.mz .mz-s::before{content:"";position:absolute;left:20px;top:-7px;width:11px;height:11px;background:var(--panel);border:solid var(--ink);border-width:1.6px 0 0 1.6px;transform:rotate(45deg)}
+.mz .mz-last{margin:12px 0 0;background:var(--tape);color:var(--tape-ink);border-radius:10px;padding:10px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;line-height:1.5}
+.mz .mz-last span{font-size:13.5px;font-weight:700}.mz .mz-last b{font-family:var(--f-display);font-weight:900;font-size:17px}
+.mz .mz-n{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.mz .mz-n li{margin:0;padding:0 0 0 9px;border-left:4px solid var(--tape);font-size:14px;line-height:1.65}
+.mz .mz-kg{stroke:var(--ink);stroke-width:2;stroke-linejoin:round}.mz .mz-kg rect,.mz .mz-kg .pl{fill:#aab4bd;stroke:#1c1f24}
+.mz .mz-kg .hk{fill:none;stroke:#8b95a0;stroke-width:10;stroke-linecap:round}.mz .mz-kg .bt{fill:none;stroke:#8b95a0;stroke-width:6}.mz .mz-kg .ho{fill:var(--bg);stroke:#1c1f24}
+.mz .mz-tl{fill:#22262c;stroke:#0c8599;stroke-width:2.4}.mz .mz-tl.d{stroke:#8b95a0}
+.mz .mz-up{fill:#fff}.mz .mz-up.d{fill:#aab4bd}
+.mz .mz-ph{fill:var(--panel);stroke:var(--ink);stroke-width:2}.mz .mz-pi{stroke:#8b95a0;stroke-width:8;stroke-linecap:round}.mz .mz-cl{fill:var(--tape);stroke:#1c1f24;stroke-width:1.6}.mz .mz-gr{stroke:#4a525c;stroke-width:1.2}
+.mz .mz-bk{fill:#4a525c;stroke:var(--ink);stroke-width:2}.mz .mz-hd{fill:none;stroke:#e6eaed;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.mz .mz-cn{fill:#1c1f24;stroke:#c9d0d6;stroke-width:1.6}.mz .mz-cp{fill:#e6eaed}
+.mz .mz-rg{fill:none;stroke-width:3.4}.mz .mz-rg.g{stroke:#40c057}.mz .mz-rg.r{stroke:#ff6b5e;stroke-dasharray:6 4}
+.mz .mz-ok circle{fill:#2b8a3e;stroke:#fff;stroke-width:1.8}.mz .mz-ng circle{fill:#d93a2b;stroke:#fff;stroke-width:1.8}.mz .mz-ok path,.mz .mz-ng path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:859px){.mz .mz-c{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:559px){.mz .mz-c{grid-template-columns:minmax(0,1fr)}.mz .mz-in{padding:8px 10px 10px}.mz .mz-c>li{grid-template-rows:none;grid-row:auto}.mz .mz-tp{grid-template-columns:124px minmax(0,1fr);gap:12px;align-items:center}.mz .mz-tp svg{margin:0}}
+@media (max-width:339px){.mz .mz-tp{grid-template-columns:100px minmax(0,1fr)}}
+/* 図:こう聞かれたら、その場で決めない */
+.sq .sq-in{padding:10px 12px 12px}.sq p{max-width:none;margin:0}.sq .sq-nb{display:inline-block}
+.sq .sq-ld{margin:0 0 10px;font-size:14px;line-height:1.6}
+.sq .sq-c{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+.sq .sq-c>li{margin:0;padding:0;display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;min-width:0}
+.sq .sq-c>li::before,.sq .sq-f li::before{content:none}
+.sq .sq-k{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;line-height:1.3;color:var(--ink);white-space:nowrap}
+.sq .sq-k svg{flex:none;width:30px;height:30px;max-width:none;margin:0;fill:none;stroke:var(--acc);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.sq .sq-s{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.5}
+.sq .sq-s::before{content:"";position:absolute;left:-6px;top:50%;width:10px;height:10px;margin-top:-5px;background:var(--bg);border:solid var(--line);border-width:0 0 1px 1px;transform:rotate(45deg)}
+.sq .sq-no{margin:12px 0 0;font-size:14px;line-height:1.6;font-weight:700;color:var(--ng)}.sq .sq-no b{margin-right:5px;font-size:20px;line-height:1;vertical-align:-2px}
+.sq .sq-f{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.sq .sq-f li{position:relative;margin:0;background:var(--tape);color:var(--tape-ink);border-radius:10px;padding:10px 12px;display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.6;min-width:0}
+.sq .sq-f li+li::after{content:"";position:absolute;left:-15px;top:50%;margin-top:-7px;border:solid transparent;border-width:7px 0 7px 10px;border-left-color:var(--sub)}
+.sq .sq-f i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#1c1f24;color:#fff;font:800 13px/1 var(--f-mono);font-style:normal}
+.sq .sq-f b{display:block;font-family:var(--f-display);font-weight:900;font-size:15px}
+.sq .sq-n{margin:10px 0 0;padding-left:9px;border-left:4px solid var(--acc);font-size:14px;line-height:1.65}.sq .sq-n.r{border-left-color:var(--ng)}
+@media (max-width:759px){.sq .sq-f{grid-template-columns:minmax(0,1fr);gap:18px}.sq .sq-f li+li::after{left:50%;top:-14px;margin:0 0 0 -7px;border-width:10px 7px 0;border-color:var(--sub) transparent transparent}}
+@media (max-width:659px){.sq .sq-c{grid-template-columns:minmax(0,1fr);gap:7px}.sq .sq-in{padding:8px 10px 10px}}
+@media (max-width:339px){.sq .sq-c>li{grid-template-columns:100px minmax(0,1fr);gap:10px}.sq .sq-k svg{width:24px;height:24px}.sq .sq-k{font-size:13.5px;gap:5px}}
 </style>
 
 <div class="wrap">
@@ -955,9 +1002,9 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 </style>
 <details class="base" id="voices">
   <summary><h2>先輩5,067件の振り返り</h2><span>退勤のあとの振り返りを、言葉で分けて多い順に</span></summary>
-  <p class="vlead">先輩たちが現場の帰りに書いた振り返り5,067件を言葉で分けると、よく出てくる中身はこの順です。同じ失敗は、だいたい同じ所で起きています。先に読んだ人から、同じ所でつまずかなくなります。</p>
+  <p class="vlead">先輩たちが現場の帰りに書いた振り返り5,067件を、言葉で分けて短くまとめました。よく出てくる中身は、この順です。同じ失敗は、だいたい同じ所で起きています。先に読んだ人から、同じ所でつまずかなくなります。</p>
   <details class="quiz"><summary><span class="qtag">先に当ててみる</span><span class="qq">先輩の振り返りにいちばん多く出てくるのは？　①安全　②準備・段取り　③機材の知識</span><span class="qopen">答えを見る</span></summary><div class="qa"><b>③機材の知識（のべ829件）。</b>2位は準備・段取りと手際・速度が、のべ656件で並ぶ。安全は5位（のべ355件）。知ることと、準備で確かめること。この二つで上位がほぼ埋まります。</div></details>
-  <ol class="vrank"><li><span class="vr">1</span><div class="vb"><div class="vt"><b>機材・操作の知識を身につける</b><span>のべ829</span></div><div class="vbar"><i style="width:100%"></i></div><p class="va">触った機材は、その日のうちに名前と操作を一つ覚える</p><p class="vq">「プロセッサーについて教えてもらった」</p></div></li><li><span class="vr">2</span><div class="vb"><div class="vt"><b>事前の準備・段取りを整える</b><span>のべ656</span></div><div class="vbar"><i style="width:79%"></i></div><p class="va">金具やスペーサーの長さまで、準備の段階で確かめる</p><p class="vq">「カニクランプのスペーサーの長さ違いがあり、手こずった → 準備から確認する」</p></div></li><li><span class="vr">2</span><div class="vb"><div class="vt"><b>手際・速度・効率を上げる</b><span>のべ656</span></div><div class="vbar"><i style="width:79%"></i></div><p class="va">交換の前に、要る物を先にそろえてから手を出す</p><p class="vq">「モジュール交換をスムーズにできなかった → 何が必要か先を考えて動く」</p></div></li><li><span class="vr">4</span><div class="vb"><div class="vt"><b>確認・点検の精度を上げる</b><span>のべ380</span></div><div class="vbar"><i style="width:46%"></i></div><p class="va">一つ終わるごとに、自分の目で確かめてから次へ行く</p><p class="vq">「甘刺しチェックは念入りに行う」</p></div></li><li><span class="vr">5</span><div class="vb"><div class="vt"><b>安全・周囲・動線を守る</b><span>のべ355</span></div><div class="vbar"><i style="width:43%"></i></div><p class="va">手を動かす前に、周りの人と足元を一度見る</p><p class="vq">「周りをよく見て行動する」</p></div></li><li><span class="vr">6</span><div class="vb"><div class="vt"><b>役割を分けて指示する</b><span>のべ328</span></div><div class="vbar"><i style="width:40%"></i></div><p class="va">バラしの前に、誰が何をやるかを決めて声に出す</p><p class="vq">「バラしに手間取った → バラし前に役割分担を決める」</p></div></li><li><span class="vr">7</span><div class="vb"><div class="vt"><b>先を読んで自分から動く</b><span>のべ304</span></div><div class="vbar"><i style="width:37%"></i></div><p class="va">言われる前に、次に要る物を取りに行く</p><p class="vq">「出だしの指示や行動が遅い → 自分が中心という気持ちで動く」</p></div></li><li><span class="vr">8</span><div class="vb"><div class="vt"><b>ケースの置場と中身を整理する</b><span>のべ238</span></div><div class="vbar"><i style="width:29%"></i></div><p class="va">溜め場に置く前に、ケースの中を開けて確かめる</p><p class="vq">「空ケースと中身入りのケースを混ぜて置いてしまった」</p></div></li><li><span class="vr">9</span><div class="vb"><div class="vt"><b>NG・トラブルの原因を切り分ける</b><span>のべ235</span></div><div class="vbar"><i style="width:28%"></i></div><p class="va">エラーが出た場所と、何をしたら消えたかを書き残す</p><p class="vq">「リハ中にエラーが急増 → 差し直しとエアダスターで処置、その後エラーなし」</p></div></li><li><span class="vr">10</span><div class="vb"><div class="vt"><b>ケーブルを整理して這わせる</b><span>のべ204</span></div><div class="vbar"><i style="width:25%"></i></div><p class="va">ケーブルは撤去の順まで考えて、まとめて這わせる</p><p class="vq">「配線の多い現場では、特にケーブル処理をきれいに行う」</p></div></li><li><span class="vr">11</span><div class="vb"><div class="vt"><b>積込・搬入出の流れを整える</b><span>のべ185</span></div><div class="vbar"><i style="width:22%"></i></div><p class="va">形の変わった物は、積む前に置き場所を決めておく</p><p class="vq">「特殊な形の物はトラックに積む時、収め方に特に注意が要る」</p></div></li><li><span class="vr">12</span><div class="vb"><div class="vt"><b>情報・変更・引継ぎを伝える</b><span>のべ180</span></div><div class="vbar"><i style="width:22%"></i></div><p class="va">変わったことは、その場でチーフと次の人に伝える</p><p class="vq">「引き継ぎ事項を明確にする」</p></div></li></ol>
+  <ol class="vrank"><li><span class="vr">1</span><div class="vb"><div class="vt"><b>機材・操作の知識を身につける</b><span>のべ829</span></div><div class="vbar"><i style="width:100%"></i></div><p class="va">触った機材は、その日のうちに名前と操作を一つ覚える</p><p class="vq">プロセッサーについて教えてもらった</p></div></li><li><span class="vr">2</span><div class="vb"><div class="vt"><b>事前の準備・段取りを整える</b><span>のべ656</span></div><div class="vbar"><i style="width:79%"></i></div><p class="va">金具やスペーサーの長さまで、準備の段階で確かめる</p><p class="vq">カニクランプのスペーサーの長さ違いがあり、手こずった → 準備から確認する</p></div></li><li><span class="vr">2</span><div class="vb"><div class="vt"><b>手際・速度・効率を上げる</b><span>のべ656</span></div><div class="vbar"><i style="width:79%"></i></div><p class="va">交換の前に、要る物を先にそろえてから手を出す</p><p class="vq">モジュール交換をスムーズにできなかった → 何が必要か先を考えて動く</p></div></li><li><span class="vr">4</span><div class="vb"><div class="vt"><b>確認・点検の精度を上げる</b><span>のべ380</span></div><div class="vbar"><i style="width:46%"></i></div><p class="va">一つ終わるごとに、自分の目で確かめてから次へ行く</p><p class="vq">あまざしチェックは念入りに行う</p></div></li><li><span class="vr">5</span><div class="vb"><div class="vt"><b>安全・周囲・動線を守る</b><span>のべ355</span></div><div class="vbar"><i style="width:43%"></i></div><p class="va">手を動かす前に、周りの人と足元を一度見る</p><p class="vq">周りをよく見て行動する</p></div></li><li><span class="vr">6</span><div class="vb"><div class="vt"><b>役割を分けて指示する</b><span>のべ328</span></div><div class="vbar"><i style="width:40%"></i></div><p class="va">バラしの前に、誰が何をやるかを決めて声に出す</p><p class="vq">バラしに手間取った → バラし前に役割分担を決める</p></div></li><li><span class="vr">7</span><div class="vb"><div class="vt"><b>先を読んで自分から動く</b><span>のべ304</span></div><div class="vbar"><i style="width:37%"></i></div><p class="va">言われる前に、次に要る物を取りに行く</p><p class="vq">出だしの指示や行動が遅い → 自分が中心という気持ちで動く</p></div></li><li><span class="vr">8</span><div class="vb"><div class="vt"><b>ケースの置場と中身を整理する</b><span>のべ238</span></div><div class="vbar"><i style="width:29%"></i></div><p class="va">溜め場に置く前に、ケースの中を開けて確かめる</p><p class="vq">空ケースと中身入りのケースを混ぜて置いてしまった</p></div></li><li><span class="vr">9</span><div class="vb"><div class="vt"><b>NG・トラブルの原因を切り分ける</b><span>のべ235</span></div><div class="vbar"><i style="width:28%"></i></div><p class="va">エラーが出た場所と、何をしたら消えたかを書き残す</p><p class="vq">リハ中にエラーが急増 → 差し直しとエアダスターで処置、その後エラーなし</p></div></li><li><span class="vr">10</span><div class="vb"><div class="vt"><b>ケーブルを整理して這わせる</b><span>のべ204</span></div><div class="vbar"><i style="width:25%"></i></div><p class="va">ケーブルは撤去の順まで考えて、まとめて這わせる</p><p class="vq">配線の多い現場では、特にケーブル処理をきれいに行う</p></div></li><li><span class="vr">11</span><div class="vb"><div class="vt"><b>積込・搬入出の流れを整える</b><span>のべ185</span></div><div class="vbar"><i style="width:22%"></i></div><p class="va">形の変わった物は、積む前に置き場所を決めておく</p><p class="vq">特殊な形の物はトラックに積む時、収め方に特に注意が要る</p></div></li><li><span class="vr">12</span><div class="vb"><div class="vt"><b>情報・変更・引継ぎを伝える</b><span>のべ180</span></div><div class="vbar"><i style="width:22%"></i></div><p class="va">変わったことは、その場でチーフと次の人に伝える</p><p class="vq">引き継ぎ事項を明確にする</p></div></li></ol>
   <details class="quiz"><summary><span class="qtag">うまくいった話</span><span class="qq">積み込みで、余分な物を現場へ持って行かずに済んだ。先輩は何をした？</span><span class="qopen">答えを見る</span></summary><div class="qa"><b>流す人と積む人で、二人で確かめた。</b>「積む段階でもチェックしておく事が大切と知りました」。積む前の一回のダブルチェックで、現場での探し物と持ち帰りが減ります。</div></details>
 </details>
 
@@ -1221,12 +1268,30 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <div class="when">設営の前</div>
     <h3>外注さん・バイトさんに先に教える</h3>
     <p class="key">始まる前に、金具・向き・完成形・危ない所を見せる。</p>
+    <figure class="fj mz" id="st4-misete" aria-labelledby="mz-t">
+  <div class="fj-h"><span class="fj-t" id="mz-t">図で見る｜<span class="mz-nb">始める前に見せる4つ</span></span></div>
+  <div class="mz-in">
+    <p class="mz-ld">長く話すより、<b>物を見せながら短く</b>。先に見せておけば、付け直しが減る。</p>
+    <ol class="mz-c">
+      <li><div class="mz-tp"><svg viewBox="0 0 200 110" role="img" aria-label="形の違う金具を2つ並べて見せる絵"><g class="mz-kg"><path class="hk" d="M66 62 V40 A22 22 0 1 0 26 54"/><rect x="54" y="62" width="24" height="12" rx="2"/><path class="bt" d="M66 74 V92"/><rect x="58" y="90" width="16" height="7" rx="2"/></g><g class="mz-kg"><path class="pl" d="M118 34 H180 V56 H140 V92 H118 Z"/><circle class="ho" cx="167" cy="45" r="5"/><circle class="ho" cx="129" cy="45" r="5"/><circle class="ho" cx="129" cy="78" r="5"/></g></svg><div><p class="mz-t"><i>1</i>金具</p><p class="mz-w">どれを使うか</p></div></div><p class="mz-s">「今日使う金具は、これとこれです。」</p></li>
+      <li><div class="mz-tp"><svg viewBox="0 0 200 110" role="img" aria-label="同じ向きのタイルに丸、逆さのタイルにバツが付いた絵"><rect class="mz-tl " x="18" y="28" width="64" height="64" rx="3"/><path class="mz-up" d="M50 40 L64 58 H55 V78 H45 V58 H36 Z"/><g class="mz-ok"><circle cx="82" cy="28" r="12"/><path d="M76.5 28 L80.5 32.5 L88 23.5"/></g><rect class="mz-tl d" x="116" y="28" width="64" height="64" rx="3"/><path class="mz-up d" d="M148 80 L162 62 H153 V42 H143 V62 H134 Z"/><g class="mz-ng"><circle cx="180" cy="28" r="12"/><path d="M175 23 L185 33 M185 23 L175 33"/></g></svg><div><p class="mz-t"><i>2</i>向き</p><p class="mz-w">どっちが上か</p></div></div><p class="mz-s">「この向きで付けます。逆さに注意してください。」</p></li>
+      <li><div class="mz-tp"><svg viewBox="0 0 200 110" role="img" aria-label="金具が付いて、付け終わったタイル1枚の見本の絵"><rect class="mz-ph" x="40" y="4" width="120" height="102" rx="4"/><path class="mz-pi" d="M50 20 H150"/><rect class="mz-tl " x="68" y="36" width="64" height="64" rx="3"/><path class="mz-gr" d="M89.3 37 V99 M110.7 37 V99 M69 57.3 H131 M69 78.7 H131"/><rect class="mz-cl" x="74" y="12" width="13" height="28" rx="3"/><rect class="mz-cl" x="113" y="12" width="13" height="28" rx="3"/></svg><div><p class="mz-t"><i>3</i>完成形</p><p class="mz-w">付け終わった1枚</p></div></div><p class="mz-s">「付け終わると、こうなります。」</p></li>
+      <li><div class="mz-tp"><svg viewBox="0 0 200 110" role="img" aria-label="タイルの裏。持つ所に丸、触らない所にバツが付いた絵"><rect class="mz-bk" x="52" y="12" width="96" height="88" rx="5"/><path class="mz-hd" d="M64 38 V26 H92 V38"/><path class="mz-hd" d="M108 38 V26 H136 V38"/><rect class="mz-cn" x="70" y="66" width="22" height="18" rx="3"/><circle class="mz-cp" cx="77" cy="75" r="2"/><circle class="mz-cp" cx="85" cy="75" r="2"/><rect class="mz-rg g" x="57" y="17" width="86" height="28" rx="9"/><rect class="mz-rg r" x="62" y="58" width="38" height="34" rx="9"/><g class="mz-ok"><circle cx="146" cy="20" r="12"/><path d="M140.5 20 L144.5 24.5 L152 15.5"/></g><g class="mz-ng"><circle cx="62" cy="92" r="12"/><path d="M57 87 L67 97 M67 87 L57 97"/></g></svg><div><p class="mz-t"><i>4</i>危ない所</p><p class="mz-w">持つ所・触らない所<span class="mz-nb">（機材で違う）</span></p></div></div><p class="mz-s">「持つ所はここです。ここは触らないでください。」</p></li>
+    </ol>
+    <p class="mz-last"><span>最後に、必ず言う</span><b>「分からなければ、手を止めて聞いてください」</b></p>
+    <ul class="mz-n">
+      <li><b>最初の1つは、いっしょに付けて、向きを見る。</b>慣れた人でも、逆さに付ける事がある。</li>
+      <li><b>教えるのは、自分がチーフに確かめた事だけ。</b>あいまいな所と、吊り・電源・高所の事は、教える前にチーフに聞く。</li>
+    </ul>
+  </div>
+</figure>
+<details class="quiz" id="st4-q"><summary><span class="qtag">あなたならどうする？</span><span class="qq">バイトさんが、タイルを1枚だけ逆さに付けていた。どうする？</span><span class="qopen">答えを見る</span></summary><div class="qa"><b>止めて、見せて、まわりも見る。</b>「ありがとうございます。向きだけ、こうです」と、正しい1枚を見せて直してもらう。同じ説明を聞いた人の分も、逆さになっていないか見る。もう吊った物・高い所の物・線がつながっている物は、自分で外さずにチーフに言う。</div></details>
     <details class="more"><summary>くわしく<span>チェック 7</span></summary>
     <ul class="chk">
       <li><input type="checkbox" id="s4a"><label for="s4a">金具の種類を見せる</label></li>
       <li><input type="checkbox" id="s4b"><label for="s4b">取り付ける向きと、完成形を1枚見せる</label></li>
       <li><input type="checkbox" id="s4c"><label for="s4c">危ない持ち方・触ってはいけない所を伝える</label></li>
-      <li><input type="checkbox" id="s4d"><label for="s4d">「分からなければ止めて聞いて」と伝える</label></li>
+      <li><input type="checkbox" id="s4d"><label for="s4d">「分からなければ、手を止めて聞いてください」と伝える</label></li>
       <li><input type="checkbox" id="s4e"><label for="s4e">理解が早く丁寧な人を何人か見つけ、自分の手元に入ってもらう</label></li>
       <li><input type="checkbox" id="s33a"><label for="s33a">新人には先に説明して、納得してもらってから作業してもらう</label></li>
       <li><input type="checkbox" id="s33b"><label for="s33b">同じ種類のLEDでも細かさ（ピッチ）が違えば扱いも違う。注意点を先に伝える</label></li>
@@ -1517,7 +1582,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <li><button type="button"><i>1</i><span><b>あまざしは、奥まで入っていない状態</b>「甘刺し」とも書く。すき間が残る事があるが、すき間だけでは分かりにくい物もある。挿したその場で、種類ごとの印（7）を確かめる</span></button></li>
     <li><button type="button"><i>2</i><span><b>挿す前に、向きを合わせる</b>出っぱりと溝を合わせる。入らない時は、力で押し込まずに向きを見直す</span></button></li>
     <li><button type="button"><i>3</i><span><b>イーサコン：つめがかかるまで押す</b>まっすぐ、止まるまで。延長のつなぎ目も同じ</span></button></li>
-    <li><button type="button"><i>4</i><span><b>トゥルーコン：右に回して「カチッ」</b>「カチッ」と鳴って、銀色のつまみが受け口の▽の印の所に来ていれば、止まっている。<br>どちらかが違う時は、そのまま使わない。チーフか電源担当に言う。<br>▽やつまみが見当たらない形の物は、見る所を先に聞く</span></button></li>
+    <li><button type="button"><i>4</i><span><b>トゥルーコン：右に回して「カチッ」</b>「カチッ」と鳴って、銀色のつまみが受け口の▽の印の所に来ていれば、止まっている。<br>どちらかが違う時は、そのまま使わない。チーフか電源担当に言う。まわりの音で「カチッ」が聞こえなかった時も同じ。つまみの位置だけで決めない。<br>▽やつまみが見当たらない形の物は、見る所を先に聞く</span></button></li>
     <li><button type="button"><i>5</i><span><b>ソカペ：輪を止まるまで締める</b>奥まで挿してから、まわりの輪を回す。スパイダーとのつなぎ目は、特にあまざしに気をつける</span></button></li>
     <li><button type="button"><i>6</i><span><b>SDIは回す。HDMIは養生で止める</b>SDIは挿してから、右に少し（4分の1ほど）回すと止まる。HDMIは抜けやすい</span></button></li>
     <li><button type="button"><i>7</i><span><b>挿したその場で、止まった印を見る</b>止まった印＝ロックがかかった印。<br>・イーサコン：つめ<br>・トゥルーコン：「カチッ」と、つまみが▽の所（つまみは見るだけ。引かない）<br>・ソカペ：輪が止まるまで締まったか<br>・SDI：回って止まったか<br>・HDMI：引かずに、奥まで入っているかを目で見る<br>・光とODU：8 を見る<br>止まっていなければ挿し直し、それでも止まらなければ使わずにチーフへ（電源の線を触る時は、下の SAFETY が先）</span></button></li>
@@ -1986,6 +2051,30 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <h3>現場で決めてはいけないこと</h3>
     <p class="key">宿泊・人員・機材・時間・作業範囲・金額・安全の範囲は、その場で決めない。</p><div class="kref"><span>そのままやる型</span><a href="kata.html#t-kikareta">先方に聞かれた</a><a href="kata.html#t-kuichigai">指示が食い違った</a><a href="kata.html#t-owaranai">作業が終わらなそう</a><a href="kata.html#t-shuuden">終電が迫った</a></div>
     <div class="box say"><div><span class="ok">GOOD</span>「ありがとうございます。一度会社に確認します。」</div><div><span class="ok">GOOD</span>終電が迫ったら「◯◯の画が出ていません。終電まで◯分です。残るか引継ぎか確認をお願いします。」</div></div>
+    <figure class="fj sq" id="st10-sokutou" aria-labelledby="sq-t">
+  <div class="fj-h"><span class="fj-t" id="sq-t">図で見る｜<span class="sq-nb">こう聞かれたら、</span><span class="sq-nb">その場で決めない</span></span></div>
+  <div class="sq-in">
+    <p class="sq-ld">何気ない一言で聞かれる事が多い。<b>この7つが変わる話</b>だと気づいたら、返事の前に止まる。</p>
+    <ul class="sq-c">
+      <li><span class="sq-k"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8 V26 M4 21 H28 V26 M28 21 V17 Q28 14 25 14 H13 V21"/><circle cx="8.5" cy="15" r="2.6"/></svg>宿泊</span><span class="sq-s">「今日、泊まりでいける？」</span></li>
+      <li><span class="sq-k"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="10" r="4.4"/><path d="M4 26 V22 Q4 17 12 17 Q20 17 20 22 V26 M26 11 V19 M22 15 H30"/></svg>人員</span><span class="sq-s">「明日、もう1人増やせる？」</span></li>
+      <li><span class="sq-k"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="15" rx="2"/><path d="M16 22 V26 M10 26 H22"/></svg>機材</span><span class="sq-s">「モニター、もう1台出せる？」</span></li>
+      <li><span class="sq-k"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M16 9.5 V16 L21 19"/></svg>時間</span><span class="sq-s">「あと2時間、残れる？」</span></li>
+      <li><span class="sq-k"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 10 V26 H19 M5 10 H19 V26"/><path d="M19 18 H28 M24.5 14 L28.5 18 L24.5 22"/></svg>作業範囲</span><span class="sq-s">「ついでに、あっちの撤去もお願い」</span></li>
+      <li><span class="sq-k"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 5 H21 L26 10 V27 H7 Z M21 5 V10 H26"/><path d="M11 15 H22 M11 19 H22 M11 23 H17"/></svg>金額</span><span class="sq-s">「これ、追加でいくらになる？」</span></li>
+      <li><span class="sq-k"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 21 Q5 9 16 9 Q27 9 27 21 Z M3 21 H29 M13 9.5 V16 M19 9.5 V16"/></svg>安全の範囲</span><span class="sq-s">「時間がないから、このまま上げられる？」</span></li>
+    </ul>
+    <p class="sq-no"><b>×</b>「いいですよ」「たぶん大丈夫です」は、約束になる。</p>
+    <ol class="sq-f">
+      <li><i>1</i><span><b>先方へ</b>「ありがとうございます。一度会社に確認します。」</span></li>
+      <li><i>2</i><span><b>チーフへ</b>「◯◯さんから、◯◯を聞かれました。どう答えますか。」</span></li>
+      <li><i>3</i><span><b>もう一度、先方へ</b>確かめたら、必ず戻って答える。</span></li>
+    </ol>
+    <p class="sq-n r"><b>安全の話は、先に手を止める。</b>急がれても、チーフか責任者がいいと言うまで動かさない。</p>
+    <p class="sq-n"><b>任されている範囲の手伝いは、すぐ動く。</b>「そこ持って」「これ運んで」は待たせない。持ち場を離れる時と、電源・撤去・高い所・吊り物の事は、先にチーフへ一言。</p>
+  </div>
+</figure>
+<details class="quiz" id="st10-q"><summary><span class="qtag">先に当ててみる</span><span class="qq">先方の一言。すぐ「はい」と動いていいのは？　①「これ、溜め場まで運んで」　②「モニター、もう1台出せる？」　③「あと1時間だけ残れる？」</span><span class="qopen">答えを見る</span></summary><div class="qa"><b>①。</b>任されている範囲の手伝いなら、すぐ動く。持ち場を離れる時は「チーフに確かめて、すぐ入ります」。②は機材、③は時間が変わる話なので「一度会社に確認します」と言って、チーフに聞く。</div></details>
   </div></article>
 </section>
 
