@@ -961,6 +961,11 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .zl-m{font-style:normal;font-size:9px;line-height:16px;width:16px;height:16px;border-radius:50%;background:var(--acc);color:var(--panel);text-align:center;display:inline-block;margin-right:3px}
 .zl-g .zl-m{position:absolute;top:5px;right:5px;margin:0}
 @media print{.zl{display:none}}
+/* 囲みの中の短い行(12/17) */
+.box.m2 ul.pl{list-style:none;margin:6px 0 2px;padding:0;display:grid;gap:7px}
+.box.m2 ul.pl li{margin:0;padding:0 0 0 9px;border-left:4px solid var(--acc);font-size:14.5px;line-height:1.65}
+.box.m2 ul.pl li::before{content:none}
+.box.m2[id]{scroll-margin-top:110px}@media (max-width:859px){.box.m2[id]{scroll-margin-top:150px}}
 </style>
 
 <div class="wrap">
@@ -1321,6 +1326,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   </div>
 </figure>
 <details class="quiz" id="st4-q"><summary><span class="qtag">あなたならどうする？</span><span class="qq">バイトさんが、タイルを1枚だけ逆さに付けていた。どうする？</span><span class="qopen">答えを見る</span></summary><div class="qa"><b>止めて、見せて、まわりも見る。</b>「ありがとうございます。向きだけ、こうです」と、正しい1枚を見せて直してもらう。同じ説明を聞いた人の分も、逆さになっていないか見る。もう吊った物・高い所の物・線がつながっている物は、自分で外さずにチーフに言う。</div></details>
+    <div class="box m2" id="st4-kumu"><b>新人と組んだ先輩は、育てるのも仕事</b><ul class="pl"><li>自分の作業をこなすだけでなく、組んだ新人を育てる。進め方は、役割「チーフ」の <a href="#ct11-kumu" onclick="try{history.replaceState(null,'','#st4-kumu')}catch(e){}">新人の育て方</a> に。</li></ul></div>
     <details class="more"><summary>くわしく<span>チェック 7</span></summary>
     <ul class="chk">
       <li><input type="checkbox" id="s4a"><label for="s4a">金具の種類を見せる</label></li>
@@ -2109,6 +2115,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <p class="sq-n"><b>任されている範囲の手伝いは、すぐ動く。</b>「そこ持って」「これ運んで」は待たせない。持ち場を離れる時と、電源・撤去・高い所・吊り物の事は、先にチーフへ一言。</p>
   </div>
 </figure>
+<div class="box m2" id="st10-yotei"><b>別の日の予定も、その場で決めない</b><ul class="pl"><li>「来週の◯日も来られる？」「前の日から現地に入れる？」（前乗り）「準備の日も来て」と、先方から直接頼まれても同じ。</li><li>「ありがとうございます。一度会社に確認します。」と答えて、チーフか、会社でシフトを組んでいる人に伝える。</li><li>先に返事をして、あとから「こうなりました」と報告する形にしない。会社が先に受けている予定とぶつかることがある。</li></ul></div>
 <details class="quiz" id="st10-q"><summary><span class="qtag">先に当ててみる</span><span class="qq">先方の一言。すぐ「はい」と動いていいのは？　①「これ、溜め場まで運んで」　②「モニター、もう1台出せる？」　③「あと1時間だけ残れる？」</span><span class="qopen">答えを見る</span></summary><div class="qa"><b>①。</b>任されている範囲の手伝いなら、すぐ動く。持ち場を離れる時は「チーフに確かめて、すぐ入ります」。②は機材、③は時間が変わる話なので「一度会社に確認します」と言って、チーフに聞く。</div></details>
   </div></article>
 </section>
@@ -3220,6 +3227,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   }
 })();
 </script>
+    <div class="box m2" id="ct10-yotei"><b>別の日の予定を、先方から直接頼まれた時</b><ul class="pl"><li>自分の分でも、スタッフの分でも、別の日の仕事・準備の日・前乗りを頼まれたら、その場で決めない。会社でシフトを組んでいる人に回す。</li><li>スタッフ本人が直接頼まれていたと分かった時も同じ。決めた後で「こうなりました」と報告する形にしない。</li></ul></div>
     <details class="more"><summary>くわしく<span>チェック 13</span></summary>
     <ul class="chk">
       <li><input type="checkbox" id="c6a"><label for="c6a">担当を名前ではなく役割で決める（例：「チーフ／プロセッサー」「LED組み／長引き／高所」）</label></li>
@@ -3306,6 +3314,8 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   }
 })();
 </script>
+    <div class="box m2" id="ct11-kumu"><b>新人の育て方</b><ul class="pl"><li>新人は、決まった先輩と組む。その先輩と一緒の現場に、続けて入って覚える。組んだ先輩は、自分の作業をこなすだけでなく、その新人を育てるのも仕事。</li><li>慣れてきたら、ほかの先輩とも組ませて、別の種類の現場にも入れて経験を増やす。</li><li>新人1人に任せるのは、様子を見ながら少しずつ。高所・重量物・通電などの危ない作業は、これまでどおり経験のある人にだけ。</li><li>外注さんが多い現場では、新人の動きも周りからよく見られている。新人が「何もしていない人」に見えないよう、組んだ先輩が気を配る。</li><li>現場に入らない日は、倉庫での研修に当てる。</li></ul></div>
+    <div class="box m2" id="ct11-kenshu"><b>社外の研修・勉強会に出る時</b><ul class="pl"><li>初めての研修は、1人で行かない。2人以上で出る。</li><li>終わったら、一緒に出た人と内容を話し合って確かめる。</li><li>はじめ（初回。場合によって2回目まで）は、会社の責任者が付き添う。</li></ul></div>
     <details class="more"><summary>くわしく<span>チェック 6</span></summary>
     <ul class="chk">
       <li><input type="checkbox" id="c20c"><label for="c20c">注意する時は、何がだめだったかを具体的に言い、次にどうすれば合格かを示す</label></li>
