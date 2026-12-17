@@ -180,3 +180,14 @@ body.cc-fun .cc-read .cc-three{display:grid;gap:16px}
 body.cc-fun .cc-cta{row-gap:18px;column-gap:12px}
 body.cc-fun .dt-btns,body.cc-fun .cc-actions,body.cc-fun .ccp .btns{row-gap:18px}
 body.cc-fun .bm-page .bm-actions{row-gap:12px}
+
+/* HP117: keep label units together; preserve all wording and destinations. */
+body.cc-fun .hp117-unit,body.cc-fun .bm-clean-links .hp117-unit{display:inline-block;white-space:nowrap}
+body.cc-fun main .v3-close>a{white-space:normal;text-align:center;text-wrap:balance;overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}
+@media(max-width:600px){body.cc-fun .pg-hero.hp117-clinic>a.b{display:block;box-sizing:border-box;max-width:100%;text-align:center;line-height:1.65;padding-block:16px}}
+body.cc-fun .bm-ads .bm-ad>b{text-wrap:balance}
+/* HP118: native disclosure retains all article links without JavaScript. */
+body.cc-fun #read .cc-read-more{margin-top:24px;border:2px solid #285b4c;border-radius:16px;padding:18px 20px;background:#fff}
+body.cc-fun #read .cc-read-more>summary{cursor:pointer;font-weight:800;font-size:16px;color:#285b4c;line-height:1.6}
+body.cc-fun #read .cc-read-more[open]>summary{margin-bottom:22px}
+body.cc-fun #read>h3{font-size:20px;margin:22px 0 16px}
