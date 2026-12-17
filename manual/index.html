@@ -282,6 +282,37 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 .jb-zu small{display:block;font-size:13.5px;line-height:1.5;color:var(--muted)}
 .jb-zg{color:var(--c,var(--lotus));font-weight:900}
 .jb-zu:hover{border-color:var(--c,var(--lotus))}
+
+/* M-05 12/17 16時:入口の一番上に「仕事を覚える順番」の帯。役をまだ選んでいない時は役の 3 つ、選んだ後は「次はこれ」1 つとタイル(1 枚=1 行。できたら点く)。順番の段が幅 375 で 2,487px 下(画面 3 つ分)にあり、続きの人も毎回下まで送る形だったため。根拠:screensdesign(続きの札は 1 枚・題と進み具合と「続き」の言い方・押すと何が開くか読める)https://screensdesign.com/articles/mobile-app-home-screen-design/ ・Khan Academy の利用者の要望(入口に大きな「続き」)https://support.khanacademy.org/hc/de/community/posts/36145183040397-Add-a-big-giant-Continue-button-on-front-page-for-logged-in-users ・Laws of UX 目標に近づくほど進む https://lawsofux.com/goal-gradient-effect/ ・NN/g 役で分ける入口は、題目の入口を主にして添える https://www.nngroup.com/articles/audience-based-navigation/ */
+[hidden]{display:none!important}
+.tz-a{display:grid;gap:8px}
+.tz-h{display:grid;gap:1px}
+.tz-h b{font-size:15.5px;font-weight:900;color:var(--text);line-height:1.45}
+.tz-h span{font-size:14px;line-height:1.5;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere}
+.tz-r{display:flex;gap:8px}
+.tz-r a{flex:1 1 auto;display:grid;place-items:center;min-height:46px;padding:0 10px;border:1px solid #706890;border-bottom:3px solid var(--c);border-radius:12px;background:color-mix(in srgb,var(--c) 10%,var(--panel));color:var(--text);font-size:15px;font-weight:900;line-height:1.3;text-decoration:none;white-space:nowrap}
+.tz-r a:focus-visible,.tz-b:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.tz-b{display:grid;gap:8px;padding:10px 14px 12px;border:1px solid #706890;border-radius:14px;background:color-mix(in srgb,var(--c) 9%,var(--panel));color:var(--text);text-decoration:none}
+.tz-k{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13.5px;line-height:1.4;color:var(--muted)}
+.tz-k #tz-w span{white-space:nowrap}
+.tz-k .led{color:var(--text);white-space:nowrap;font-size:15px}
+.tz-k .led small{font-size:12px;color:var(--muted)}
+.tz-t{display:flex;gap:7px}
+.tz-t>span{display:flex;gap:2px;min-width:0}
+.tz-t i{flex:1;height:11px;border-radius:2px;background:#3a3257}
+.tz-t i.on{background:var(--c);box-shadow:0 0 7px -1px var(--c)}
+.tz-t i.nx{background:color-mix(in srgb,var(--c) 30%,#3a3257);box-shadow:inset 0 0 0 1.5px var(--c);animation:tzb 1.8s ease-in-out infinite}
+@keyframes tzb{50%{background:color-mix(in srgb,var(--c) 75%,#3a3257)}}
+.tz-x{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.tz-x b{font-size:16px;font-weight:900;line-height:1.5;word-break:auto-phrase}
+.tz-x .nxb{margin:0 8px 0 0}
+.tz-x>i{font-style:normal;font-weight:900;font-size:18px;color:var(--c)}
+@media (hover:hover){.tz-r a:hover,.tz-b:hover{border-color:var(--c)}}
+@media (min-width:720px){.tz-a{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:10px 14px;border:1px solid var(--rule);border-radius:14px;background:var(--panel)}.tz-r a{min-width:9em}}
+@media (prefers-reduced-motion:reduce){.tz-t i.nx{animation:none}}
+#jb-zu2{margin-top:-2px}
+/* 360px 幅の端末で、時計が 3px だけ入りきらず 2 段になっていた(入口だけ)。左右の余白を詰めて 1 段に */
+@media (min-width:345px) and (max-width:374px){.clock{padding:6px 9px}.top{gap:8px}}
 </style>
 </head>
 <body>
@@ -294,12 +325,17 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 
 <section class="hero">
   <h1>現場で迷ったら、<br>ここを開く。</h1>
-  <p>使う順に並べました。最初は「そのままやる型」だけで大丈夫です。</p>
+  <p>困った時は、まず「そのままやる型」。仕事を覚える時は、自分の役の順番で。</p>
   <div class="fig" id="genba" role="img" aria-label="現場の全体図。トラックで搬入し、ステージ上のメインLEDとサービス画面を、客席側のプロセッサー席から線でつないで映す"></div>
+  <div class="tz" id="tz">
+    <div class="tz-a" id="tz-a"><p class="tz-h"><b>仕事を覚える順番</b><span>自分の役を押すと、<wbr>何から覚えるかが出ます</span></p>
+      <div class="tz-r" role="group" aria-label="自分の役を選ぶ"><a href="#junban" data-tz="staff" style="--c:var(--lotus)">作業スタッフ</a><a href="#junban" data-tz="ware" style="--c:var(--cyan)">倉庫</a><a href="#junban" data-tz="chief" style="--c:var(--amber)">チーフ</a></div></div>
+    <a class="tz-b" id="tz-b" href="#junban" hidden><span class="tz-k"><span id="tz-w"></span><span class="led" id="tz-n"></span></span><span class="tz-t" id="tz-t" aria-hidden="true"></span><span class="tz-x"><b id="tz-x"></b><i aria-hidden="true">→</i></span></a>
+  </div>
 </section>
 
 <section class="grid c2" aria-label="マニュアルの入口">
-  <a class="box c-a wide" href="kata.html"><span class="tag">まずここ</span><h3>そのままやる型</h3><p>こうなったら → 言う → 動く → 送る。場面を押して、そのまま真似する。</p><span class="btn">開く</span></a>
+  <a class="box c-a wide" href="kata.html"><span class="tag">困った時は、まずここ</span><h3>そのままやる型</h3><p>こうなったら → 言う → 動く → 送る。場面を押して、そのまま真似する。</p><span class="btn">開く</span></a>
   <a class="box c-l" href="tachimawari.html"><span class="tag">報告</span><h3>立ち回りと報告</h3><p>LINEの報告の型をそのままコピー。相手と場面ごとの言い方。</p><span class="btn">開く</span></a>
   <a class="box c-c" href="gijutsu.html"><span class="tag">技術</span><h3>技術のステップとトラブル</h3><p>覚える順番(10ステップ)と、症状から引くトラブル対応。</p><span class="btn">開く</span></a>
   <a class="box c-g" href="kimari.html"><span class="tag">決まり</span><h3>現場の決まり</h3><p>遅れ・破損・異常の時、報告の宛先、守秘、持ち物。7枚の札で引く。</p><span class="btn ghost">開く</span></a>
@@ -329,7 +365,7 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 
 <section class="sec" id="junban">
   <h2><i>順</i>役ごとの覚える順番</h2>
-  <p class="mut">自分の役を選んで、上から順に。できたら丸を押す(この端末に記録)。行を押すと、そのページの場所が開きます。図がある行は、「図」の札から図へ直接飛べます。</p>
+  <p class="mut">自分の役を選んで(ここでいつでも変えられます)、上から順に。できたら丸を押す(この端末に記録)。行を押すと、そのページの場所が開きます。図がある行は、「図」の札から図へ直接飛べます。</p>
   <div class="seg" id="jb-seg" role="group" aria-label="役を選ぶ">
     <button type="button" data-jb="staff" aria-pressed="true">作業スタッフ</button>
     <button type="button" data-jb="ware" aria-pressed="false">倉庫</button>
@@ -340,6 +376,7 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
     <div class="tile jb-cnt"><div class="k">できた</div><div class="v" id="jb-n">0<small> / 0</small></div><div class="s" id="jb-nx">次にやること:—</div></div>
   </div>
   <a class="jb-zu" id="jb-zu" href="ugoki.html#staff-zu"><i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z" fill="currentColor"/></svg></i><span><b>図だけ先に見る</b><small id="jb-zun">動きの図13枚を、絵で選ぶ</small></span><span class="jb-zg" aria-hidden="true">→</span></a>
+  <a class="jb-zu" id="jb-zu2" href="tachimawari.html#first-zu"><i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z" fill="currentColor"/></svg></i><span><b>返事と報告の図も見る</b><small>立ち回りの図5枚を、絵で選ぶ</small></span><span class="jb-zg" aria-hidden="true">→</span></a>
   <div class="jb" id="jb"></div>
 </section>
 
@@ -627,7 +664,7 @@ LK.tree($('#stage'),show);
     {n:'その先',a:'止めるかの判断と、人を育てる',i:[
      ['止めるか続けるかを決めて、切り分ける','止めるか続けるかは責任者と決める。物理から見て、交換は最後','gijutsu.html#kiriwake'],
      ['遅れそうな時点で組み替える','遅れてからではなく、人と順番を先に変える','kata.html#t-owaranai'],
-     ['人を育てる','注意は次の合格条件まで言う。人格は否定しない','ugoki.html#ct11',[['ugoki.html#ct11-chui','注意は、次の合格条件まで']]],
+     ['人を育てる','注意は次の合格条件まで言う。人格は否定しない','ugoki.html#ct11',[['ugoki.html#ct11-chui','注意は、次の合格条件まで'],['ugoki.html#ct11-kumu','新人の育て方']]],
      ['計算と資料','図面から機材・ケーブル・電源の数を出し、積み図とリストを作る(ステップ10)','gijutsu.html#dan'],
      ['後輩と外注さんの「終わりました」も確かめる','社員・経験の長い人は、先方からチーフに近い人として見られる。1か所は自分の目で見て、抜けをフォローする','ugoki.html#claim']]}
    ]
@@ -636,7 +673,8 @@ LK.tree($('#stage'),show);
   try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){done={}}
   try{var c0=localStorage.getItem(KEY+'-role');if(R[c0])cur=c0}catch(e){}
   var hm=(location.hash||'').match(/^#junban-(staff|ware|chief)$/);if(hm)cur=hm[1];
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(done));localStorage.setItem(KEY+'-role',cur)}catch(e){}}
+  var NM={staff:'作業スタッフ',ware:'倉庫',chief:'チーフ'},known=!!(hm||R[c0]||Object.keys(done).length);
+  function save(){known=true;try{localStorage.setItem(KEY,JSON.stringify(done));localStorage.setItem(KEY+'-role',cur)}catch(e){}}
   function key(r,s,j){return r+'-'+s+'-'+j}
   function stat(r){var t=0,d=0,nx=null,st=[];R[r].forEach(function(s,si){var sd=0;s.i.forEach(function(x,j){t++;if(done[key(r,si,j)]){d++;sd++}else if(!nx)nx={s:si,j:j}});st.push([sd,s.i.length])});return {t:t,d:d,nx:nx,st:st}}
   function drawMap(r,S){
@@ -657,14 +695,24 @@ LK.tree($('#stage'),show);
     h+='</svg>';map.innerHTML=h;
     map.setAttribute('aria-label','覚える順番の路線図。'+R[r].map(function(s,si){return s.n+' '+S.st[si][0]+'/'+S.st[si][1]}).join('、'));
   }
+  /* 入口の一番上の帯(12/17 16 時の回):役をまだ選んでいない時は 3 つの役、選んだ後は「次はこれ」とタイル(1 枚=1 行。できたら点く)。押すと、下の順番のその行へ */
+  function drawTz(r,S){
+    var A=document.getElementById('tz-a'),B=document.getElementById('tz-b');if(!A||!B)return;
+    A.hidden=known;B.hidden=!known;if(!known)return;
+    B.style.setProperty('--c',COL[r]);
+    document.getElementById('tz-w').innerHTML=S.nx?NM[r]+'｜<wbr><span>'+E(R[r][S.nx.s].n)+'</span>':NM[r]+'の順番';
+    document.getElementById('tz-n').innerHTML='<small>できた </small>'+S.d+' / '+S.t;
+    document.getElementById('tz-t').innerHTML=R[r].map(function(s,si){return '<span style="flex:'+s.i.length+'">'+s.i.map(function(x,j){return '<i class="'+(done[key(r,si,j)]?'on':S.nx&&S.nx.s===si&&S.nx.j===j?'nx':'')+'"></i>'}).join('')+'</span>'}).join('');
+    document.getElementById('tz-x').innerHTML=S.nx?'<span class="nxb">次はこれ</span>'+E(R[r][S.nx.s].i[S.nx.j][0]):'ぜんぶできた。次は後輩に教える番';
+  }
   function draw(){
-    var r=cur,c=COL[r],S=stat(r);
+    var r=cur,c=COL[r],S=stat(r);drawTz(r,S);
     document.querySelectorAll('[data-jb]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.jb===r))});
     drawMap(r,S);
     document.getElementById('jb-n').innerHTML=S.d+'<small> / '+S.t+'</small>';
     document.getElementById('jb-nx').textContent=S.nx?'次にやること:'+R[r][S.nx.s].i[S.nx.j][0]:'ぜんぶできた。次は後輩に教える番';
     /* 役の図の一覧(動きの staff-zu・ware-zu・chief-zu)への 1 行(12/17 10 時の回)。枚数は extra/mk_zulist.py の一覧と同じ */
-    var zu={staff:13,ware:5,chief:8}[r],za=document.getElementById('jb-zu');za.href='ugoki.html#'+r+'-zu';za.style.setProperty('--c',c);document.getElementById('jb-zun').textContent='動きの図'+zu+'枚を、絵で選ぶ';
+    var zu={staff:13,ware:5,chief:9}[r],za=document.getElementById('jb-zu');za.href='ugoki.html#'+r+'-zu';za.style.setProperty('--c',c);var z2=document.getElementById('jb-zu2');z2.hidden=r==='chief';z2.style.setProperty('--c',c);document.getElementById('jb-zun').textContent='動きの図'+zu+'枚を、絵で選ぶ';
     box.style.setProperty('--c',c);
     box.innerHTML=R[r].map(function(s,si){
       return '<div class="jbs'+(S.nx&&S.nx.s===si?' now':'')+'" style="--c:'+c+'"><div class="jbh"><span class="jbno led">'+(si+1)+'</span><span><b>'+E(s.n)+'</b><span class="jba">'+E(s.a)+'</span></span><span class="jbc led">'+S.st[si][0]+' / '+S.st[si][1]+'</span></div><ol class="jbl">'+
@@ -674,6 +722,9 @@ LK.tree($('#stage'),show);
   }
   box.addEventListener('click',function(ev){var b=ev.target.closest('.jbk');if(!b)return;var k=b.dataset.k;if(done[k])delete done[k];else done[k]=1;save();draw()});
   document.querySelectorAll('[data-jb]').forEach(function(b){b.addEventListener('click',function(){cur=b.dataset.jb;save();draw()})});
+  document.querySelectorAll('[data-tz]').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();cur=a.dataset.tz;save();draw();
+    var h=document.getElementById('junban'),b=document.querySelector('[data-jb="'+cur+'"]');h.scrollIntoView();if(b)b.focus({preventScroll:true})})});
+  (function(){var b=document.getElementById('tz-b');if(b)b.addEventListener('click',function(ev){var n=box.querySelector('.jbi.nx');if(!n)return;ev.preventDefault();n.scrollIntoView({block:'center'});n.querySelector('.jbt').focus({preventScroll:true})})})();
   draw();
   /* 路線図が小さく出る時(SVG の幅 330px 未満=画面 305〜約 360)だけ、#jb-map に .jm-n を付けて図の中の字を大きく(12/15 4 時の回)。広い時の SVG は前と同じ。役を替えて描き直しても .jm-n は残る */
   var jmm='',jmf=function(){var sv=map.querySelector('svg');if(!sv)return;var w=sv.getBoundingClientRect().width;if(!w)return;var m=w<330?'n':'w';if(m===jmm)return;jmm=m;map.classList.toggle('jm-n',m==='n')};
