@@ -96,3 +96,6 @@
 @keyframes sbgBlink{50%{opacity:.4}}
 #fr-try .fr-try-links{text-align:center;justify-content:center;display:flex;gap:28px;flex-wrap:wrap;margin-top:32px}
 #fr-try .fr-try-links a{color:#c9a35a!important;border-color:rgba(201,163,90,.5)!important}
+
+/* HP-105: keep selected labels readable over the existing yellow fill. */
+html body#top #sbg .sbg-row button[aria-pressed="true"]{color:#111!important}
