@@ -322,16 +322,37 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 @media(max-width:400px){.fz-p svg:nth-child(n+3){display:none}}
 @media(max-width:340px){.fz-p svg:nth-child(n+2){display:none}}
 @media print{.fz{display:none}}
+
+/* 上の帯(型・立ち回り・技術・決まりの 4 ページ):スマホで、時計だけの段をなくして 1 段に/目次 7 つを全部見せる(前は 3 つだけ見えて、今いるページの札も画面の外だった)。長い名前は短くし、読み上げは元の名前のまま */
+.nav i.w,.brand i.w{font-style:normal}
+@media(max-width:719px){
+  .nav:not(.sub){gap:5px;padding:6px 10px}
+  .nav:not(.sub) a{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;padding:0 5px;border-radius:12px;line-height:1.3}
+  .nav:not(.sub) i.w{display:none}
+}
+@media(min-width:428px) and (max-width:719px){.nav:not(.sub) i.k{display:inline}}
+@media(max-width:479px){
+  .top{gap:8px}
+  .clock{padding:6px 10px}
+  .brand i.w{display:none}
+}
+@media(max-width:359px){
+  .clock .lbl{display:none}
+  .brand{gap:7px}
+  .nav:not(.sub){gap:4px}
+  .nav:not(.sub) a{font-size:12px;padding:0 2px;min-width:36px}
+}
+@media(max-width:319px){.nav:not(.sub){gap:3px;padding:6px 8px}.nav:not(.sub) a{font-size:11.5px;padding:0 1px;min-width:34px}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="lotus" viewBox="-40 -34 80 52"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M0 14C-8 6-8-8 0-22C8-8 8 6 0 14Z" transform="rotate(-72 0 14)"/><path d="M0 14C-8 6-8-8 0-22C8-8 8 6 0 14Z" transform="rotate(72 0 14)"/><path d="M0 14C-9 4-9-14 0-30C9-14 9 4 0 14Z" transform="rotate(-38 0 14)"/><path d="M0 14C-9 4-9-14 0-30C9-14 9 4 0 14Z" transform="rotate(38 0 14)"/><path d="M0 14C-9 4-9-14 0-30C9-14 9 4 0 14Z"/></g></symbol></svg>
 <div class="wrap">
 <header class="top">
-  <a class="brand" href="./"><svg aria-hidden="true"><use href="#lotus"/></svg><span><b>立ち回りと報告</b><span>LOTUS スタッフ向けマニュアル</span></span></a>
+  <a class="brand" href="./"><svg aria-hidden="true"><use href="#lotus"/></svg><span><b>立ち回りと報告</b><span><i class="w">LOTUS </i>スタッフ向けマニュアル</span></span></a>
   <div class="clock"><span class="lbl">JST</span><span class="tc" id="tc">--:--:--</span></div>
 </header>
-<nav class="nav" aria-label="目次"><a href="./">入口</a><a href="kata.html">そのままやる型</a><a href="tachimawari.html" class="cur" aria-current="page">立ち回りと報告</a><a href="gijutsu.html">技術</a><a href="kimari.html">決まり</a><a href="ugoki.html">動き</a><a href="kizai.html">機材</a></nav>
+<nav class="nav" aria-label="目次"><a href="./">入口</a><a href="kata.html" aria-label="そのままやる型"><i class="w k">そのままやる</i>型</a><a href="tachimawari.html" class="cur" aria-current="page" aria-label="立ち回りと報告">立ち回り<i class="w">と報告</i></a><a href="gijutsu.html">技術</a><a href="kimari.html">決まり</a><a href="ugoki.html">動き</a><a href="kizai.html">機材</a></nav>
 <nav class="nav sub" aria-label="このページの目次"><a href="#line">報告の型</a><a href="#ban">場面で引く</a><a href="#first">最初の3か月</a><a href="#daiji">大事にしていること</a></nav>
 
 <section class="hero">
@@ -608,6 +629,8 @@ $('#pr').innerHTML=(D.principles||[]).map(function(x,i){return '<div class="box 
 var W={};(D.words||[]).forEach(function(w){(W[w.when]=W[w.when]||[]).push(w.text)});
 $('#wd').innerHTML=Object.keys(W).map(function(k){return '<h3 style="font-size:14px;color:var(--amber)">'+E(k)+'</h3><ul class="pl">'+W[k].map(function(t){return '<li>'+E(t)+'</li>'}).join('')+'</ul>'}).join('');
 })();
+/* 字を大きくしている端末などで目次が入りきらない時は、今いるページの札が見える所まで寄せる */
+(function(){var n=document.querySelector('.nav:not(.sub)'),c=n&&n.querySelector('.cur');function f(){if(c&&n.scrollWidth>n.clientWidth+1)n.scrollLeft=c.offsetLeft-(n.clientWidth-c.offsetWidth)/2}f();window.addEventListener('load',f)})();
 </script>
 </body>
 </html>

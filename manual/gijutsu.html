@@ -242,16 +242,37 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 @media (hover:hover){.fg:hover{border-color:var(--amber)}}
 .fgn{display:inline-block;margin-left:8px;color:var(--amber);font-weight:700}
 .tr .fgs{margin-top:10px}
+
+/* 上の帯(型・立ち回り・技術・決まりの 4 ページ):スマホで、時計だけの段をなくして 1 段に/目次 7 つを全部見せる(前は 3 つだけ見えて、今いるページの札も画面の外だった)。長い名前は短くし、読み上げは元の名前のまま */
+.nav i.w,.brand i.w{font-style:normal}
+@media(max-width:719px){
+  .nav:not(.sub){gap:5px;padding:6px 10px}
+  .nav:not(.sub) a{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;padding:0 5px;border-radius:12px;line-height:1.3}
+  .nav:not(.sub) i.w{display:none}
+}
+@media(min-width:428px) and (max-width:719px){.nav:not(.sub) i.k{display:inline}}
+@media(max-width:479px){
+  .top{gap:8px}
+  .clock{padding:6px 10px}
+  .brand i.w{display:none}
+}
+@media(max-width:359px){
+  .clock .lbl{display:none}
+  .brand{gap:7px}
+  .nav:not(.sub){gap:4px}
+  .nav:not(.sub) a{font-size:12px;padding:0 2px;min-width:36px}
+}
+@media(max-width:319px){.nav:not(.sub){gap:3px;padding:6px 8px}.nav:not(.sub) a{font-size:11.5px;padding:0 1px;min-width:34px}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="lotus" viewBox="-40 -34 80 52"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M0 14C-8 6-8-8 0-22C8-8 8 6 0 14Z" transform="rotate(-72 0 14)"/><path d="M0 14C-8 6-8-8 0-22C8-8 8 6 0 14Z" transform="rotate(72 0 14)"/><path d="M0 14C-9 4-9-14 0-30C9-14 9 4 0 14Z" transform="rotate(-38 0 14)"/><path d="M0 14C-9 4-9-14 0-30C9-14 9 4 0 14Z" transform="rotate(38 0 14)"/><path d="M0 14C-9 4-9-14 0-30C9-14 9 4 0 14Z"/></g></symbol></svg>
 <div class="wrap">
 <header class="top">
-  <a class="brand" href="./"><svg aria-hidden="true"><use href="#lotus"/></svg><span><b>技術のステップとトラブル</b><span>LOTUS スタッフ向けマニュアル</span></span></a>
+  <a class="brand" href="./"><svg aria-hidden="true"><use href="#lotus"/></svg><span><b>技術<i class="w">のステップ</i>とトラブル</b><span><i class="w">LOTUS </i>スタッフ向けマニュアル</span></span></a>
   <div class="clock"><span class="lbl">JST</span><span class="tc" id="tc">--:--:--</span></div>
 </header>
-<nav class="nav" aria-label="目次"><a href="./">入口</a><a href="kata.html">そのままやる型</a><a href="tachimawari.html">立ち回りと報告</a><a href="gijutsu.html" class="cur" aria-current="page">技術</a><a href="kimari.html">決まり</a><a href="ugoki.html">動き</a><a href="kizai.html">機材</a></nav>
+<nav class="nav" aria-label="目次"><a href="./">入口</a><a href="kata.html" aria-label="そのままやる型"><i class="w k">そのままやる</i>型</a><a href="tachimawari.html" aria-label="立ち回りと報告">立ち回り<i class="w">と報告</i></a><a href="gijutsu.html" class="cur" aria-current="page">技術</a><a href="kimari.html">決まり</a><a href="ugoki.html">動き</a><a href="kizai.html">機材</a></nav>
 <nav class="nav sub" aria-label="このページの目次"><a href="#dan">ステップ</a><a href="#trouble">トラブル</a><a href="#kiriwake">切り分け</a><a href="#anzen">安全</a></nav>
 
 <section class="hero">
@@ -542,6 +563,8 @@ $('#safe').innerHTML=(D.safety||[]).map(function(x){return '<li>'+E(x)+'</li>'})
   var mode='';function draw(){var m=el.clientWidth<440?'n':'w';if(m===mode)return;mode=m;el.innerHTML=m==='n'?narrow():h}
   draw();window.addEventListener('resize',draw);
 })();
+/* 字を大きくしている端末などで目次が入りきらない時は、今いるページの札が見える所まで寄せる */
+(function(){var n=document.querySelector('.nav:not(.sub)'),c=n&&n.querySelector('.cur');function f(){if(c&&n.scrollWidth>n.clientWidth+1)n.scrollLeft=c.offsetLeft-(n.clientWidth-c.offsetWidth)/2}f();window.addEventListener('load',f)})();
 </script>
 </body>
 </html>
