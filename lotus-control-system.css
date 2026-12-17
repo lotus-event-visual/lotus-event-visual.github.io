@@ -34,3 +34,11 @@ html body#top .process-controls .lotus-control strong{margin:0!important;text-al
  .site-header .menu-toggle{padding-left:0;gap:6px}
  .site-header .menu-label{white-space:nowrap}
 }
+
+/* HP119: photo invitation follows the image in normal flow. */
+body.page-rental .product-card .product-photo-stage{padding-bottom:16px}
+body.page-rental .product-card .product-photo-invite{position:static;justify-content:flex-end;margin-top:12px;min-height:24px}
+/* Balance only the relevant headings on small screens. */
+@media(max-width:600px){.cp-hero h1,.cp-story-head h2,.fr-record h3{text-wrap:balance}}
+
+@media(max-width:600px){body.page-case-hall-led-handover .cp-hero h1 br{display:none}}
