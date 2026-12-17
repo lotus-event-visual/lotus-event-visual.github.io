@@ -3,7 +3,7 @@
 <head><meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LOTUS VISUAL 機材マニュアル v2 試作</title>
+<title>機材マニュアル|LOTUS スタッフ向けマニュアル</title>
 <style>
 :root{--bg:#f4f5f6;--panel:#fff;--ink:#16191d;--sub:#59616b;--line:#d9dde2;--chip:#e9ecef;--acc:#0b6b5c;--acc-ink:#fff;--warn-bg:#fff3d6;--warn-ink:#7a4b00;--thumb:#eceef0;--band:#1c1f24;--shadow:0 8px 30px rgba(0,0,0,.18)}
 @media (prefers-color-scheme:dark){:root{--bg:#101215;--panel:#191c20;--ink:#eef0f2;--sub:#a3acb6;--line:#2c3138;--chip:#23272d;--acc:#4fc3ae;--acc-ink:#06231e;--warn-bg:#3d2f0c;--warn-ink:#ffd27a;--thumb:#eceef0;--band:#1c1f24;--shadow:0 8px 30px rgba(0,0,0,.6)}}
@@ -92,10 +92,27 @@ footer{color:var(--sub);font-size:12px;padding:0 0 30px}
 .first3{margin:0 0 18px}.first3 h3{margin-top:0}.first3 dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}.first3 dl>div{border:2px solid var(--acc);border-radius:12px;padding:10px 12px;background:var(--panel);min-width:0}.first3 dl>div:last-child{grid-column:1/-1}.first3 dt{font-size:12px;font-weight:800;color:var(--acc);display:flex;align-items:center;gap:6px;letter-spacing:.04em}.first3 dt span{display:inline-grid;place-items:center;flex:0 0 20px;width:20px;height:20px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-size:11px;letter-spacing:0}.first3 dd{margin:4px 0 0;font-weight:700;font-size:15px;line-height:1.5}.first3 dd.long{font-weight:500;font-size:14px}
 .first3 dd.ask{font-weight:500;font-size:14px}.first3 .f3q{margin:8px 0 0;font-size:13px;color:var(--warn-ink);background:var(--warn-bg);border-radius:8px;padding:7px 10px}
 .hands{margin:0 0 20px;border-left:4px solid var(--acc);padding:2px 0 2px 12px}.hands h3{margin-top:0}.hands h3 small{margin-left:8px;font-size:12px;font-weight:700;color:var(--acc)}.hands-ph{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:10px 0 12px}.hands-ph figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);min-width:0}.hands-ph a{display:block}.hands-ph img{display:block;width:100%;height:230px;object-fit:cover;background:var(--thumb)}.hands-ph figcaption{padding:9px 12px 11px;font-size:14px;line-height:1.55}.hands-ph figcaption b{display:block;font-size:12px;color:var(--acc);letter-spacing:.04em;margin-bottom:2px}.hands-tips{margin:0;padding:0;list-style:none;display:grid;gap:6px}.hands-tips li{position:relative;padding:8px 12px 8px 30px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:14px;line-height:1.6}.hands-tips li::before{content:"";position:absolute;left:12px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+/* 上の帯(動き・機材):目次 7 つを 1 段に、行き来のリンクはその下の 1 段に。ほかの 4 ページと同じ並びと短い名前 */
+.mt{background:#17272d;color:#f3f6ed;font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif}
+.mt-i{max-width:1280px;margin:0 auto;padding:8px 10px 0}
+.mt i.w{font-style:normal;display:none}
+.mt-t{display:flex;flex-wrap:wrap;gap:4px}
+.mt-t a{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;box-sizing:border-box;padding:0 5px;border:1px solid #53676f;border-radius:12px;background:#20343b;color:#f3f6ed;text-decoration:none;font-size:13px;font-weight:700;line-height:1.3;white-space:nowrap}
+.mt-t a.cur{background:#f3f6ed;border-color:#f3f6ed;color:#17272d}
+.mt-s{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px}
+.mt-s a{display:inline-flex;align-items:center;min-height:44px;color:#d8e3de;text-decoration:underline;text-underline-offset:3px;font-size:13px;line-height:1.5}
+.mt-s a:first-child{color:#f3f6ed;font-weight:700}
+.mt a:focus-visible{outline:3px solid #f3f6ed;outline-offset:2px}
+@media(hover:hover){.mt-t a:not(.cur):hover{border-color:#f3f6ed}}
+@media(max-width:359px){.mt-t a{font-size:12px;padding:0 2px;min-width:34px;border-radius:10px}.mt-s a{font-size:12.5px}}
+@media(min-width:480px){.mt i.w{display:inline}}
+@media(min-width:900px){.mt-i{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;padding:8px 16px}.mt-t a{flex:none;padding:0 13px}}
+@media(max-width:319px){.mt-t{gap:3px}.mt-t a{font-size:11.5px;padding:0 1px;min-width:33px}}
 </style>
 </head>
 <body>
-<header><nav id="manual-switch" aria-label="マニュアルと会社サイト" style="padding:6px 16px;background:#17272d;display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap"><a id="manual-company-home" href="/" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 0;color:#d8e3de;text-decoration:underline;text-underline-offset:3px;font:400 12px/1.5 system-ui">← 会社サイトへ戻る</a><span style="display:inline-flex;flex-wrap:wrap;gap:8px"><a id="manual-junban" href="/manual/#junban" style="display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:9px 15px;border:1px solid #cce0a0;border-radius:6px;color:#f3f6ed;text-decoration:none;font:600 14px/1.5 system-ui">← 役ごとの覚える順番へ</a><a href="/manual/ugoki.html" style="display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:9px 15px;border:1px solid #cce0a0;border-radius:6px;color:#f3f6ed;text-decoration:none;font:600 14px/1.5 system-ui">動きのマニュアルへ →</a></span></nav><div class="wrap head">
+<nav id="manual-switch" class="mt" aria-label="マニュアルの目次"><div class="mt-i"><div class="mt-t"><a href="/manual/">入口</a><a href="/manual/kata.html" aria-label="そのままやる型"><i class="w">そのままやる</i>型</a><a href="/manual/tachimawari.html" aria-label="立ち回りと報告">立ち回り<i class="w">と報告</i></a><a href="/manual/gijutsu.html">技術</a><a href="/manual/kimari.html">決まり</a><a href="/manual/ugoki.html">動き</a><a href="/manual/kizai.html" class="cur" aria-current="page">機材</a></div><div class="mt-s"><a id="manual-junban" href="/manual/#junban">← 役ごとの覚える順番へ</a><a id="manual-company-home" href="/">会社サイトへ戻る</a></div></div></nav>
+<header><div class="wrap head">
 <div class="brand">LOTUS VISUAL<small>機材マニュアル</small></div>
 <div class="search" id="sbox"><input id="q" type="search" inputmode="search" autocomplete="off" placeholder="型式・現場名で探す" aria-label="型式・メーカー・現場名で探す"><button id="qc" aria-label="検索を消す">×</button></div>
 </div></header>
