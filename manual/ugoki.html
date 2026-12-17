@@ -1023,6 +1023,8 @@ nav.jump a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px
 .rolehead .sb a{display:inline-flex;align-items:center;min-height:40px;color:var(--ink);text-underline-offset:3px}
 .rolehead h2:focus:not(:focus-visible){outline:none}
 @media(min-width:561px) and (max-width:859px){section.role{scroll-margin-top:112px}}
+/* 場面 → 機材 */
+.kref.kz span{color:#17624f}.kref.kz a{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;border-color:#9cc9b8;background:#eef8f3;color:#0f4638}
 </style>
 
 <div class="wrap">
@@ -1402,7 +1404,8 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <div class="when">設営</div>
     <h3>LED設営 ― 全員が同じ作業をしない</h3>
     <p class="key">金具・LED・配線を分担。誰かが先回りして「ケーブル待ち」を作らない。</p>
-    <ol class="order"><li>金具取付</li><li>LEDケースをトラス位置へ</li><li>LED取付</li><li>同時に長引き・電源・信号</li></ol><figure class="ft" id="st5-tenji" aria-labelledby="ft-t">
+    <ol class="order"><li>金具取付</li><li>LEDケースをトラス位置へ</li><li>LED取付</li><li>同時に長引き・電源・信号</li></ol>
+    <div class="kref kz"><span>機材の写真と仕様を見る</span><a href="kizai.html#led">LEDパネル</a><a href="kizai.html#proc">LEDプロセッサー</a></div><figure class="ft" id="st5-tenji" aria-labelledby="ft-t">
   <div class="ft-h" id="ft-t">図で見る｜ライブと展示会で、点灯チェックのタイミングが変わることがある</div>
   <div class="ft-row">
     <div class="ft-l"><b>ライブ</b><span>大きい画面</span></div>
@@ -1451,7 +1454,8 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <h3>吊りLED ― ロックは自分の目で</h3>
     <p class="key">外す前は毎回、自分の目でロックを確認。支える人とロックを外す人を分ける。</p>
     <a class="phl" href="#ph-tsuri" data-photo><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>写真で見る（6枚）</a>
-    <div class="box safe"><b>SAFETY</b>吊りの重さ・吊り点・ロックやピンの数・固定方法は、責任者が決める。分からなければ止めて責任者に確認。</div><figure class="fz" id="st11-hazusu" aria-labelledby="fz-t">
+    <div class="box safe"><b>SAFETY</b>吊りの重さ・吊り点・ロックやピンの数・固定方法は、責任者が決める。分からなければ止めて責任者に確認。</div>
+    <div class="kref kz"><span>機材の写真と仕様を見る</span><a href="kizai.html#q=%E5%90%8A%E3%82%8A%E9%87%91%E5%85%B7">吊り金具</a><a href="kizai.html#led">LEDパネル</a></div><figure class="fz" id="st11-hazusu" aria-labelledby="fz-t">
   <div class="fz-h" id="fz-t">図で見る｜吊りタイルを外す時は、支える人と外す人を分ける</div>
   <div class="fz-wrap">
     <svg class="fz-svg" viewBox="0 0 300 232" role="img" aria-labelledby="fz-d">
@@ -1506,7 +1510,8 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   <article class="step" id="st12"><div class="no">設営<b>自</b></div><div>
     <div class="when">自立の現場</div>
     <h3>自立LED ― 1段ずつ水平と通り</h3>
-    <p class="key">1段組んだら、水平と通り（まっすぐか）とセンターを見てから次の段へ。</p><figure class="fj" id="fj-jiritsu" aria-labelledby="fj-t">
+    <p class="key">1段組んだら、水平と通り（まっすぐか）とセンターを見てから次の段へ。</p>
+    <div class="kref kz"><span>機材の写真と仕様を見る</span><a href="kizai.html#led">LEDパネル</a><a href="kizai.html#rig">金具・高所作業台</a></div><figure class="fj" id="fj-jiritsu" aria-labelledby="fj-t">
   <div class="fj-h"><span class="fj-t" id="fj-t">図で見る｜自立の組み順</span><span class="fj-c" aria-hidden="true">7 / 7</span><button type="button" class="fj-play">▶ 動きで見る</button></div>
   <div class="fj-b">
   <svg viewBox="0 0 320 236" role="img" aria-label="自立LEDの組み順の図。土台の水平、1段目を端から、通りとセンター、2段目を固定して水平、重り、3段目、声をかけて点灯しNGを分ける、の7つ">
@@ -1588,6 +1593,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <h3>床LED ― センターと基準列を先に</h3>
     <p class="key">最初にセンターと基準の1列を決める。基準を決めたら軸を変えない。</p>
     <a class="phl" href="#ph-yuka" data-photo><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>写真で見る（8枚）</a>
+    <div class="kref kz"><span>機材の写真と仕様を見る</span><a href="kizai.html#pz010">床LED</a></div>
     <aside class="np" aria-label="先輩の日報から"><p class="np-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 7l3 3" stroke="currentColor" stroke-width="2"/></svg>先輩の日報から</p><p class="np-s">現場の日報に、先輩が書いた気づき</p><ul class="np-l"><li>床LEDは、細かい高さの調整まで行う。床の段差は細かい所まで見る。</li></ul></aside>
     <details class="more"><summary>くわしく<span>チェック 7</span></summary>
     <ul class="chk">
@@ -1626,6 +1632,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <p class="key">引く前にルートと長さを確かめる。面ごとに順番に、ばらしやすい所を通す。</p>
     <a class="phl" href="#ph-hai" data-photo><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>写真で見る（7枚）</a>
     <div class="box safe"><b>SAFETY</b>カムロック（電源のコネクタ）は、自分だけで差したり抜いたりしない。差す前も抜く前も、電源担当に、電源が切れているか・その現場のやり方・誰がやるかを確かめる。電源担当が誰か分からなければ、責任者に聞く。差す順はアース（E の印）から先。電源の容量や回路は責任者が決める。</div>
+    <div class="kref kz"><span>機材の写真と仕様を見る</span><a href="kizai.html#pwr">電源・ケーブル</a><a href="kizai.html#q=%E5%85%89%E3%82%B1%E3%83%BC%E3%83%96%E3%83%AB">光ケーブル</a><a href="kizai.html#sig">信号の変換・分配</a></div>
     <figure class="fj oq" id="st15-ama" aria-labelledby="oq-t">
   <div class="fj-h"><span class="fj-t" id="oq-t">図で見る｜あまざしをなくす挿し方</span><span class="fj-c" aria-hidden="true">1 / 9</span><button type="button" class="fj-play">▶ 動きで見る</button></div>
   <div class="fj-b">
@@ -2487,6 +2494,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <h3>現場準備</h3>
     <p class="key">ピックリストで照合し、現場で出す順に詰める。必要なら仮組みして映るか確かめる。</p>
     <a class="phl" href="#ph-p14" data-photo><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>写真で見る（配線図の読み方）</a> <a class="phl" href="#st8-hachi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4v16M16 4v16" fill="none" stroke="currentColor" stroke-width="2"/></svg>図で見る（八の字巻き・撤去の段へ）</a> <a class="phl" href="#st15-ama"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4v16M16 4v16" fill="none" stroke="currentColor" stroke-width="2"/></svg>図で見る（あまざしをなくす挿し方・配線の段へ）</a>
+    <div class="kref kz"><span>機材の写真と仕様を見る</span><a href="kizai.html">名前・型式から探す</a></div>
     <aside class="np" aria-label="先輩の日報から"><p class="np-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 7l3 3" stroke="currentColor" stroke-width="2"/></svg>先輩の日報から</p><p class="np-s">現場の日報に、先輩が書いた気づき</p><ul class="np-l"><li>準備であいまいな所は、そのまま進めない。そのつど確かめて、二度手間をなくす。</li><li>仮組みは、パソコンとプロセッサーだけで終わらせない。現場を想定して、スケーラーやモニターまでつないで確かめる。</li><li>信号がどこから来てどこへ行くか、配線の流れを分かっておくと、入力と出力の差し間違いが減る。</li><li>甘刺し（コネクタが奥まで入っていない状態）がないか、念入りに確かめる。</li><li>バミリは、現場で誰が見ても分かるように貼る。</li><li>同じ日にほかの現場の準備もある時は、場所や機材が重なる所を声をかけ合って譲り合う。</li></ul></aside>
     <figure class="fj fq" id="wt4-jb" aria-labelledby="fq-t"><span class="fig-a" id="wt4-jb-1"></span><span class="fig-a" id="wt4-jb-2"></span><span class="fig-a" id="wt4-jb-3"></span><span class="fig-a" id="wt4-jb-4"></span><span class="fig-a" id="wt4-jb-5"></span><span class="fig-a" id="wt4-jb-6"></span>
   <div class="fj-h"><span class="fj-t" id="fq-t">図で見る｜現場準備の流れ</span><span class="fj-c" aria-hidden="true">1 / 6</span><button type="button" class="fj-play">▶ 動きで見る</button></div>
@@ -3523,6 +3531,8 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     setTimeout(function(){el.scrollIntoView({block:'start'});if(el.className==='fig-a'&&el.parentNode.dispatchEvent)setTimeout(function(){el.parentNode.dispatchEvent(new Event('figland'))},60)},60);
   }
   window.addEventListener('hashchange',goHash);
+  // 機材へ飛ぶ前に、今の場面を目印にしておく(「戻る」で同じ場面へ)
+  document.querySelectorAll('.kref.kz a').forEach(function(a){a.addEventListener('click',function(){try{history.replaceState(null,'','#'+a.closest('article').id)}catch(e){}})});
   // 図の一覧から飛ぶ前に、今の場所を一覧の目印にしておく(「戻る」で一覧へ)
   document.querySelectorAll('.zl a').forEach(function(a){a.addEventListener('click',function(){try{history.replaceState(null,'','#'+a.closest('.zl').id)}catch(e){}})});
 
