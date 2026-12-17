@@ -273,6 +273,15 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 .jbz a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 6px;border-radius:999px;border:1px solid #706890;background:color-mix(in srgb,var(--c) 10%,transparent);color:var(--text);font-size:14px;font-weight:700;line-height:1.35;text-decoration:none}
 .jbz i{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--c);color:var(--ink);font-style:normal;font-size:13px;font-weight:900}
 .jbz a:hover{border-color:var(--c)}
+
+/* M-05 12/17 10時:役の図の一覧(動きの staff-zu・ware-zu・chief-zu)への 1 行。根拠は動きの「図だけ先に見る」と同じ(NN/g ページ内リンク・GOV.UK アコーディオン)。押せる部品の枠は .jbz と同じ #706890 */
+.jb-zu{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;min-height:48px;margin:10px 0;padding:8px 14px 8px 10px;border:1px solid #706890;border-radius:12px;background:color-mix(in srgb,var(--c,var(--lotus)) 10%,transparent);color:var(--text);text-decoration:none}
+.jb-zu i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--c,var(--lotus));color:var(--ink);font-style:normal;font-size:14px;font-weight:900}
+.jb-zu i svg{width:18px;height:18px}
+.jb-zu b{display:block;font-size:15px;line-height:1.4}
+.jb-zu small{display:block;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.jb-zg{color:var(--c,var(--lotus));font-weight:900}
+.jb-zu:hover{border-color:var(--c,var(--lotus))}
 </style>
 </head>
 <body>
@@ -330,6 +339,7 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
     <div class="fig jb-map" id="jb-map" role="img" aria-label="覚える順番の路線図"></div>
     <div class="tile jb-cnt"><div class="k">できた</div><div class="v" id="jb-n">0<small> / 0</small></div><div class="s" id="jb-nx">次にやること:—</div></div>
   </div>
+  <a class="jb-zu" id="jb-zu" href="ugoki.html#staff-zu"><i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z" fill="currentColor"/></svg></i><span><b>図だけ先に見る</b><small id="jb-zun">動きの図13枚を、絵で選ぶ</small></span><span class="jb-zg" aria-hidden="true">→</span></a>
   <div class="jb" id="jb"></div>
 </section>
 
@@ -652,6 +662,8 @@ LK.tree($('#stage'),show);
     drawMap(r,S);
     document.getElementById('jb-n').innerHTML=S.d+'<small> / '+S.t+'</small>';
     document.getElementById('jb-nx').textContent=S.nx?'次にやること:'+R[r][S.nx.s].i[S.nx.j][0]:'ぜんぶできた。次は後輩に教える番';
+    /* 役の図の一覧(動きの staff-zu・ware-zu・chief-zu)への 1 行(12/17 10 時の回)。枚数は extra/mk_zulist.py の一覧と同じ */
+    var zu={staff:13,ware:5,chief:8}[r],za=document.getElementById('jb-zu');za.href='ugoki.html#'+r+'-zu';za.style.setProperty('--c',c);document.getElementById('jb-zun').textContent='動きの図'+zu+'枚を、絵で選ぶ';
     box.style.setProperty('--c',c);
     box.innerHTML=R[r].map(function(s,si){
       return '<div class="jbs'+(S.nx&&S.nx.s===si?' now':'')+'" style="--c:'+c+'"><div class="jbh"><span class="jbno led">'+(si+1)+'</span><span><b>'+E(s.n)+'</b><span class="jba">'+E(s.a)+'</span></span><span class="jbc led">'+S.st[si][0]+' / '+S.st[si][1]+'</span></div><ol class="jbl">'+
