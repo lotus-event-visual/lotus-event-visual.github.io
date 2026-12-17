@@ -37,7 +37,7 @@
 .dt-risks p{font-size:13.5px;line-height:1.8;margin:0}
 /* mechanism */
 .dt-mech{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
-.dt-mech figure{margin:0;border-radius:20px;overflow:hidden}.dt-mech figure img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.dt-mech figure{margin:0;border-radius:20px;overflow:hidden}.dt-mech figure img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
 .dt-steps{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:s}
 .dt-steps li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px 16px 62px;position:relative}
 .dt-steps li::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:grid;place-items:center}
@@ -61,7 +61,7 @@
 .dt-table td.price{font-weight:800;color:var(--warm);white-space:nowrap}
 /* split block */
 .dt-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
-.dt-split figure{margin:0;border-radius:20px;overflow:hidden}.dt-split figure img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.dt-split figure{margin:0;border-radius:20px;overflow:hidden}.dt-split figure img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
 .dt-split ul{padding-left:1.2em;line-height:2;color:var(--mute)}
 /* flow */
 .dt-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}

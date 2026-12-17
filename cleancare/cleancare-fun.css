@@ -174,3 +174,9 @@ body.cc-fun .cc-read article .cc-three+p,
 body.cc-fun .cc-read article ul+p:not(.cc-cta),
 body.cc-fun .cc-read article ol+p:not(.cc-cta){margin-top:18px}
 body.cc-fun .ccp .end>.btns{margin-top:18px}
+
+/* HP-113: visible space includes the existing card/button shadows. */
+body.cc-fun .cc-read .cc-three{display:grid;gap:16px}
+body.cc-fun .cc-cta{row-gap:18px;column-gap:12px}
+body.cc-fun .dt-btns,body.cc-fun .cc-actions,body.cc-fun .ccp .btns{row-gap:18px}
+body.cc-fun .bm-page .bm-actions{row-gap:12px}
