@@ -322,6 +322,10 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 @media(max-width:400px){.fz-p svg:nth-child(n+3){display:none}}
 @media(max-width:340px){.fz-p svg:nth-child(n+2){display:none}}
 @media print{.fz{display:none}}
+/* 声掛けは一つずつ の図(12/19 1 時の回) */
+#pr-koekake .fk-tg li{word-break:keep-all;overflow-wrap:anywhere;padding:6px 4px;font-size:12.5px;line-height:1.45;display:flex;flex-direction:column;justify-content:center}
+#pr-koekake .fk-ng em{font-style:normal;word-break:keep-all;overflow-wrap:anywhere;min-width:0}
+@media(max-width:360px){#pr-koekake .fk-tg{grid-template-columns:1fr;max-width:none;gap:5px}#pr-koekake .fk-tg li{display:flex;flex-direction:row;justify-content:flex-start;gap:8px;align-items:baseline;text-align:left;padding:6px 10px;border-top:1px solid var(--rule);border-left:3px solid var(--c);font-size:13px}#pr-koekake .fk-tg i{display:inline;flex:none}}
 
 /* 上の帯(型・立ち回り・技術・決まりの 4 ページ):スマホで、時計だけの段をなくして 1 段に/目次 7 つを全部見せる(前は 3 つだけ見えて、今いるページの札も画面の外だった)。長い名前は短くし、読み上げは元の名前のまま */
 .nav i.w,.brand i.w{font-style:normal}
@@ -633,7 +637,14 @@ $('#bg').innerHTML=(D.beginner||[]).map(function(x,i){return '<div class="box '+
 (function(){var z=document.getElementById('first-zu');if(!z)return;
   function op(){if(location.hash==='#first-zu')z.open=true}window.addEventListener('hashchange',op);op();
   z.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){try{history.replaceState(null,'','#first-zu')}catch(e){}})})})();
-$('#pr').innerHTML=(D.principles||[]).map(function(x,i){return '<div class="box '+cs[i%5]+'"><h3>'+E(x.title)+'</h3><p>'+E(x.body)+'</p></div>'}).join('');
+/* 声掛けは一つずつ の図(12/19 1 時の回。文は決まりの文だけ) */
+var KG='<div class="fk" id="pr-koekake"><p class="fk-h">図で見る｜声掛けは一つずつ</p>'+
+'<ol class="fk-tg n3"><li class="k1"><i>1</i><span>良かった行動を<wbr>具体的に伝える</span></li><li class="k2"><i>2</i><span>困りごとを<wbr>一つ聞く</span></li><li class="k3"><i>3</i><span>次にやることを<wbr>一つだけ決める</span></li></ol>'+
+'<p class="fk-ng"><span>×</span><em>課題を一度に積みすぎる</em></p></div>';
+$('#pr').innerHTML=(D.principles||[]).map(function(x,i){return '<div class="box '+cs[i%5]+'"><h3>'+E(x.title)+'</h3><p>'+E(x.body)+'</p>'+(x.title==='声掛けは一つずつ'?KG:'')+'</div>'}).join('');
+(function(){var f=document.getElementById('pr-koekake');if(!f)return;
+  if(!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){f.classList.add('on');return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){f.classList.add('go');io.disconnect()}})},{threshold:.5});io.observe(f)})();
 var W={};(D.words||[]).forEach(function(w){(W[w.when]=W[w.when]||[]).push(w.text)});
 $('#wd').innerHTML=Object.keys(W).map(function(k){return '<h3 style="font-size:14px;color:var(--amber)">'+E(k)+'</h3><ul class="pl">'+W[k].map(function(t){return '<li>'+E(t)+'</li>'}).join('')+'</ul>'}).join('');
 })();
