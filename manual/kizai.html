@@ -100,6 +100,12 @@ th{width:34%;color:var(--sub);font-weight:700}
 .meta-d{margin:22px 0 4px}.meta-d summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-size:13px;color:var(--sub);text-decoration:underline;text-underline-offset:3px}
 .sfty{margin:0 0 16px;padding:10px 12px;border-radius:10px;background:#fdecea;color:#7c1d14;font-size:14px;line-height:1.65}.sfty b{display:block;font-size:12px;letter-spacing:.06em}
 @media (prefers-color-scheme:dark){.sfty{background:#3a1a17;color:#ffd9d3}}
+.ngd{margin:0 0 14px;border:1px solid var(--line);border-left:5px solid var(--warn-ink);border-radius:12px;background:var(--panel);scroll-margin-top:84px}.ngd[hidden]{display:none}
+.ngd summary{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;min-height:48px;padding:8px 14px;cursor:pointer;list-style:none;font-size:15px}.ngd summary::-webkit-details-marker{display:none}.ngd summary span{font-size:13px;color:var(--sub)}.ngd summary::after{content:"＋";margin-left:auto;font-weight:700;color:var(--warn-ink)}.ngd[open] summary::after{content:"−"}
+#ngb{padding:0 14px 14px}.ngf{margin:0 0 10px;font-size:14px;line-height:1.65}.ngl{display:grid;gap:10px;margin:0;padding:0;list-style:none}.ngl>li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}.ngl b{display:block;font-size:15px;line-height:1.45;margin-bottom:6px}
+.ngl ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:5px}.ngl ol li{counter-increment:n;display:flex;gap:8px;font-size:14px;line-height:1.55}.ngl ol li::before{content:counter(n);flex:none;width:21px;height:21px;margin-top:1px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-size:12px;font-weight:700;display:grid;place-items:center}.ngl p{margin:0;font-size:14px;line-height:1.6}.ngl .em{border:2px solid #c0392b}.ngl .em>b{color:#b3261e}.sfty ul{margin:4px 0 0;padding:0 0 0 18px}.sfty li{margin:0 0 5px}@media(prefers-color-scheme:dark){.ngl .em>b{color:#ff9d92}}
+@media(min-width:700px){.ngl{grid-template-columns:1fr 1fr}}
+.jp{display:inline-flex;align-items:center;min-height:44px;margin:0 0 18px;padding:0 14px;border:1px solid var(--warn-ink);border-radius:10px;background:transparent;color:var(--warn-ink);font-weight:700;font-size:14px}#trb{scroll-margin-top:84px}
 .nk{display:block;font-size:13px;font-weight:700;line-height:1.45;color:var(--acc)}.nk i{font-style:normal;font-size:11px;font-weight:500;color:var(--sub)}
 .qv{background:var(--warn-bg);color:var(--warn-ink);border-radius:5px;padding:0 6px;font-weight:700;font-size:.92em;white-space:nowrap}
 footer{color:var(--sub);font-size:12px;padding:0 0 30px}
@@ -143,6 +149,7 @@ footer{color:var(--sub);font-size:12px;padding:0 0 30px}
 <label><input type="checkbox" id="fq"> 要確認だけ</label>
 <label><input type="checkbox" id="fp"> 写真なしだけ</label>
 <label><input type="checkbox" id="fh"> 原簿外(HP 掲載)も出す</label></details></div>
+<details class="ngd" id="ngd" hidden><summary><b>うまくいかない時</b><span id="ngs"></span></summary><div id="ngb"></div></details>
 <div class="grid" id="grid"></div>
 <div class="empty" id="empty" hidden>見つかりません。型式の一部だけで探してみてください。</div>
 <footer>原簿:PZ116(116 行)。値は会社 HP 機材ガイドとメーカー公式資料をもとに記載。未確定の欄は「要確認」。</footer>
@@ -168,6 +175,17 @@ const qv=v=>v==='要確認'?'<span class="qv">要確認</span>':esc(v).replace(/
 const nick=d=>NICK[d.id]?`<span class="nk"><i>現場では</i> ${esc(NICK[d.id])}</span>`:'';
 const name=d=>(d.maker&&d.maker!=='要確認'?d.maker+' ':'')+d.model;
 function pic(d,cls){return d.thumb||d.productImage?`<img class="ph" src="${esc(d.productImage||`thumbs/${d.thumb}.webp`)}" width="640" height="480" loading="lazy" alt="${esc(name(d))}">`:d.warehousePhotos?.length?`<img class="ph" src="warehouse-photos/${esc(d.warehousePhotos[0].file)}" width="640" height="480" loading="lazy" alt="${esc(name(d))} 倉庫実機写真">`:`<span class="noph"><b>${CS[d.cat]}</b>写真なし</span>`}
+/* SAFETY の文は、技術の「必ず守る動き」・動きの雨と人員・下の SF と同じ。新しい決まりは足さない */
+const NGH=['高所は低く見える高さでも安全帯を着け、金具は腰より高い位置に掛ける。資格の要る作業は資格のある人だけがやる。','高所・重量物・通電などの危ない作業は、経験のある人だけ。'];
+const NGF=c=>({led:['吊りのタイルを外す時は前後に脚立を立て、支える人と外す人を分ける。',NGH[0]],pwr:['熱い・焦げ臭い時は、本番中でも待たずに、すぐ電源担当と責任者に知らせる。','電源まわりが濡れた時は、触らずに離れて、すぐ責任者と電源担当に言う。','自分で通電を戻さない。漏電している間は通電チェックをしない。通電の再開は電源の責任者が決める。',SF.k,NGH[1]],rig:[SF.t,'昇降・モーター・吊りの操作は担当の会社だけがやる。',NGH[0],NGH[1]]})[c];
+const ngHead=c=>`${NGF(c)?`<div class="sfty"><b>SAFETY</b><ul>${NGF(c).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}<p class="ngf">本番中は無断で触らない。先に責任者へ知らせる。再起動・設定送信・初期化は責任者が決める。<br>上から順に確かめる。替えるのは 1 か所ずつ。</p>`;
+const ngAdd=t=>t.startsWith('コネクターが熱い')?'。カムロックは自分だけで抜かない。すぐ電源担当を呼ぶ。':'';
+function ngText(v){const q=x=>qv(x).replace(/は<span class="qv">[^<]*<\/span>/g,'は責任者に聞く').replace(/ブラックアウト\/フリーズの解除|初期値に戻して比べる/,'$&（責任者に聞いてから）');const a=v.split('→');if(a.length<2)return `<p>${q(v)}</p>`;
+ a.push(a.pop().replace(/、?の順に(見る|試す|切り分ける)$/,''));return `<ol>${a.map(x=>`<li><span>${q(x)}</span></li>`).join('')}</ol>`}
+let ngc='';function ngCat(){if(S.q)return '';if(S.task>=0)return TASKS[S.task][1]==='cat'?TASKS[S.task][2]:'sig';return S.cat==='all'?'':S.cat}
+function ngDraw(){const c=ngCat();if(c===ngc)return;ngc=c;const e=$('#ngd');e.open=false;e.hidden=!c;if(!c)return;const t=[...COMMON[c].trouble];if(c==='pwr')t.unshift(t.pop());
+ $('#ngs').textContent=CATN[c]+'の見る順番';
+ $('#ngb').innerHTML=`${ngHead(c)}<ul class="ngl">${t.map((x,i)=>`<li${c==='pwr'&&!i?' class="em"':''}><b>${esc(x[0])}</b>${ngText(x[1]+ngAdd(x[0]))}</li>`).join('')}</ul>`}
 function match(d){
  if(S.q){const f=S.any?d.k:d.k+(FIELD_CASES[d.id]||[]).map(c=>'|'+norm(c.name+' '+c.aliases)).join('');return /^pz\d+$/.test(S.q)?!!d.pz&&('pz'+d.pz).startsWith(S.q):S.w.every(w=>f.includes(w))}
  if(!d.pz&&!S.fh)return false;
@@ -186,7 +204,7 @@ function draw(){S.any=!!S.q&&DATA.some(d=>S.w.every(w=>d.k.includes(w)));   /* �
  $('#re').hidden=!(S.q||T||S.cat!=='all');document.querySelector('main').classList.toggle('sq',!!S.q);
  const m=[S.fq,S.fp,S.fh].filter(Boolean).length;$('#mn').textContent=m?'（'+m+'つ使用中）':'';
  const L=DATA.filter(match);
- $('#cnt').textContent=L.length;$('#empty').hidden=L.length>0;
+ ngDraw();$('#cnt').textContent=L.length;$('#empty').hidden=L.length>0;
  $('#grid').innerHTML=L.map(d=>`<button class="card" data-id="${d.id}">${d.imageKind?`<span class="reference-thumb">${pic(d)}<small>${esc(d.imageKind)}</small></span>`:pic(d)}<span class="cc"><span class="mk">${d.maker==='要確認'?'メーカー 要確認':esc(d.maker||CATN[d.cat])}</span><span class="md">${esc(d.model)}</span>${nick(d)}<span class="rl">${esc(d.role)}</span>${d.q?'<span class="tag q">要確認あり</span>':''}${d.pz?'':'<span class="tag">原簿外</span>'}</span></button>`).join('');
  $('#sbox').classList.toggle('has',!!S.q);shown=key()}
 function warehouseGallery(d){return d.warehousePhotos?.length?`<section aria-label="倉庫実機写真"><h3>倉庫実機写真<small>${d.warehousePhotos.length}枚</small></h3><p class="warehouse-note">倉庫確認票の写真。タップすると拡大表示します。</p><div class="warehouse-gallery">${d.warehousePhotos.map((p,i)=>`<figure><a href="warehouse-photos/${esc(p.file)}" target="_blank" rel="noopener noreferrer"><img src="warehouse-photos/${esc(p.file)}" width="${p.width}" height="${p.height}" loading="lazy" alt="${esc(d.model)} ${esc(p.caption)} ${i+1}"></a><figcaption>${esc(p.caption)} ${i+1}</figcaption></figure>`).join('')}</div></section>`:''}
@@ -203,7 +221,7 @@ function productPhoto(d){return d.thumb||d.productImage?`<figure class="product-
 function show(id){const d=BY[id];if(!d)return;const C=COMMON[d.cat];
  const rel=d.rel.map(r=>BY[r]).filter(Boolean);
  $('#sheet').innerHTML=`<div class="sh"><div><span class="mk">${d.maker==='要確認'?'メーカー 要確認':esc(d.maker||CATN[d.cat])}　${CATN[d.cat]}</span><span class="md" id="dt">${esc(d.model)}</span>${nick(d)}</div><button class="x" id="x" aria-label="閉じる">×</button></div><div class="sb">
- ${safety(d)}${productPhoto(d)}
+ ${safety(d)}${productPhoto(d)}<button class="jp" type="button" data-j="trb">うまくいかない時 ↓</button>
  ${first3(d)}
  ${handsOn(d)}
  ${warehouseGallery(d)}
@@ -213,7 +231,7 @@ function show(id){const d=BY[id];if(!d)return;const C=COMMON[d.cat];
  <h3>設営の手順<small>${CATN[d.cat]}の共通手順</small></h3><ol class="steps">${C.setup.map(s=>`<li>${qv(s)}</li>`).join('')}</ol>
  ${FIELD_CASES[d.id]?.length?`<details class="field-cases"><summary>過去の現場・資料</summary>${FIELD_CASES[d.id].map(c=>`<p><a href="${esc(c.path)}" target="_blank" rel="noopener noreferrer">${esc(c.name)}</a><br>${esc(c.work)}</p>`).join('')}</details>`:''}
  ${d.checks.length?`<h3>この機材で先に決めること</h3><ul class="chk">${d.checks.map(c=>`<li><b>${esc(c[0])}</b>${esc(c[1])}</li>`).join('')}</ul>`:''}
- <h3>トラブル時の切り分け<small>共通手順。機種固有の操作は要確認</small></h3><table>${C.trouble.map(t=>`<tr><th>${esc(t[0])}</th><td>${qv(t[1])}</td></tr>`).join('')}</table>
+ <h3 id="trb" tabindex="-1">トラブル時の切り分け<small>共通手順。機種固有の操作は要確認</small></h3>${ngHead(d.cat)}<table>${C.trouble.map(t=>`<tr><th>${esc(t[0])}</th><td>${qv(t[1]+ngAdd(t[0]))}</td></tr>`).join('')}</table>
  ${rel.length?`<h3>関連機材</h3><div class="rel">${rel.map(r=>`<button data-id="${r.id}">${pic(r)}<span>${esc(name(r))}</span></button>`).join('')}</div>`:''}
  <details class="meta-d"><summary>掲載の状態(原簿・会社 HP)</summary><table class="meta">
  <tr><th>原簿</th><td>${d.pz?`PZ116 の ${d.pz} 行目「${esc(d.orig)}」`:'PZ116 に行なし'}</td></tr>
@@ -230,7 +248,7 @@ function rec(push,id,n){const u=id||key(),url=u?'#'+u:location.pathname+location
 function hide(){$('#ov').classList.remove('on');document.body.style.overflow='';const c=from&&document.querySelector('#grid [data-id="'+from+'"]');if(c)c.focus({preventScroll:true})}
 function open(id){if(!BY[id])return;const on=$('#ov').classList.contains('on');rec(true,id,on?((history.state||{}).n||0)+1:1);show(id)}
 function close(){const n=(history.state||{}).n||0;hide();if(n){closing=true;history.go(-n)}else rec(false)}
-function apply(h){S.task=TK.indexOf(h);S.cat=S.task<0&&CATN[h]?h:'all';setQ(h.startsWith('q=')?h.slice(2):'');if(key()!==shown)draw();return S.q||S.task>=0||S.cat!=='all'}
+function apply(h){const ng=h.startsWith('ng-')&&CATN[h.slice(3)];if(ng)h=h.slice(3);S.task=TK.indexOf(h);S.cat=S.task<0&&CATN[h]?h:'all';setQ(h.startsWith('q=')?h.slice(2):'');if(key()!==shown)draw();if(ng)$('#ngd').open=true;return S.q||S.task>=0||S.cat!=='all'}
 addEventListener('popstate',e=>{const s=e.state||{},h=dec(location.hash);
  if(closing){closing=false;rec(false);return}
  if(BY[h]){show(h);$('#sheet').scrollTop=s.sy||0;return}
@@ -238,7 +256,8 @@ addEventListener('popstate',e=>{const s=e.state||{},h=dec(location.hash);
  const on=apply(h);if(s.y!=null)scrollTo(0,s.y);else if(!e.state&&on)toList()});
 document.addEventListener('click',e=>{const b=e.target.closest('button');
  if(e.target.id==='ov'){close();return} if(!b)return;
- if(b.dataset.id){if(b.closest('#grid'))from=b.dataset.id;open(b.dataset.id)}else if(b.id==='x')close();
+ if(b.dataset.j){const e=document.getElementById(b.dataset.j);e.scrollIntoView();e.focus({preventScroll:true})}
+ else if(b.dataset.id){if(b.closest('#grid'))from=b.dataset.id;open(b.dataset.id)}else if(b.id==='x')close();
  else if(b.dataset.t){const i=+b.dataset.t,on=S.task===i;rec(true);S.task=on?-1:i;S.cat='all';setQ('');rec(false);draw();if(!on)toList(true)}
  else if(b.id==='re'){rec(true);S.task=-1;S.cat='all';setQ('');rec(false);draw();scrollTo(0,0);$('#tasks').children[0].focus({preventScroll:true})}
  else if(b.id==='qc'){setQ('');rec(false);draw();$('#q').focus()}});
