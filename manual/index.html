@@ -313,6 +313,9 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 #jb-zu2{margin-top:-2px}
 /* 360px 幅の端末で、時計が 3px だけ入りきらず 2 段になっていた(入口だけ)。左右の余白を詰めて 1 段に */
 @media (min-width:345px) and (max-width:374px){.clock{padding:6px 9px}.top{gap:8px}}
+/* 12/18 13 時の回:幅 320〜359 でも時計を 1 段に(ほかの 4 ページの帯と同じく、狭い時は「JST」の字を隠す。320〜329 は題を 1px 小さく) */
+@media (max-width:359px){.top{gap:8px}.clock{padding:6px 10px}.clock .lbl{display:none}.brand{gap:7px}}
+@media (min-width:320px) and (max-width:329px){.brand b{font-size:16px}}
 </style>
 </head>
 <body>
