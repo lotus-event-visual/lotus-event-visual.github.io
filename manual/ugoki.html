@@ -1025,6 +1025,35 @@ nav.jump a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px
 @media(min-width:561px) and (max-width:859px){section.role{scroll-margin-top:112px}}
 /* 場面 → 機材 */
 .kref.kz span{color:#17624f}.kref.kz a{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;border-color:#9cc9b8;background:#eef8f3;color:#0f4638}
+/* 図:本番の画で、4つを探す(12/18 16 時の回) */
+.fm .fm-in{padding:10px 12px 12px}.fm p{max-width:none;margin:0}
+.fm .fm-ld{font-size:14px;line-height:1.6}
+.fm .fm-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}
+.fm .fm-b{font:700 14px/1 var(--f-body);min-height:44px;min-width:48px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.fm .fm-b[aria-pressed="true"]{background:var(--tape);color:var(--tape-ink);border-color:var(--tape)}
+.fm .fm-st{background:#0b0d10;border-radius:10px;padding:8px;max-width:560px}
+.fm svg.fm-w{display:block;width:100%;height:auto;max-width:none}
+.fm .fm-fr{fill:#15191c;stroke:#3a434a;stroke-width:1.5}
+.fm .fm-m{display:none}
+.fm[data-m="wari"] .fm-m-wari,.fm[data-m="zure"] .fm-m-zure,.fm[data-m="kake"] .fm-m-kake,.fm[data-m="chira"] .fm-m-chira{display:inline}
+.fm .fm-m-chira{opacity:0}
+.fm[data-m="chira"] .fm-m-chira{animation:fm-chira 1.7s steps(1,end) infinite}
+@keyframes fm-chira{0%{opacity:0}30%{opacity:.82}38%{opacity:0}62%{opacity:.6}70%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.fm[data-m="chira"] .fm-m-chira{animation:none;opacity:.55}}
+.fm .fm-h{fill:transparent;cursor:pointer}
+.fm .fm-ring{fill:none;stroke:var(--tape);stroke-width:3.5;display:none;pointer-events:none}.fm .fm-ring.on{display:inline}
+.fm .fm-q{margin:8px 0 0;min-height:4.6em}
+.fm .fm-d{font-size:14px;line-height:1.6}.fm .fm-dt{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:6px;background:#1c1f24;color:#fff;font-weight:800}
+.fm .fm-a{margin-top:4px;font-size:14px;line-height:1.65}.fm .fm-a b{margin-right:6px;color:var(--acc)}
+.fm .fm-ans{margin-top:6px;font:600 13px/1 var(--f-body);min-height:44px;padding:0 14px;border-radius:999px;border:1px dashed var(--sub);background:transparent;color:var(--ink);cursor:pointer}
+.fm .fm-f{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fm .fm-f li{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 10px;display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.6;min-width:0}
+.fm .fm-f li::before{content:none}
+.fm .fm-f i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#1c1f24;color:#fff;font:800 13px/1 var(--f-mono);font-style:normal}
+.fm .fm-f b{display:block;font-family:var(--f-display);font-weight:900;font-size:15px}
+.fm .fm-f li:last-child{border-color:var(--ng)}.fm .fm-f li:last-child b{color:var(--ng)}
+.fm .fm-nt{margin-top:10px;padding-left:9px;border-left:4px solid var(--acc);font-size:14px;line-height:1.65}
+@media (max-width:759px){.fm .fm-f{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <div class="wrap">
@@ -1883,6 +1912,56 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <li><button type="button"><i>5</i><span><b>直ったら、見た事と次にやる事</b>「直りました」だけで終わらせず、本番の画で欠けがないかまで見た事と、次にやる事を言う。本番中の機材に触る事なら、責任者にいいと言われてから</span></button></li>
   </ol>
   </div>
+</figure>
+    <figure class="fj fm" id="st7-mitsuke" aria-labelledby="fm-t" data-m="ok">
+  <div class="fj-h"><span class="fj-t" id="fm-t">図で見る｜本番の画で、4つを探す</span><span class="fj-c fm-n" aria-live="polite">見つけた 0 / 4</span></div>
+  <div class="fm-in">
+    <p class="fm-ld">RGBで光っただけでは終わらない。本番の系統で本番の画を出して、<b>割当・欠け・ズレ・ちらつき</b>を探す。下の札を押すと、その見え方に変わる。画面を押して当ててみる。</p>
+    <div class="fm-tabs" role="group" aria-label="見え方を選ぶ"><button type="button" class="fm-b" data-m="ok" aria-pressed="true">お手本</button><button type="button" class="fm-b" data-m="wari" aria-pressed="false">割当</button><button type="button" class="fm-b" data-m="kake" aria-pressed="false">欠け</button><button type="button" class="fm-b" data-m="zure" aria-pressed="false">ズレ</button><button type="button" class="fm-b" data-m="chira" aria-pressed="false">ちらつき</button></div>
+    <div class="fm-st"><svg class="fm-w" viewBox="-6 -6 332 172" role="img" aria-label="LEDの画面の見本。8列4段のタイルに、夕日と山と海の画が出ている"><defs><linearGradient id="fm-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3a6b"/><stop offset=".62" stop-color="#7b5a8c"/><stop offset="1" stop-color="#ee8a4a"/></linearGradient><pattern id="fm-px" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 3.5 H4 M3.5 0 V4" stroke="#000" stroke-width="1" opacity=".3"/></pattern><g id="fm-pic"><rect x="-20" y="-20" width="360" height="120" fill="url(#fm-sky)"/><ellipse cx="70" cy="22" rx="26" ry="7" fill="#fff" opacity=".5"/><ellipse cx="268" cy="28" rx="30" ry="7" fill="#fff" opacity=".45"/><circle cx="212" cy="92" r="34" fill="#ffd25a"/><polygon points="-20,100 -20,60 46,30 92,64 128,50 172,100" fill="#2a2f4a"/><rect x="-20" y="100" width="360" height="80" fill="#0f4c5c"/><path d="M-20 100 H340" stroke="#ffe9b0" stroke-width="1.6"/><g fill="#ffd25a" opacity=".8"><rect x="184" y="106" width="56" height="4" rx="2"/><rect x="190" y="116" width="44" height="4" rx="2"/><rect x="197" y="127" width="30" height="4" rx="2"/><rect x="204" y="139" width="16" height="4" rx="2"/><rect x="208" y="150" width="8" height="3" rx="1.5"/></g></g></defs><rect class="fm-fr" x="-4" y="-4" width="328" height="168" rx="3"/><g class="fm-tiles"><svg class="fm-t" x="0" y="0" width="40" height="40" viewBox="0 0 40 40"><use href="#fm-pic"/></svg><svg class="fm-t" x="40" y="0" width="40" height="40" viewBox="40 0 40 40"><use href="#fm-pic"/></svg><svg class="fm-t" x="80" y="0" width="40" height="40" viewBox="80 0 40 40"><use href="#fm-pic"/></svg><svg class="fm-t" x="120" y="0" width="40" height="40" viewBox="120 0 40 40"><use href="#fm-pic"/></svg><svg class="fm-t" x="160" y="0" width="40" height="40" viewBox="160 0 40 40"><use href="#fm-pic"/></svg><svg class="fm-t" x="200" y="0" width="40" height="40" viewBox="200 0 40 40"><use href="#fm-pic"/></svg><svg class="fm-t" x="240" y="0" width="40" height="40" viewBox="240 0 40 40"><use href="#fm-pic"/></svg><svg class="fm-t" x="280" y="0" width="40" height="40" viewBox="280 0 40 40"><use href="#fm-pic"/></svg><svg class="fm-t" x="0" y="40" width="40" height="40" viewBox="0 40 40 40"><use href="#fm-pic"/></svg><svg class="fm-t" x="40" y="40" width="40" height="40" viewBox="40 40 40 40"><use href="#fm-pic"/></svg><svg class="fm-t" x="80" y="40" width="40" height="40" viewBox="80 40 40 40"><use href="#fm-pic"/></svg><svg class="fm-t" x="120" y="40" width="40" height="40" viewBox="120 40 40 40"><use href="#fm-pic"/></svg><svg class="fm-t" x="160" y="40" width="40" height="40" viewBox="160 40 40 40"><use href="#fm-pic"/></svg><svg class="fm-t" x="200" y="40" width="40" height="40" viewBox="200 40 40 40"><use href="#fm-pic"/></svg><svg class="fm-t" x="240" y="40" width="40" height="40" viewBox="240 40 40 40"><use href="#fm-pic"/></svg><svg class="fm-t" x="280" y="40" width="40" height="40" viewBox="280 40 40 40"><use href="#fm-pic"/></svg><svg class="fm-t" x="0" y="80" width="40" height="40" viewBox="0 80 40 40"><use href="#fm-pic"/></svg><svg class="fm-t" x="40" y="80" width="40" height="40" viewBox="40 80 40 40"><use href="#fm-pic"/></svg><svg class="fm-t" x="80" y="80" width="40" height="40" viewBox="80 80 40 40"><use href="#fm-pic"/></svg><svg class="fm-t" x="120" y="80" width="40" height="40" viewBox="120 80 40 40"><use href="#fm-pic"/></svg><svg class="fm-t" x="160" y="80" width="40" height="40" viewBox="160 80 40 40"><use href="#fm-pic"/></svg><svg class="fm-t" x="200" y="80" width="40" height="40" viewBox="200 80 40 40"><use href="#fm-pic"/></svg><svg class="fm-t" x="240" y="80" width="40" height="40" viewBox="240 80 40 40"><use href="#fm-pic"/></svg><svg class="fm-t" x="280" y="80" width="40" height="40" viewBox="280 80 40 40"><use href="#fm-pic"/></svg><svg class="fm-t" x="0" y="120" width="40" height="40" viewBox="0 120 40 40"><use href="#fm-pic"/></svg><svg class="fm-t" x="40" y="120" width="40" height="40" viewBox="40 120 40 40"><use href="#fm-pic"/></svg><svg class="fm-t" x="80" y="120" width="40" height="40" viewBox="80 120 40 40"><use href="#fm-pic"/></svg><svg class="fm-t" x="120" y="120" width="40" height="40" viewBox="120 120 40 40"><use href="#fm-pic"/></svg><svg class="fm-t" x="160" y="120" width="40" height="40" viewBox="160 120 40 40"><use href="#fm-pic"/></svg><svg class="fm-t" x="200" y="120" width="40" height="40" viewBox="200 120 40 40"><use href="#fm-pic"/></svg><svg class="fm-t" x="240" y="120" width="40" height="40" viewBox="240 120 40 40"><use href="#fm-pic"/></svg><svg class="fm-t" x="280" y="120" width="40" height="40" viewBox="280 120 40 40"><use href="#fm-pic"/></svg><svg class="fm-t fm-m fm-m-wari" x="40" y="40" width="40" height="40" viewBox="240 120 40 40"><use href="#fm-pic"/></svg><svg class="fm-t fm-m fm-m-wari" x="240" y="120" width="40" height="40" viewBox="40 40 40 40"><use href="#fm-pic"/></svg><svg class="fm-t fm-m fm-m-zure" x="120" y="40" width="40" height="40" viewBox="120 30 40 40"><use href="#fm-pic"/></svg></g><rect class="fm-m fm-m-kake" x="160" y="80" width="40" height="40" fill="#07090b"/><rect class="fm-m fm-m-chira" x="200" y="40" width="40" height="40" fill="#07090b"/><rect x="0" y="0" width="320" height="160" fill="url(#fm-px)" pointer-events="none"/><path d="M40 0 V160 M80 0 V160 M120 0 V160 M160 0 V160 M200 0 V160 M240 0 V160 M280 0 V160 M0 40 H320 M0 80 H320 M0 120 H320" stroke="#000" stroke-width=".9" opacity=".55" pointer-events="none"/><g class="fm-hits" aria-hidden="true"><rect class="fm-h" data-c="1" data-r="1" x="0" y="0" width="40" height="40"/><rect class="fm-h" data-c="2" data-r="1" x="40" y="0" width="40" height="40"/><rect class="fm-h" data-c="3" data-r="1" x="80" y="0" width="40" height="40"/><rect class="fm-h" data-c="4" data-r="1" x="120" y="0" width="40" height="40"/><rect class="fm-h" data-c="5" data-r="1" x="160" y="0" width="40" height="40"/><rect class="fm-h" data-c="6" data-r="1" x="200" y="0" width="40" height="40"/><rect class="fm-h" data-c="7" data-r="1" x="240" y="0" width="40" height="40"/><rect class="fm-h" data-c="8" data-r="1" x="280" y="0" width="40" height="40"/><rect class="fm-h" data-c="1" data-r="2" x="0" y="40" width="40" height="40"/><rect class="fm-h" data-c="2" data-r="2" x="40" y="40" width="40" height="40"/><rect class="fm-h" data-c="3" data-r="2" x="80" y="40" width="40" height="40"/><rect class="fm-h" data-c="4" data-r="2" x="120" y="40" width="40" height="40"/><rect class="fm-h" data-c="5" data-r="2" x="160" y="40" width="40" height="40"/><rect class="fm-h" data-c="6" data-r="2" x="200" y="40" width="40" height="40"/><rect class="fm-h" data-c="7" data-r="2" x="240" y="40" width="40" height="40"/><rect class="fm-h" data-c="8" data-r="2" x="280" y="40" width="40" height="40"/><rect class="fm-h" data-c="1" data-r="3" x="0" y="80" width="40" height="40"/><rect class="fm-h" data-c="2" data-r="3" x="40" y="80" width="40" height="40"/><rect class="fm-h" data-c="3" data-r="3" x="80" y="80" width="40" height="40"/><rect class="fm-h" data-c="4" data-r="3" x="120" y="80" width="40" height="40"/><rect class="fm-h" data-c="5" data-r="3" x="160" y="80" width="40" height="40"/><rect class="fm-h" data-c="6" data-r="3" x="200" y="80" width="40" height="40"/><rect class="fm-h" data-c="7" data-r="3" x="240" y="80" width="40" height="40"/><rect class="fm-h" data-c="8" data-r="3" x="280" y="80" width="40" height="40"/><rect class="fm-h" data-c="1" data-r="4" x="0" y="120" width="40" height="40"/><rect class="fm-h" data-c="2" data-r="4" x="40" y="120" width="40" height="40"/><rect class="fm-h" data-c="3" data-r="4" x="80" y="120" width="40" height="40"/><rect class="fm-h" data-c="4" data-r="4" x="120" y="120" width="40" height="40"/><rect class="fm-h" data-c="5" data-r="4" x="160" y="120" width="40" height="40"/><rect class="fm-h" data-c="6" data-r="4" x="200" y="120" width="40" height="40"/><rect class="fm-h" data-c="7" data-r="4" x="240" y="120" width="40" height="40"/><rect class="fm-h" data-c="8" data-r="4" x="280" y="120" width="40" height="40"/></g><rect class="fm-ring" x="0" y="0" width="40" height="40" rx="2"/><rect class="fm-ring" x="0" y="0" width="40" height="40" rx="2"/></svg></div>
+    <div class="fm-q">
+      <p class="fm-d"><b class="fm-dt">お手本</b><span class="fm-dd">画が、タイルの境目でもまっすぐつながっている。これを基準に見比べる。</span></p>
+      <p class="fm-a" aria-live="polite"></p>
+      <button type="button" class="fm-ans" hidden>答えを見る</button>
+    </div>
+    <ol class="fm-f">
+      <li><i>1</i><span><b>場所を数える</b>どの画面の、左から何列目・上から何段目か。数える向き(客席側か裏か・上手か下手か)は、その日のチーフに合わせる。</span></li>
+      <li><i>2</i><span><b>すぐチーフに言う</b>本番中なら、時刻・場所・症状・本番への影響の4つ(上の初報の図)。</span></li>
+      <li><i>3</i><span><b>自分の判断で触らない</b>言ったら、チーフの指示を待つ。本番中の線や、映像が出ている線は触らない。新人は、本番中のシステム機材とケーブルに触らない。</span></li>
+    </ol>
+    <p class="fm-nt">色がおかしい時は、テストパターンだけでなく、送られてきた素材と実際の画面を見比べる。黒を出した時にも、違和感がないか見る。</p>
+  </div>
+<script>
+(function(){
+  var f=document.getElementById('st7-mitsuke');if(!f||!f.querySelector)return;
+  var M={ok:{t:'お手本',d:'画が、タイルの境目でもまっすぐつながっている。これを基準に見比べる。',a:[]},
+    wari:{t:'割当',d:'タイルの中身が、別の場所の画と入れ替わっている。プロセッサーの割り付けが違うと出る。',a:[[2,2],[7,4]],w:'の画が入れ替わっています'},
+    kake:{t:'欠け',d:'タイル1枚や、タイルの中の一部だけ、黒いまま点かない。',a:[[5,3]],w:'が欠けています'},
+    zure:{t:'ズレ',d:'タイルの境目で、画の線が段違いになってつながらない。',a:[[4,2]],w:'の画がずれています'},
+    chira:{t:'ちらつき',d:'一部だけ、点いたり消えたり、明るさがゆれる。',a:[[6,2]],w:'がちらついています'}},
+    bs=[].slice.call(f.querySelectorAll('.fm-b')),sv=f.querySelector('.fm-w'),dt=f.querySelector('.fm-dt'),dd=f.querySelector('.fm-dd'),
+    an=f.querySelector('.fm-a'),ab=f.querySelector('.fm-ans'),cn=f.querySelector('.fm-n'),rs=[].slice.call(f.querySelectorAll('.fm-ring')),
+    got={},m='ok';
+  f.classList.add('fm-js');
+  function pos(p){return '左から'+p[0]+'列目・上から'+p[1]+'段目'}
+  function ring(on){var a=M[m].a;rs.forEach(function(r,i){var p=a[i];if(on&&p){r.setAttribute('x',(p[0]-1)*40);r.setAttribute('y',(p[1]-1)*40);r.classList.add('on')}else r.classList.remove('on')})}
+  function show(found){var a=M[m].a,s=a.map(pos).join('と、');
+    an.innerHTML='<b>'+(found?'見つけた':'答え')+'｜'+M[m].t+'</b>'+s+'。<br>チーフへ「◯◯の画面、'+s+M[m].w+'」';ring(true);ab.hidden=true;
+    if(found&&!got[m]){got[m]=1;var n=Object.keys(got).length;cn.textContent='見つけた '+n+' / 4'+(n===4?' ✓':'')}}
+  function set(k){m=k;f.setAttribute('data-m',k);
+    bs.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-m')===k?'true':'false')});
+    dt.textContent=M[k].t;dd.textContent=M[k].d;ring(false);
+    sv.setAttribute('aria-label','LEDの画面の見本。8列4段のタイルに、夕日と山と海の画。'+(k==='ok'?'おかしな所はない':M[k].t+'が1か所ある。答えを見るで場所が出る'));
+    if(k==='ok'){an.textContent='';ab.hidden=true}else if(got[k])show(true);else{an.textContent='どこがおかしい？ 画面のタイルを押して探す。';ab.hidden=false}}
+  bs.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-m'))})});
+  ab.addEventListener('click',function(){show(false)});
+  [].slice.call(f.querySelectorAll('.fm-h')).forEach(function(h){h.addEventListener('click',function(){
+    if(m==='ok'){an.textContent='お手本には、おかしな所はない。上の札を押して探す。';return}
+    var c=+h.getAttribute('data-c'),r=+h.getAttribute('data-r'),hit=M[m].a.some(function(p){return p[0]===c&&p[1]===r});
+    if(hit)show(true);else if(!got[m])an.textContent='そこは大丈夫('+pos([c,r])+')。もう一度探す。'})});
+  set('ok');
+})();
+</script>
 </figure>
 <script>
 (function(){
