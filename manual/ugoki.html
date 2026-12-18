@@ -1936,7 +1936,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
 (function(){
   var f=document.getElementById('st7-mitsuke');if(!f||!f.querySelector)return;
   var M={ok:{t:'お手本',d:'画が、タイルの境目でもまっすぐつながっている。これを基準に見比べる。',a:[]},
-    wari:{t:'割当',d:'タイルの中身が、別の場所の画と入れ替わっている。プロセッサーの割り付けが違うと出る。',a:[[2,2],[7,4]],w:'の画が入れ替わっています'},
+    wari:{t:'割当',d:'タイルの中身が、別の場所の画と入れ替わっている。プロセッサーの割り付けが違うと出る。',a:[[2,2],[7,4]],w:'の画が入れ替わっています',l:'割当の違いがある。2枚のタイルの画が入れ替わっている'},
     kake:{t:'欠け',d:'タイル1枚や、タイルの中の一部だけ、黒いまま点かない。',a:[[5,3]],w:'が欠けています'},
     zure:{t:'ズレ',d:'タイルの境目で、画の線が段違いになってつながらない。',a:[[4,2]],w:'の画がずれています'},
     chira:{t:'ちらつき',d:'一部だけ、点いたり消えたり、明るさがゆれる。',a:[[6,2]],w:'がちらついています'}},
@@ -1957,15 +1957,16 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     an.textContent='場所を変えた。'+(m==='ok'?'上の札を押して、4つとも探し直す。':'4つとも探し直す。画面のタイルを押して探す。');
     bs.forEach(function(b){if(b.getAttribute('aria-pressed')==='true')b.focus()})}
   f.classList.add('fm-js');
+  function lab(k,e){sv.setAttribute('aria-label','LEDの画面の見本。8列4段のタイルに、夕日と山と海の画。'+(k==='ok'?'おかしな所はない':(M[k].l||M[k].t+'が1か所ある')+e))}
   function pos(p){return '左から'+p[0]+'列目・上から'+p[1]+'段目'}
   function ring(on){var a=M[m].a;rs.forEach(function(r,i){var p=a[i];if(on&&p){r.setAttribute('x',(p[0]-1)*40);r.setAttribute('y',(p[1]-1)*40);r.classList.add('on')}else r.classList.remove('on')})}
   function show(found){var a=M[m].a,s=a.map(pos).join('と、');
-    an.innerHTML='<b>'+(found?'見つけた':'答え')+'｜'+M[m].t+'</b>'+s+'。<br>チーフへ「◯◯の画面、'+s+M[m].w+'」';ring(true);ab.hidden=true;re.hidden=false;
+    an.innerHTML='<b>'+(found?'見つけた':'答え')+'｜'+M[m].t+'</b>'+s+'。<br>チーフへ「◯◯の画面、'+s+M[m].w+'」';ring(true);lab(m,'。場所は、この絵の次の文に出ている');ab.hidden=true;re.hidden=false;
     if(found&&!got[m]){got[m]=1;var n=Object.keys(got).length;cn.textContent='見つけた '+n+' / 4'+(n===4?' ✓':'')}}
   function set(k){m=k;f.setAttribute('data-m',k);
     bs.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-m')===k?'true':'false')});
     dt.textContent=M[k].t;dd.textContent=M[k].d;ring(false);
-    sv.setAttribute('aria-label','LEDの画面の見本。8列4段のタイルに、夕日と山と海の画。'+(k==='ok'?'おかしな所はない':M[k].t+'が1か所ある。答えを見るで場所が出る'));
+    lab(k,'。答えを見るで場所が出る');
     if(k==='ok'){an.textContent='';ab.hidden=true}else if(got[k])show(true);else{an.textContent='どこがおかしい？ 画面のタイルを押して探す。';ab.hidden=false}}
   bs.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-m'))})});
   ab.addEventListener('click',function(){show(false)});
@@ -1973,7 +1974,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   [].slice.call(f.querySelectorAll('.fm-h')).forEach(function(h){h.addEventListener('click',function(){
     if(m==='ok'){an.textContent='お手本には、おかしな所はない。上の札を押して探す。';return}
     var c=+h.getAttribute('data-c'),r=+h.getAttribute('data-r'),hit=M[m].a.some(function(p){return p[0]===c&&p[1]===r});
-    if(hit)show(true);else if(!got[m])an.textContent='そこは大丈夫('+pos([c,r])+')。もう一度探す。'})});
+    if(hit)show(true);else if(!got[m]&&!ab.hidden)an.textContent='そこは大丈夫('+pos([c,r])+')。もう一度探す。'})});
   set('ok');
 })();
 </script>
