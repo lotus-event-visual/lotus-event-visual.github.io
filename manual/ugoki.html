@@ -1046,6 +1046,7 @@ nav.jump a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px
 .fm .fm-d{font-size:14px;line-height:1.6}.fm .fm-dt{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:6px;background:#1c1f24;color:#fff;font-weight:800}
 .fm .fm-a{margin-top:4px;font-size:14px;line-height:1.65}.fm .fm-a b{margin-right:6px;color:var(--acc)}
 .fm .fm-ans{margin-top:6px;font:600 13px/1 var(--f-body);min-height:44px;padding:0 14px;border-radius:999px;border:1px dashed var(--sub);background:transparent;color:var(--ink);cursor:pointer}
+.fm .fm-re{margin:6px 0 0 6px;font:700 13px/1 var(--f-body);min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--tape);background:transparent;color:var(--ink);cursor:pointer}
 .fm .fm-f{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .fm .fm-f li{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 10px;display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.6;min-width:0}
 .fm .fm-f li::before{content:none}
@@ -1922,7 +1923,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <div class="fm-q">
       <p class="fm-d"><b class="fm-dt">お手本</b><span class="fm-dd">画が、タイルの境目でもまっすぐつながっている。これを基準に見比べる。</span></p>
       <p class="fm-a" aria-live="polite"></p>
-      <button type="button" class="fm-ans" hidden>答えを見る</button>
+      <button type="button" class="fm-ans" hidden>答えを見る</button><button type="button" class="fm-re" hidden>場所を変えて、最初から</button>
     </div>
     <ol class="fm-f">
       <li><i>1</i><span><b>場所を数える</b>どの画面の、左から何列目・上から何段目か。数える向き(客席側か裏か・上手か下手か)は、その日のチーフに合わせる。</span></li>
@@ -1941,12 +1942,25 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     chira:{t:'ちらつき',d:'一部だけ、点いたり消えたり、明るさがゆれる。',a:[[6,2]],w:'がちらついています'}},
     bs=[].slice.call(f.querySelectorAll('.fm-b')),sv=f.querySelector('.fm-w'),dt=f.querySelector('.fm-dt'),dd=f.querySelector('.fm-dd'),
     an=f.querySelector('.fm-a'),ab=f.querySelector('.fm-ans'),cn=f.querySelector('.fm-n'),rs=[].slice.call(f.querySelectorAll('.fm-ring')),
+    re=f.querySelector('.fm-re'),tw=[].slice.call(f.querySelectorAll('.fm-m-wari')),tz=f.querySelector('.fm-m-zure'),
+    rk=f.querySelector('.fm-m-kake'),rc=f.querySelector('.fm-m-chira'),
     got={},m='ok';
+  function rnd(l,not){var c=l.filter(function(p){return !not||p[0]!==not[0]||p[1]!==not[1]});return c[Math.floor(Math.random()*c.length)]}
+  function cells(rows,cols){var o=[];rows.forEach(function(r){cols.forEach(function(c){o.push([c,r])})});return o}
+  function tl(e,p,v){e.setAttribute('x',(p[0]-1)*40);e.setAttribute('y',(p[1]-1)*40);if(v)e.setAttribute('viewBox',v[0]+' '+v[1]+' 40 40')}
+  function mix(){var a=rnd(cells([1,2],[1,2,3,4,5,6,7,8]),M.wari.a[0]),b=rnd(cells([3,4],[1,2,3,4,5,6,7,8]),M.wari.a[1]);
+    tl(tw[0],a,[(b[0]-1)*40,(b[1]-1)*40]);tl(tw[1],b,[(a[0]-1)*40,(a[1]-1)*40]);M.wari.a=[a,b];
+    var z=rnd(cells([2],[3,4]).concat(cells([3],[1,2,3,4,5,6,7,8])),M.zure.a[0]);tl(tz,z,[(z[0]-1)*40,(z[1]-1)*40-10]);M.zure.a=[z];
+    var k=rnd(cells([1,4],[1,2,3,4,5,6,7,8]).concat(cells([2,3],[5,6,7,8])),M.kake.a[0]);tl(rk,k);M.kake.a=[k];
+    var h=rnd(cells([2,3],[5,6,7,8]),M.chira.a[0]);tl(rc,h);M.chira.a=[h];
+    got={};cn.textContent='見つけた 0 / 4';re.hidden=true;set(m);
+    an.textContent='場所を変えた。'+(m==='ok'?'上の札を押して、4つとも探し直す。':'4つとも探し直す。画面のタイルを押して探す。');
+    bs.forEach(function(b){if(b.getAttribute('aria-pressed')==='true')b.focus()})}
   f.classList.add('fm-js');
   function pos(p){return '左から'+p[0]+'列目・上から'+p[1]+'段目'}
   function ring(on){var a=M[m].a;rs.forEach(function(r,i){var p=a[i];if(on&&p){r.setAttribute('x',(p[0]-1)*40);r.setAttribute('y',(p[1]-1)*40);r.classList.add('on')}else r.classList.remove('on')})}
   function show(found){var a=M[m].a,s=a.map(pos).join('と、');
-    an.innerHTML='<b>'+(found?'見つけた':'答え')+'｜'+M[m].t+'</b>'+s+'。<br>チーフへ「◯◯の画面、'+s+M[m].w+'」';ring(true);ab.hidden=true;
+    an.innerHTML='<b>'+(found?'見つけた':'答え')+'｜'+M[m].t+'</b>'+s+'。<br>チーフへ「◯◯の画面、'+s+M[m].w+'」';ring(true);ab.hidden=true;re.hidden=false;
     if(found&&!got[m]){got[m]=1;var n=Object.keys(got).length;cn.textContent='見つけた '+n+' / 4'+(n===4?' ✓':'')}}
   function set(k){m=k;f.setAttribute('data-m',k);
     bs.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-m')===k?'true':'false')});
@@ -1955,6 +1969,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     if(k==='ok'){an.textContent='';ab.hidden=true}else if(got[k])show(true);else{an.textContent='どこがおかしい？ 画面のタイルを押して探す。';ab.hidden=false}}
   bs.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-m'))})});
   ab.addEventListener('click',function(){show(false)});
+  re.addEventListener('click',mix);
   [].slice.call(f.querySelectorAll('.fm-h')).forEach(function(h){h.addEventListener('click',function(){
     if(m==='ok'){an.textContent='お手本には、おかしな所はない。上の札を押して探す。';return}
     var c=+h.getAttribute('data-c'),r=+h.getAttribute('data-r'),hit=M[m].a.some(function(p){return p[0]===c&&p[1]===r});
