@@ -1945,7 +1945,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     an=f.querySelector('.fm-a'),ab=f.querySelector('.fm-ans'),cn=f.querySelector('.fm-n'),rs=[].slice.call(f.querySelectorAll('.fm-ring')),
     re=f.querySelector('.fm-re'),tw=[].slice.call(f.querySelectorAll('.fm-m-wari')),tz=f.querySelector('.fm-m-zure'),
     rk=f.querySelector('.fm-m-kake'),rc=f.querySelector('.fm-m-chira'),
-    got={},m='ok';
+    got={},m='ok',tm=0;
   function rnd(l,not){var c=l.filter(function(p){return !not||p[0]!==not[0]||p[1]!==not[1]});return c[Math.floor(Math.random()*c.length)]}
   function cells(rows,cols){var o=[];rows.forEach(function(r){cols.forEach(function(c){o.push([c,r])})});return o}
   function tl(e,p,v){e.setAttribute('x',(p[0]-1)*40);e.setAttribute('y',(p[1]-1)*40);if(v)e.setAttribute('viewBox',v[0]+' '+v[1]+' 40 40')}
@@ -1965,13 +1965,13 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   function show(found){var a=M[m].a,s=a.map(pos).join('と、');
     an.innerHTML='<b>'+(found?'見つけた':'答え')+'｜'+M[m].t+'</b><span class="fm-sr">。</span>'+s+'。<br>チーフへ「◯◯の画面、'+s+M[m].w+'」';ring(true);lab(m,'。場所は、この絵の次の文に出ている');ab.hidden=true;re.hidden=false;
     if(found&&!got[m]){got[m]=1;var n=Object.keys(got).length;cn.textContent='見つけた '+n+' / 4'+(n===4?' ✓':'')}}
-  function set(k){m=k;f.setAttribute('data-m',k);
+  function set(k){clearTimeout(tm);m=k;f.setAttribute('data-m',k);
     bs.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-m')===k?'true':'false')});
     dt.textContent=M[k].t;dd.textContent=M[k].d;ring(false);
     lab(k,'。答えを見るで場所が出る');
     if(k==='ok'){an.textContent='';ab.hidden=true}else if(got[k])show(true);else{say('どこがおかしい？ 画面のタイルを押して探す。',1);ab.hidden=false}}
   bs.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-m'))})});
-  ab.addEventListener('click',function(){bs.forEach(function(b){if(b.getAttribute('aria-pressed')==='true')b.focus({preventScroll:true})});setTimeout(function(){show(false)},100)});
+  ab.addEventListener('click',function(){bs.forEach(function(b){if(b.getAttribute('aria-pressed')==='true')b.focus({preventScroll:true})});var k=m;clearTimeout(tm);tm=setTimeout(function(){if(m===k&&k!=='ok'&&!got[k])show(false)},100)});
   re.addEventListener('click',mix);
   [].slice.call(f.querySelectorAll('.fm-h')).forEach(function(h){h.addEventListener('click',function(){
     if(m==='ok'){an.textContent='お手本には、おかしな所はない。上の札を押して探す。';return}
@@ -2009,14 +2009,16 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   }
 })();
 </script>
-    <details class="more"><summary>くわしく<span>チェック 25</span></summary>
+    <details class="more"><summary>くわしく<span>チェック 27</span></summary>
     <p>時間がない現場は一度ケーブルを縁切りしてトラスを上げ、他セクションの施工を待つ。前回と同じ順番だと決めつけない。</p>
     <ul class="chk">
       <li><input type="checkbox" id="s7a"><label for="s7a">自分たちのケース・カーゴ・工具を、他セクションの作業場所に残さない</label></li>
       <li><input type="checkbox" id="s7b"><label for="s7b">本番タッパで、全画面の割当・欠け・ズレ・ちらつきを見る</label></li>
       <li><input type="checkbox" id="m11-c03"><label for="m11-c03">色がおかしい時は、テストパターンだけでなく、送られてきた素材と実際の画面を見比べて確認する。</label></li>
+      <li><input type="checkbox" id="s7m3"><label for="s7m3">単色やチャートだけで終わらせず、暗いグレー、黒から明るくなる所と暗くなって黒になる所（フェード）、実際に使うカメラ映像の暗い場面も見る。見る時間は、前もってチーフや映像の担当と決めておく。画面の明るさの設定と系統が本番と同じかを、チーフか担当に確かめてから見る（設定は自分で変えない）。どの条件で何を見たかはメモに残す</label></li>
       <li><input type="checkbox" id="s7c"><label for="s7c">シュート中に、予備の場所・NG品の記入・ケース整理・トラブル時の手順を確認する</label></li>
       <li><input type="checkbox" id="s7d"><label for="s7d">RH前に「何か起きたら誰が何をするか」をチーフと確認する</label></li>
+      <li><input type="checkbox" id="s7m4"><label for="s7m4">本番前に、チーフや一緒に入る人と、誰が画面のどの範囲を見るか・どこからなら見えるかを決める。何人かで見る時は、見落とす所が残らないように分ける。台下（ステージの下）の対応などで画面を見られない時に、代わりに見る人と連絡のしかたも決めておく。暗い場面やフェードは特によく見て、お客さんより先に気づき、すぐチーフへ伝える</label></li>
       <li><input type="checkbox" id="s8a"><label for="s8a">撤去のとき取り出しやすい順で戻す</label></li>
       <li><input type="checkbox" id="s8b"><label for="s8b">避難・通行の動線を塞がない</label></li>
       <li><input type="checkbox" id="s8c"><label for="s8c">正常品とNG品を混ぜない</label></li>
