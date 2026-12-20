@@ -316,6 +316,8 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 /* 12/18 13 時の回:幅 320〜359 でも時計を 1 段に(ほかの 4 ページの帯と同じく、狭い時は「JST」の字を隠す。320〜329 は題を 1px 小さく) */
 @media (max-width:359px){.top{gap:8px}.clock{padding:6px 10px}.clock .lbl{display:none}.brand{gap:7px}}
 @media (min-width:320px) and (max-width:329px){.brand b{font-size:16px}}
+/* 12/21 01 時の回:役ごとの順番の文(題・説明・小さい説明の字)も文節で折り返す(.mut と同じ。Chrome・Android だけ効く。Safari は今までどおり)。根拠=https://developer.chrome.com/blog/css-i18n-features・https://caniuse.com/wf-word-break-auto-phrase */
+.jbt .tt,.jbt .ts,.jba{word-break:auto-phrase}
 </style>
 </head>
 <body>
