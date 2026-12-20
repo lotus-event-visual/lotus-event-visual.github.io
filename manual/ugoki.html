@@ -1015,14 +1015,14 @@ header.top+nav.roles{margin-top:8px}
 .how{margin:14px 0 22px}
 .how .leadl{margin-top:0}
 .rolehead .sk{flex-basis:100%;border-left:3px solid var(--safe-ink);padding-left:9px;color:var(--ink);font-size:14px;font-weight:700;line-height:1.6}
-section.role{scroll-margin-top:96px}
+section.role{scroll-margin-top:var(--rolem,96px)}
 @media(max-width:479px){header.top .mt-t{margin-inline:-6px}}
 .rolehead+nav.jump{margin-top:14px}
 nav.jump a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px}
 .rolehead .sb{flex-basis:100%;font-size:14px;line-height:1.6}
 .rolehead .sb a{display:inline-flex;align-items:center;min-height:40px;color:var(--ink);text-underline-offset:3px}
 .rolehead h2:focus:not(:focus-visible){outline:none}
-@media(min-width:561px) and (max-width:859px){section.role{scroll-margin-top:112px}}
+@media(min-width:561px) and (max-width:859px){section.role{scroll-margin-top:var(--rolem,112px)}}
 /* 場面 → 機材 */
 .kref.kz span{color:#17624f}.kref.kz a{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;border-color:#9cc9b8;background:#eef8f3;color:#0f4638}
 /* 図:本番の画で、4つを探す(12/18 16 時の回) */
@@ -1170,7 +1170,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <p class="key">技術はあとから付く。返事・挨拶・自分の状況を言うことは、今日からできる。</p><div class="kref"><span>そのままやる型</span><a href="kata.html#t-henji">連絡を読んだ・頼まれた</a><a href="kata.html#t-wakaranai">分からない・聞きたい</a><a href="kata.html#t-shiji">指示を受けた</a><a href="kata.html#t-teaki">手が空いた</a><a href="kata.html#t-makasareta">任された</a></div>
     <div class="gn"><div class="topic">返事</div><div class="g"><b>GOOD</b><span>「はい、このケース3つを下手の溜め場ですね。」</span></div><div class="x"><b>NG</b><span>無言でうなずくだけ／「あ、はい」で動かない</span></div><div class="topic">語尾</div><div class="g"><b>GOOD</b><span>「はい、ケース3つを下手ですね。」と、語尾を下げずに最後までハキハキ言い切る</span></div><div class="x"><b>NG</b><span>語尾が下がって消える（「本当に聞いてる？」「不安なのかな」と相手に思われる）</span></div><div class="topic">終わった時</div><div class="g"><b>GOOD</b><span>「金具、終わりました。次は空ケースをまとめます。」</span></div><div class="x"><b>NG</b><span>終わっても黙って立っている</span></div><div class="topic">分からない時</div><div class="g"><b>GOOD</b><span>「向きまでは分かりました。どの穴に通すかが分かりません。」</span></div><div class="x"><b>NG</b><span>分からないまま進める／「分かんないです」で止まる</span></div></div>
     <div class="f3" aria-live="polite"><b>まず3つ</b><span class="dots"><i></i><i></i><i></i></span><span class="msg">印の付いた3つができたら、ここに「クリア」が出ます</span></div>
-    <details class="quiz"><summary><span class="qtag">あなたならどうする？</span><span class="qq">金具を付け終わった。チーフは忙しそうで、声をかけづらい。どうする？</span><span class="qopen">答えを見る</span></summary><div class="qa"><b>自分から短く言う。</b>「金具終わりました。次は空ケースをまとめます」。次にやることは自分で決めて言う(迷う時は「次は◯◯やろうと思うんですけど、いいですか?」)。吊り・電源・高所は自分で決めず、チーフの指示を受けてから。返事を待つ間も、ケース運び・ケーブル整理・忘れ物チェックなど、周りを見て手を動かす。</div></details>
+    <details class="quiz"><summary><span class="qtag">あなたならどうする？</span><span class="qq">金具を付け終わった。チーフは忙しそうで、声をかけづらい。どうする？</span><span class="qopen">答えを見る</span></summary><div class="qa"><b>自分から短く言う。</b>「金具終わりました。次は空ケースをまとめます」。次にやることは自分で決めて言う(迷う時は「次は◯◯やろうと思うんですけど、いいですか？」)。吊り・電源・高所は自分で決めず、チーフの指示を受けてから。返事を待つ間も、ケース運び・ケーブル整理・忘れ物チェックなど、周りを見て手を動かす。</div></details>
     <details class="more"><summary>受け答え・声かけ<span>チェック 16</span></summary>
     <ul class="chk">
       <li><input type="checkbox" id="s50a" data-first><label for="s50a"><span class="t3">まず3つ</span>返事は声に出し、頼まれたことを短く言い直す（「◯◯を◯◯へ、ですね」）</label></li>
@@ -1471,7 +1471,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
       <li><input type="checkbox" id="s44b"><label for="s44b">画面の前にケースを置く時は、角をぶつけないよう気をつけ、向きを確かめてから受け渡す</label></li>
       <li><input type="checkbox" id="s44c"><label for="s44c">一つ終わったら、手に持っている物をまず置いてから、次の作業に入る</label></li>
     </ul>
-    <div class="pro"><b>手が空いたら</b>突っ立たない。聞いて待つ前に周りを見て、まず手を動かす。ケース運び・ケーブル整理・忘れ物チェック・バイトさんへの声かけ。次にやることは自分で決めて言う（「今これが終わりました。次は◯◯やります」）。迷う時は自分の案を言って確かめる（「次は◯◯やろうと思うんですけど、いいですか?」）。</div>
+    <div class="pro"><b>手が空いたら</b>突っ立たない。聞いて待つ前に周りを見て、まず手を動かす。ケース運び・ケーブル整理・忘れ物チェック・バイトさんへの声かけ。次にやることは自分で決めて言う（「今これが終わりました。次は◯◯やります」）。迷う時は自分の案を言って確かめる（「次は◯◯やろうと思うんですけど、いいですか？」）。</div>
     </details>
     <details class="more" id="led-kanagu"><summary>LED ごとの金具とケース枚数<span>9 型式</span></summary>
     <p>V8S はケース 1 つに <b>12 枚</b>。ほかはケースのラベルか中を見て数える。金具の名前は社内の呼び名。表にない型式は、金具も枚数も倉庫で確かめ、倉庫の責任者に聞く。</p>
@@ -1929,8 +1929,8 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
       <button type="button" class="fm-ans" hidden>答えを見る</button><button type="button" class="fm-re" hidden>場所を変えて、最初から</button>
     </div>
     <ol class="fm-f">
-      <li><i>1</i><span><b>場所を数える</b>どの画面の、左から何列目・上から何段目か。数える向き(客席側か裏か・上手か下手か)は、その日のチーフに合わせる。</span></li>
-      <li><i>2</i><span><b>すぐチーフに言う</b>本番中なら、時刻・場所・症状・本番への影響の4つ(上の初報の図)。</span></li>
+      <li><i>1</i><span><b>場所を数える</b>どの画面の、左から何列目・上から何段目か。数える向き（客席側か裏か・上手か下手か）は、その日のチーフに合わせる。</span></li>
+      <li><i>2</i><span><b>すぐチーフに言う</b>本番中なら、時刻・場所・症状・本番への影響の4つ（上の初報の図）。</span></li>
       <li><i>3</i><span><b>自分の判断で触らない</b>言ったら、チーフの指示を待つ。本番中の線や、映像が出ている線は触らない。新人は、本番中のシステム機材とケーブルに触らない。</span></li>
     </ol>
     <p class="fm-nt">色がおかしい時は、テストパターンだけでなく、送られてきた素材と実際の画面を見比べる。黒を出した時にも、違和感がないか見る。</p>
@@ -2243,7 +2243,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <ul class="chk">
       <li><input type="checkbox" id="s9a"><label for="s9a"><b>先輩が作業しているのに動かない</b> → 先輩やバイトさんが何かを運んでいたら、声をかけて反対側を持ち、一緒に運ぶ。手が出せない時は無理に手を出さない。周りでできること（空ケース・ケーブル整理・溜め場の整理）を決めて「◯◯やります」と言う</label></li>
       <li><input type="checkbox" id="s9b"><label for="s9b"><b>言われた指示に従わない</b> → まず「はい」でやる。安全上おかしいと思ったら、勝手に変えずその場で理由を言って確認する</label></li>
-      <li><input type="checkbox" id="s9c"><label for="s9c"><b>現場で突っ立っている</b> → 手が空いたら、止まりそうな工程・足りなそうな物・溜め場の整理を探す。迷ったらチーフに「次は◯◯やろうと思うんですけど、いいですか?」と、自分の案を言って確かめる</label></li>
+      <li><input type="checkbox" id="s9c"><label for="s9c"><b>現場で突っ立っている</b> → 手が空いたら、止まりそうな工程・足りなそうな物・溜め場の整理を探す。迷ったらチーフに「次は◯◯やろうと思うんですけど、いいですか？」と、自分の案を言って確かめる</label></li>
       <li><input type="checkbox" id="s9d"><label for="s9d"><b>コミュニケーションが取れない</b> → 返事を声に出す。終わったら「終わりました」、分からなければ「ここまで分かった、ここが分からない」と言う</label></li>
       <li><input type="checkbox" id="s9e"><label for="s9e"><b>態度・表情</b> → 眠さや不機嫌を出さない（強い眠気で危ない時は隠さず、チーフに言って交代）。スマホを見ながら返事しない。相手の提案を否定から入らない</label></li>
       <li><input type="checkbox" id="s43a"><label for="s43a"><b>人任せ・やりかけ</b> → 人任せにしない。手をつけたら最後までやる。チーフの目が届かない所は自分から補う</label></li>
@@ -3681,6 +3681,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
 })();
 </script>
 
+<script>(function(){var n=document.querySelector('nav.roles');if(!n)return;var d=document.documentElement;function f(){var t=parseFloat(getComputedStyle(n).top)||0;d.style.setProperty('--rolem',Math.floor(t+n.getBoundingClientRect().height)+'px')}f();addEventListener('resize',f);if(window.ResizeObserver){new ResizeObserver(f).observe(n)}})();</script>
 <style>#led-kanagu{scroll-margin-top:110px}
 /* 図の箱・手順へ直接飛んだ時、見出しが固定の帯の下に隠れないようにする(帯は 561〜859px で 2 行に折れる) */
 .fj,.fs,.fig-a,.zl{scroll-margin-top:110px}
