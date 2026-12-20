@@ -378,7 +378,7 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
     <div class="fig jb-map" id="jb-map" role="img" aria-label="覚える順番の路線図"></div>
     <div class="tile jb-cnt"><div class="k">できた</div><div class="v" id="jb-n">0<small> / 0</small></div><div class="s" id="jb-nx">次にやること:—</div></div>
   </div>
-  <a class="jb-zu" id="jb-zu" href="ugoki.html#staff-zu"><i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z" fill="currentColor"/></svg></i><span><b>図だけ先に見る</b><small id="jb-zun">動きの図13枚を、絵で選ぶ</small></span><span class="jb-zg" aria-hidden="true">→</span></a>
+  <a class="jb-zu" id="jb-zu" href="ugoki.html#staff-zu"><i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z" fill="currentColor"/></svg></i><span><b>図だけ先に見る</b><small id="jb-zun">動きの図15枚を、絵で選ぶ</small></span><span class="jb-zg" aria-hidden="true">→</span></a>
   <a class="jb-zu" id="jb-zu2" href="tachimawari.html#first-zu"><i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z" fill="currentColor"/></svg></i><span><b>返事と報告の図も見る</b><small>立ち回りの図5枚を、絵で選ぶ</small></span><span class="jb-zg" aria-hidden="true">→</span></a>
   <div class="jb" id="jb"></div>
 </section>
@@ -715,7 +715,7 @@ LK.tree($('#stage'),show);
     document.getElementById('jb-n').innerHTML=S.d+'<small> / '+S.t+'</small>';
     document.getElementById('jb-nx').textContent=S.nx?'次にやること:'+R[r][S.nx.s].i[S.nx.j][0]:'ぜんぶできた。次は後輩に教える番';
     /* 役の図の一覧(動きの staff-zu・ware-zu・chief-zu)への 1 行(12/17 10 時の回)。枚数は extra/mk_zulist.py の一覧と同じ */
-    var zu={staff:13,ware:5,chief:9}[r],za=document.getElementById('jb-zu');za.href='ugoki.html#'+r+'-zu';za.style.setProperty('--c',c);var z2=document.getElementById('jb-zu2');z2.hidden=r==='chief';z2.style.setProperty('--c',c);document.getElementById('jb-zun').textContent='動きの図'+zu+'枚を、絵で選ぶ';
+    var zu={staff:15,ware:5,chief:9}[r],za=document.getElementById('jb-zu');za.href='ugoki.html#'+r+'-zu';za.style.setProperty('--c',c);var z2=document.getElementById('jb-zu2');z2.hidden=r==='chief';z2.style.setProperty('--c',c);document.getElementById('jb-zun').textContent='動きの図'+zu+'枚を、絵で選ぶ';
     box.style.setProperty('--c',c);
     box.innerHTML=R[r].map(function(s,si){
       return '<div class="jbs'+(S.nx&&S.nx.s===si?' now':'')+'" style="--c:'+c+'"><div class="jbh"><span class="jbno led">'+(si+1)+'</span><span><b>'+E(s.n)+'</b><span class="jba">'+E(s.a)+'</span></span><span class="jbc led">'+S.st[si][0]+' / '+S.st[si][1]+'</span></div><ol class="jbl">'+
