@@ -1056,6 +1056,24 @@ nav.jump a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px
 .fm .fm-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .fm .fm-nt{margin-top:10px;padding-left:9px;border-left:4px solid var(--acc);font-size:14px;line-height:1.65}
 @media (max-width:759px){.fm .fm-f{grid-template-columns:minmax(0,1fr)}}
+/* 図:3つの声かけ(12/20 16 時の回。搬入 st2。.fj の枠・段の並びをそのまま使う。文は型 koekake・st2 と st6 の SAFETY・st6 のくわしくの言葉だけ) */
+.fo .fo-pe{stroke:var(--ink);stroke-width:1.3}.fo .fo-pe.a{fill:var(--tape)}.fo .fo-pe.b{fill:#2b8a94}.fo .fo-pe.c{fill:#8b95a0}
+.fo .fo-nm{font:700 13px/1 var(--f-body);fill:var(--ink);text-anchor:middle}
+.fo .fo-bub{fill:#fff;stroke:var(--ink);stroke-width:1.5}.fo .fo-bub.b{fill:#e3f4f5}
+.fo .fo-q{font:800 16px/1 var(--f-body);fill:#1c1f24;text-anchor:middle}
+.fo .fo-cs rect{fill:#3a3f47;stroke:var(--ink);stroke-width:1.4}.fo .fo-cs rect.h{fill:#8b95a0}.fo .fo-cs path{stroke:#8b95a0;stroke-width:2}
+.fo .fo-wh circle{fill:#1c1f24;stroke:#8b95a0;stroke-width:2}
+.fo .fo-ar{fill:none;stroke:#0c8599;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.fo .fo-ar.dsh{stroke-dasharray:6 6}.fo .fo-arh{fill:#0c8599}
+.fo .fo-st path{fill:#d93a2b;stroke:var(--ink);stroke-width:1.4}.fo .fo-st text{font:800 15px/1 var(--f-body);fill:#fff;text-anchor:middle}
+.fo .fo-tg rect{fill:var(--tape)}.fo .fo-tg text{font:800 13.5px/1 var(--f-body);fill:var(--tape-ink);text-anchor:middle}
+.fo .fo-tg.r rect{fill:#d93a2b}.fo .fo-tg.r text{fill:#fff}
+.fo .fo-tr{fill:none;stroke:#8b95a0;stroke-width:2.2;stroke-linejoin:round}
+.fo .fo-wall rect{fill:#3b4a78;stroke:var(--ink);stroke-width:1.6}.fo .fo-wall path{stroke:#fff;stroke-opacity:.45;stroke-width:1.2}
+.fo .fo-ld{fill:none;stroke:#c9a227;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.fo .fo-tx{font:700 15px/1 var(--f-body);fill:var(--ink);text-anchor:middle}.fo .fo-tx.s{font-size:13.5px}
+.fj-js.fo .fo-m{opacity:0;transition:opacity .3s ease}.fj-js.fo .cur .fo-m{opacity:1}
+.fo:not(.fj-js) .fo-m{display:none}
+#st2-koe.fo-n .fo-tx{font-size:16.5px}#st2-koe.fo-n .fo-tx.s,#st2-koe.fo-n .fo-tg text,#st2-koe.fo-n .fo-nm,#st2-koe.fo-n .fo-q,#st2-koe.fo-n .fo-st text{font-size:15.1px}
 </style>
 
 <div class="wrap">
@@ -1285,6 +1303,69 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <ul class="mt-nt"><li>ヘルメットは「墜落時保護用」の表示がある物。</li><li>ゲートを操作するのは、特別教育を受けた人だけ。</li></ul>
   </div>
 </figure>
+    <figure class="fj fo" id="st2-koe" aria-labelledby="fo-t">
+  <div class="fj-h"><span class="fj-t" id="fo-t">図で見る｜3つの声かけ</span><span class="fj-c" aria-hidden="true">1 / 3</span><button type="button" class="fj-play">▶ 動きで見る</button></div>
+  <div class="fj-b">
+  <svg viewBox="0 0 320 250" role="img" aria-label="3つの声かけの図。物を手渡す時・受け取る時は「渡します」「もらいました」と声をかける。ケースを動かす前に「動かします」。声が届いていない状態で機材を動かさない。重量物の進行方向に人がいたら止める。光らせる前に「光らせます」。高い所で作業している人（他セクションも）へ必ず声をかける">
+    <g data-k="1"><g class="fo-m">
+      <path class="fo-bub " d="M18 64 H130 Q138 64 138 72 V90 Q138 98 130 98 H69 L62 112 L55 98 H18 Q10 98 10 90 V72 Q10 64 18 64 Z"/><text class="fo-q " x="74" y="87">渡します</text><path class="fo-bub b" d="M184 64 H302 Q310 64 310 72 V90 Q310 98 302 98 H265 L258 112 L251 98 H184 Q176 98 176 90 V72 Q176 64 184 64 Z"/><text class="fo-q b" x="243" y="87">もらいました</text>
+      <g class="fo-pe a"><circle cx="62" cy="124" r="10.35"/><path d="M44.75 168.85 V152.75 Q44.75 137.8 62 137.8 Q79.25 137.8 79.25 152.75 V168.85 Z"/></g><g class="fo-pe b"><circle cx="258" cy="124" r="10.35"/><path d="M240.75 168.85 V152.75 Q240.75 137.8 258 137.8 Q275.25 137.8 275.25 152.75 V168.85 Z"/></g>
+      <g class="fo-cs"><rect x="124" y="146" width="72" height="34" rx="4"/><path d="M130 163 H190"/><rect class="h" x="148" y="140" width="24" height="8" rx="3"/></g><path class="fo-ar" d="M128 202 H186"/><path class="fo-arh" d="M184 193 L198 202 L184 211 Z"/>
+      <text class="fo-nm" x="62" y="188">渡す人</text><text class="fo-nm" x="258" y="188">受け取る人</text>
+      <text class="fo-tx" x="160" y="26">渡す時は「渡します」</text><text class="fo-tx s" x="160" y="49">受け取る時は「もらいました」</text></g></g>
+    <g data-k="2"><g class="fo-m">
+      <path class="fo-bub " d="M18 64 H138 Q146 64 146 72 V90 Q146 98 138 98 H59 L52 110 L45 98 H18 Q10 98 10 90 V72 Q10 64 18 64 Z"/><text class="fo-q " x="78" y="87">動かします</text>
+      <g class="fo-pe a"><circle cx="52" cy="122" r="10.35"/><path d="M34.75 166.85 V150.75 Q34.75 135.8 52 135.8 Q69.25 135.8 69.25 150.75 V166.85 Z"/></g>
+      <g class="fo-cs"><rect x="84" y="126" width="84" height="48" rx="4"/><path d="M90 150 H162"/><rect class="h" x="114" y="120" width="24" height="8" rx="3"/></g><g class="fo-wh"><circle cx="98" cy="180" r="6"/><circle cx="154" cy="180" r="6"/></g>
+      <path class="fo-ar" d="M174 150 H190"/><path class="fo-arh" d="M188 142 L201 150 L188 158 Z"/>
+      <g class="fo-st"><path d="M216 132 H232 L241 141 V159 L232 168 H216 L207 159 V141 Z"/><text x="224" y="155.5">止</text></g><g class="fo-pe c"><circle cx="276" cy="122" r="9.45"/><path d="M260.25 162.95 V148.25 Q260.25 134.6 276 134.6 Q291.75 134.6 291.75 148.25 V162.95 Z"/></g>
+      <g class="fo-tg r"><rect x="12" y="206" width="296" height="24" rx="12"/><text x="160" y="223">進む先に人がいたら、止める</text></g>
+      <text class="fo-tx" x="160" y="26">動かす前に「動かします」</text><text class="fo-tx s" x="160" y="49">声が届いていない時は、動かさない</text></g></g>
+    <g data-k="3"><g class="fo-m">
+      <path class="fo-tr" d="M142 66 H312 M142 76 H312 M150 66 L160 76 L170 66 L180 76 L190 66 L200 76 L210 66 L220 76 L230 66 L240 76 L250 66 L260 76 L270 66 L280 76 L290 66 L300 76"/>
+      <g class="fo-wall"><rect x="150" y="92" width="112" height="70" rx="2"/><path d="M178 92 V162 M206 92 V162 M234 92 V162 M150 127 H262"/></g>
+      <g class="fo-pe c"><circle cx="282" cy="118" r="7.38"/><path d="M269.7 149.98 V138.5 Q269.7 127.84 282 127.84 Q294.3 127.84 294.3 138.5 V149.98 Z"/></g><g class="fo-pe c"><circle cx="299" cy="190" r="7.38"/><path d="M286.7 221.98 V210.5 Q286.7 199.84 299 199.84 Q311.3 199.84 311.3 210.5 V221.98 Z"/></g>
+      <path class="fo-ld" d="M270 232 L282 108 L294 232 M273 200 H291 M276 170 H288 M278 150 H286"/>
+      <path class="fo-bub " d="M18 64 H126 Q134 64 134 72 V90 Q134 98 126 98 H67 L60 108 L53 98 H18 Q10 98 10 90 V72 Q10 64 18 64 Z"/><text class="fo-q " x="72" y="87">光らせます</text>
+      <g class="fo-pe a"><circle cx="60" cy="124" r="10.35"/><path d="M42.75 168.85 V152.75 Q42.75 137.8 60 137.8 Q77.25 137.8 77.25 152.75 V168.85 Z"/></g><path class="fo-ar dsh" d="M96 112 Q180 40 262 106"/>
+      <g class="fo-tg r"><rect x="12" y="206" width="204" height="24" rx="12"/><text x="114" y="223">高い所の人へ、必ず</text></g>
+      <text class="fo-tx" x="160" y="26">光らせる前に「光らせます」</text><text class="fo-tx s" x="160" y="49">他セクションの人にも</text></g></g>
+  </svg>
+  <ol class="fj-steps">
+    <li><button type="button"><i>1</i><span><b>渡す時は「渡します」</b>物を手渡す時・受け取る時は「渡します」「もらいました」と声をかける</span></button></li>
+    <li><button type="button"><i>2</i><span><b>動かす前に「動かします」</b>声が届いていない状態で機材を動かさない。重量物の進行方向に人がいたら止める</span></button></li>
+    <li><button type="button"><i>3</i><span><b>光らせる前に「光らせます」</b>高い所で作業している人（他セクションも）へ必ず声をかける。タイルを切り替える前も、声で知らせる</span></button></li>
+  </ol>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('st2-koe');if(!f||!f.querySelectorAll)return;
+  f.classList.add('fj-js');
+  var gs=[].slice.call(f.querySelectorAll('svg [data-k]')),
+      bs=[].slice.call(f.querySelectorAll('.fj-steps button')),cnt=f.querySelector('.fj-c'),play=f.querySelector('.fj-play'),
+      N=bs.length,s=1,tm=null,touched=false,
+      calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function set(n){s=n;
+    gs.forEach(function(g){var k=+g.getAttribute('data-k');g.classList.toggle('on',k<=n);g.classList.toggle('cur',k===n)});f.setAttribute('data-s',n);
+    bs.forEach(function(b,i){var k=i+1;b.classList.toggle('done',k<n);if(k===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+    cnt.textContent=n+' / '+N}
+  function stop(t){if(tm){clearInterval(tm);tm=null}play.textContent=t||'▶ 動きで見る'}
+  function run(){stop();set(1);play.textContent='■ 止める';
+    tm=setInterval(function(){if(s>=N){stop('▶ もう一度');return}set(s+1)},2200)}
+  play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
+  bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
+  set(1);
+  /* 図が小さく出る時(図の幅 330px 未満=スマホ縦)だけ .fo-n を付けて図の中の字を大きく(ほかの図と同じ 330px) */
+  var sv=f.querySelector('svg'),fit=function(){var w=sv.getBoundingClientRect().width;if(w)f.classList.toggle('fo-n',w<330)};
+  fit();
+  if('ResizeObserver' in window)new ResizeObserver(fit).observe(sv);else window.addEventListener('resize',fit);
+  if(!calm&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();if(!touched)run()}})},{threshold:.45});
+    io.observe(f.querySelector('svg'));
+  }
+})();
+</script>
     <details class="more"><summary>くわしく<span>チェック 7</span></summary>
     <ul class="chk">
       <li><input type="checkbox" id="s2a"><label for="s2a">バイトさんには「何を・何台・どこへ」まで言う（例：このカーゴ3台、LED溜め場の下手側まで）</label></li>
