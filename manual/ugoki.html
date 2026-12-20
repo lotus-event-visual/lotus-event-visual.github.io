@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.kref{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 2px}.kref span{flex-basis:100%;font-size:12px;font-weight:700;color:#b26b00}.kref a{display:inline-block;text-decoration:none;font-size:13px;font-weight:700;border:1px solid #e0c48a;background:#fff8e8;color:#5a3d00;border-radius:999px;padding:8px 12px;line-height:1.4}</style></head><body>
+<!doctype html><html lang="ja"><head><meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.kref{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 2px}.kref span{flex-basis:100%;font-size:12px;font-weight:700;color:#b26b00}.kref a{display:inline-block;text-decoration:none;font-size:13px;font-weight:700;border:1px solid #e0c48a;background:#fff8e8;color:#5a3d00;border-radius:999px;padding:8px 12px;line-height:1.4}</style></head><body>
 <title>動きのマニュアル|LOTUS スタッフ向けマニュアル</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -276,6 +276,8 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 @media (prefers-reduced-motion:reduce){.fj *{transition:none!important;animation:none!important}}
 /* 図が小さく出る時(図の幅 330px 未満=スマホ縦・2 列の幅)だけ図の中の字を大きく(JS が #fj-jiritsu に .fj-n を付ける。12/14 13 時の回)。大きく出る時は前と同じ */
 #fj-jiritsu.fj-n .tx{font-size:15px}#fj-jiritsu.fj-n .tx.s{font-size:14.3px}#fj-jiritsu.fj-n .ngt{font-size:14.3px}
+/* 12/20 22 時の回:図の段の文を、文節の切れ目で折り返す(Chrome・Android。iPhone の Safari は今までどおり=未対応の値は無視される)。html の lang="ja" が要る=ugoki_fix.py 60) */
+.fj-steps button{word-break:auto-phrase}
 
 .fs{margin:12px 0 6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .fs-h{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -1529,7 +1531,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   </div>
   <ul class="ft-n">
     <li><b>どちらでやるかは、始める前に責任者に確かめる。</b>展示会でも、途中で点ける現場はある。</li>
-    <li>点ける前に「点けます」と声をかけるのは、どちらも同じ。</li>
+    <li>光らせる前に「光らせます」と声をかけるのは、どちらも同じ。</li>
     <li>展示会では、電源・システムまわりから先に仕込もうとするより、<b>脚立のそばで物を持ってくる・渡す補助</b>に回ってくれたほうが助かった、という声がある。渡す時は上の人に声をかけてから。脚立の真下には入らない。何を手伝うか迷ったら責任者に聞く。</li>
   </ul>
 </figure>
@@ -1640,7 +1642,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <g data-k="6"><rect class="t" style="--i:0" x="41" y="80" width="38" height="38" rx="2"/><rect class="t" style="--i:1" x="81" y="80" width="38" height="38" rx="2"/><rect class="t" style="--i:2" x="121" y="80" width="38" height="38" rx="2"/><rect class="t" style="--i:3" x="161" y="80" width="38" height="38" rx="2"/><rect class="t" style="--i:4" x="201" y="80" width="38" height="38" rx="2"/><rect class="t" style="--i:5" x="241" y="80" width="38" height="38" rx="2"/></g>
     <g data-k="7"><g class="fjm"><g class="lit"><rect x="41" y="164" width="38" height="38" rx="2"/><rect x="81" y="164" width="38" height="38" rx="2"/><rect x="121" y="164" width="38" height="38" rx="2"/><rect x="161" y="164" width="38" height="38" rx="2"/><rect x="201" y="164" width="38" height="38" rx="2"/><rect x="241" y="164" width="38" height="38" rx="2"/><rect x="41" y="122" width="38" height="38" rx="2"/><rect x="81" y="122" width="38" height="38" rx="2"/><rect x="121" y="122" width="38" height="38" rx="2"/><rect x="201" y="122" width="38" height="38" rx="2"/><rect x="241" y="122" width="38" height="38" rx="2"/><rect x="41" y="80" width="38" height="38" rx="2"/><rect x="81" y="80" width="38" height="38" rx="2"/><rect x="121" y="80" width="38" height="38" rx="2"/><rect x="161" y="80" width="38" height="38" rx="2"/><rect x="201" y="80" width="38" height="38" rx="2"/><rect x="241" y="80" width="38" height="38" rx="2"/></g>
       <rect class="ng" x="162" y="123" width="36" height="36" rx="2"/><rect class="ngp" x="166" y="133" width="28" height="16" rx="3"/><text class="ngt" x="180" y="145.5">NG</text>
-      <path class="bb" d="M44 30 H150 a12 12 0 0 1 12 12 v4 a12 12 0 0 1 -12 12 H74 L62 70 L62 58 H44 a12 12 0 0 1 -12 -12 v-4 a12 12 0 0 1 12 -12 Z"/><text class="tx" x="97" y="49">点けます！</text></g></g>
+      <path class="bb" d="M44 30 H150 a12 12 0 0 1 12 12 v4 a12 12 0 0 1 -12 12 H74 L62 70 L62 58 H44 a12 12 0 0 1 -12 -12 v-4 a12 12 0 0 1 12 -12 Z"/><text class="tx" x="97" y="49">光らせます！</text></g></g>
   </svg>
   <ol class="fj-steps">
     <li><button type="button"><i>1</i><span><b>土台の単管が水平か見る</b>合わせ方は責任者が決める</span></button></li>
@@ -1649,7 +1651,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <li><button type="button"><i>4</i><span><b>2段目を組んだら固定して、水平を見る</b>止め方は責任者が決めた方法で。ゆがみを見てから先へ</span></button></li>
     <li><button type="button"><i>5</i><span><b>重りを置いてから、上の段へ</b>いつ・どこに・いくつ置くかは責任者が決めた通りに</span></button></li>
     <li><button type="button"><i>6</i><span><b>3段目まで組む</b>1段ごとに水平と通りを見ながら</span></button></li>
-    <li><button type="button"><i>7</i><span><b>3段組んだら「点けます」と声をかけて点灯</b>大きい画面は全部組むまで待たない（展示会の小さい画面は責任者に確かめる）。高い所の人（他セクションも）には必ず。NGタイルは専用ケースへ分け、正常品に戻さない</span></button></li>
+    <li><button type="button"><i>7</i><span><b>3段組んだら「光らせます」と声をかけて点灯</b>大きい画面は全部組むまで待たない（展示会の小さい画面は責任者に確かめる）。高い所の人（他セクションも）には必ず。NGタイルは専用ケースへ分け、正常品に戻さない</span></button></li>
   </ol>
   </div>
   <p class="fj-safe"><b>SAFETY</b>止める所、重りの数・置き場所・置く順番は、現場ごとに責任者が決めた通りに。後ろの支えは、付ける所と付け方を責任者に確かめる。</p>
