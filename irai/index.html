@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>LOTUS 事務局へ LINE で送る</title>
+<!-- スタッフ空き状況のページ(取引先向け)で「LINE で事務局に送る」を押した人が通るページ。
+     社内へメールの知らせを出してから、LINE(送り先を選ぶ画面)を開く。本人 2026-12-21 10:0x「足してよい」。フライデー(経営計画マニュアルのチャット)が置いた。 -->
+<style>
+:root{--paper:#f4f5f1;--card:#fff;--ink:#18211d;--mut:#5d6964;--line:#d8ddd6;--brand:#0f5b46}
+@media (prefers-color-scheme:dark){:root{--paper:#121715;--card:#1a211e;--ink:#e9eeea;--mut:#9fada6;--line:#2e3833;--brand:#6fd0ab}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;line-height:1.7;font-size:16px}
+main{max-width:520px;margin:0 auto;padding:28px 18px 44px}
+.co{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--brand);margin:0 0 6px}
+h1{font-size:22px;line-height:1.35;margin:0 0 10px}
+p{margin:0 0 14px}
+.b{display:block;text-align:center;background:var(--brand);color:var(--card);font-weight:700;font-size:18px;padding:16px;border-radius:12px;text-decoration:none}
+.b:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 14px;font:inherit;font-size:14.5px}
+.s{color:var(--mut);font-size:13.5px;margin-bottom:6px}
+a{color:var(--brand)}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+  <p class="co">LOTUS VISUAL</p>
+  <div id="ok" hidden>
+    <h1 id="h">LINE を開いています</h1>
+    <p>開かない時は、下のボタンを押してください。送り先に「LOTUS事務局」を選んで、そのまま送ってください。</p>
+    <p><a class="b" id="go" rel="noopener">LINE を開く</a></p>
+    <p class="s">送る文</p>
+    <pre id="tx"></pre>
+    <p class="s">LINE が開かない時は、上の文をコピーして LINE に貼り付けてください。</p>
+  </div>
+  <div id="ng" hidden>
+    <h1>ページからやり直してください</h1>
+    <p>うまく受け取れませんでした。<a id="back" href="https://claude.ai/artifact/MyMPYriNRKDKusx3ibmXVn">スタッフ空き状況のページ</a>にもどって、もう一度お試しください。</p>
+  </div>
+  <noscript><p>このページは JavaScript を使います。スタッフ空き状況のページの「文をコピー」で、LINE に貼り付けてください。</p></noscript>
+</main>
+<script>
+(function(){
+  // 社内へメールの知らせを出す受け口(Google Apps Script・lotus@)。Google に入っていない形で呼ぶ(credentials:'omit')
+  var GAS='https://script.google.com/macros/s/AKfycbwve0OTQrmDzXNaCOfHhCJld0h8FPHIwBsMlJl9tIJGNGwBMJYsOWDZvr3gtjLXBW5M/exec';
+  var t='';
+  try{t=decodeURIComponent((location.hash||'').slice(1))}catch(e){}
+  if(!t){try{t=new URLSearchParams(location.search).get('t')||''}catch(e){}}
+  t=String(t).replace(/\r/g,'').slice(0,3000);
+  // スタッフ空き状況のページが作る文の形だけを通す
+  var ok=t.indexOf('LOTUS事務局 御中')===0&&t.indexOf('【希望の日とスタッフ】')>0;
+  if(!ok){document.getElementById('ng').hidden=false;return}
+  var line='https://line.me/R/share?text='+encodeURIComponent(t);
+  var go=document.getElementById('go');
+  go.href=line;document.getElementById('tx').textContent=t;document.getElementById('ok').hidden=false;
+  var moved=false;
+  function open(){if(moved)return;moved=true;document.getElementById('h').textContent='LINE で送ってください';location.href=line}
+  go.addEventListener('click',function(){moved=true;document.getElementById('h').textContent='LINE で送ってください'});
+  var ping;
+  try{ping=fetch(GAS+'?m=1&t='+encodeURIComponent(t),{credentials:'omit',cache:'no-store',keepalive:true}).catch(function(){})}catch(e){ping=Promise.resolve()}
+  // 知らせを出し終えたら LINE へ。受け口が遅い時も、4 秒で LINE へ進む
+  Promise.race([ping,new Promise(function(r){setTimeout(r,4000)})]).then(open);
+  // もどるボタンでこのページに帰ってきた時は、自動では開き直さない
+  addEventListener('pageshow',function(e){if(e.persisted){moved=true;document.getElementById('h').textContent='LINE で送ってください'}});
+})();
+</script>
+</body>
+</html>
