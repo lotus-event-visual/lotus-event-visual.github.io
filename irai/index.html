@@ -55,7 +55,7 @@ a{color:var(--brand)}
   if(!t){try{t=new URLSearchParams(location.search).get('t')||''}catch(e){}}
   t=String(t).replace(/\r/g,'').slice(0,3000);
   // スタッフ空き状況のページが作る文の形だけを通す
-  var ok=t.indexOf('LOTUS事務局 御中')===0&&t.indexOf('【希望の日とスタッフ】')>0;
+  var ok=t.indexOf('LOTUS事務局 御中')===0&&t.indexOf('【希望の日とスタッフ】')>0&&/^・20\d\d\/\d{1,2}\/\d{1,2}\(/m.test(t);
   if(!ok){document.getElementById('ng').hidden=false;return}
   var line='https://line.me/R/share?text='+encodeURIComponent(t);
   var go=document.getElementById('go');
@@ -79,10 +79,18 @@ a{color:var(--brand)}
   }
   function open(){if(moved)return;moved=true;document.getElementById('h').textContent='LINE で送ってください';location.href=line}
   go.addEventListener('click',function(){moved=true;document.getElementById('h').textContent='LINE で送ってください'});
-  var ping;
-  try{ping=fetch(GAS+'?m=1&t='+encodeURIComponent(t),{credentials:'omit',cache:'no-store',keepalive:true}).catch(function(){})}catch(e){ping=Promise.resolve()}
+  // 社内への知らせ(文を POST で渡す。URL には入れない)。同じ文をこのタブで出し直さない
+  var key='irai:'+t.length+':'+t.slice(-24),sent=false;
+  try{sent=sessionStorage.getItem(key)==='1'}catch(e){}
+  function send(){
+    if(sent)return Promise.resolve();
+    try{sessionStorage.setItem(key,'1')}catch(e){}
+    try{return fetch(GAS,{method:'POST',body:t,headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'omit',cache:'no-store',keepalive:true}).catch(function(){})}catch(e){return Promise.resolve()}
+  }
   // 知らせを出し終えたら LINE へ。受け口が遅い時も、4 秒で LINE へ進む
-  Promise.race([ping,new Promise(function(r){setTimeout(r,4000)})]).then(open);
+  function run(){Promise.race([send(),new Promise(function(r){setTimeout(r,4000)})]).then(open)}
+  // 先読み(まだ見ていない時)では動かさない
+  if(document.prerendering){document.addEventListener('prerenderingchange',run,{once:true})}else run();
   // もどるボタンでこのページに帰ってきた時は、自動では開き直さない
   addEventListener('pageshow',function(e){if(e.persisted){moved=true;document.getElementById('h').textContent='LINE で送ってください'}});
 })();
