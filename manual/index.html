@@ -638,8 +638,8 @@ LK.tree($('#stage'),show);
      ['動かしたら、置場と時刻を流す','物は決まった場所へ戻す。置き場所を聞かれて答えられるように','ugoki.html#wt1',[['ugoki.html#wt1-nagasu','動かしたら流す']]],
      ['NGを見つけたら、すぐ分ける','すぐ責任者へ言う。正常品と混ぜない。赤字で書いて写真を添える','kata.html#t-kowashita',[['ugoki.html#wt3-ng','戻ってきたNGの流れ']]],
      ['引き継ぐ時の言い方','終わったこと・残り・NG・置き場所で伝える','kata.html#t-souko',[['ugoki.html#wt1-hikitsugi','引き継ぎは4つ']]],
-     ['困ったら抱え込まない','倉庫の責任者へ。「できません」で終わらせない','ugoki.html#wt5'],
-     ['クレームになりやすい事を知っておく','注意されたら言い返さず、すぐ直す。LINEは短くてもいいが、他人事に聞こえる書き方にしない','ugoki.html#claim']]},
+     ['困ったら抱え込まない','倉庫の責任者へ。「できません」で終わらせない','ugoki.html#wt5',[['ugoki.html#wt5-soudan','相談は4つ']]],
+     ['クレームになりやすい事を知っておく','注意されたら言い返さず、すぐ直す。LINEは短くてもいいが、他人事に聞こえる書き方にしない','ugoki.html#claim',[['ugoki.html#claim-kaesu','言い返さない']]]]},
     {n:'1か月',a:'照合して出す・積み図どおりに積む',i:[
      ['運ぶ・置く・しまう','言われた物を迷わず出して、決まった場所へ戻す(ステップ1)','gijutsu.html#dan-1'],
      ['ピックリストで照合して詰める','現場で出す順に詰める。要る時は仮組みして映るか確かめる','ugoki.html#wt4',[['ugoki.html#wt4-jb','現場準備の流れ']]],
@@ -717,7 +717,7 @@ LK.tree($('#stage'),show);
     document.getElementById('jb-n').innerHTML=S.d+'<small> / '+S.t+'</small>';
     document.getElementById('jb-nx').textContent=S.nx?'次にやること:'+R[r][S.nx.s].i[S.nx.j][0]:'ぜんぶできた。次は後輩に教える番';
     /* 役の図の一覧(動きの staff-zu・ware-zu・chief-zu)への 1 行(12/17 10 時の回)。枚数は extra/mk_zulist.py の一覧と同じ */
-    var zu={staff:15,ware:7,chief:9}[r],za=document.getElementById('jb-zu');za.href='ugoki.html#'+r+'-zu';za.style.setProperty('--c',c);var z2=document.getElementById('jb-zu2');z2.hidden=r==='chief';z2.style.setProperty('--c',c);document.getElementById('jb-zun').textContent='動きの図'+zu+'枚を、絵で選ぶ';
+    var zu={staff:15,ware:8,chief:9}[r],za=document.getElementById('jb-zu');za.href='ugoki.html#'+r+'-zu';za.style.setProperty('--c',c);var z2=document.getElementById('jb-zu2');z2.hidden=r==='chief';z2.style.setProperty('--c',c);document.getElementById('jb-zun').textContent='動きの図'+zu+'枚を、絵で選ぶ';
     box.style.setProperty('--c',c);
     box.innerHTML=R[r].map(function(s,si){
       return '<div class="jbs'+(S.nx&&S.nx.s===si?' now':'')+'" style="--c:'+c+'"><div class="jbh"><span class="jbno led">'+(si+1)+'</span><span><b>'+E(s.n)+'</b><span class="jba">'+E(s.a)+'</span></span><span class="jbc led">'+S.st[si][0]+' / '+S.st[si][1]+'</span></div><ol class="jbl">'+
