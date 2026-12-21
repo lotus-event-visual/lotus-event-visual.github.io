@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>LOTUS 事務局へ LINE で送る</title>
+<title>LOTUS へ LINE で送る</title>
 <!-- スタッフ空き状況のページ(取引先向け)で「LINE で事務局に送る」を押した人が通るページ。
-     社内へメールの知らせを出してから、LINE(送り先を選ぶ画面)を開く。本人 2026-12-21 10:0x「足してよい」。フライデー(経営計画マニュアルのチャット)が置いた。 -->
+     社内へメールの知らせを出してから、LINE(送り先を選ぶ画面)を開く。本人 2026-12-21 10:0x「足してよい」。フライデー(経営計画マニュアルのチャット)が置いた。
+     10:1x 送り先の案内を「LOTUS事務局」→「いつもやり取りしている LOTUS の担当者」に(本人 10:09「事務局のLINEに送れないよ」)。 -->
 <style>
 :root{--paper:#f4f5f1;--card:#fff;--ink:#18211d;--mut:#5d6964;--line:#d8ddd6;--brand:#0f5b46}
 @media (prefers-color-scheme:dark){:root{--paper:#121715;--card:#1a211e;--ink:#e9eeea;--mut:#9fada6;--line:#2e3833;--brand:#6fd0ab}}
@@ -33,7 +34,7 @@ a{color:var(--brand)}
   <p class="co">LOTUS VISUAL</p>
   <div id="ok" hidden>
     <h1 id="h">LINE を開いています</h1>
-    <p id="lead">開かない時は、下のボタンを押してください。送り先に「LOTUS事務局」を選んで、そのまま送ってください。</p>
+    <p id="lead">開かない時は、下のボタンを押してください。送り先に、いつもやり取りしている LOTUS の担当者を選んで、そのまま送ってください。</p>
     <p id="gop"><a class="b" id="go" rel="noopener">LINE を開く</a></p>
     <p class="s">送る文</p>
     <pre id="tx"></pre>
@@ -55,7 +56,7 @@ a{color:var(--brand)}
   if(!t){try{t=new URLSearchParams(location.search).get('t')||''}catch(e){}}
   t=String(t).replace(/\r/g,'').slice(0,3000);
   // スタッフ空き状況のページが作る文の形だけを通す
-  var ok=t.indexOf('LOTUS事務局 御中')===0&&t.indexOf('【希望の日とスタッフ】')>0&&/^・20\d\d\/\d{1,2}\/\d{1,2}\(/m.test(t);
+  var ok=(t.indexOf('LOTUS 御中')===0||t.indexOf('LOTUS事務局 御中')===0)&&t.indexOf('【希望の日とスタッフ】')>0&&/^・20\d\d\/\d{1,2}\/\d{1,2}\(/m.test(t);
   if(!ok){document.getElementById('ng').hidden=false;return}
   var line='https://line.me/R/share?text='+encodeURIComponent(t);
   var go=document.getElementById('go');
@@ -73,7 +74,7 @@ a{color:var(--brand)}
   if(!phone){
     moved=true;
     document.getElementById('h').textContent='LINE に貼り付けて送ってください';
-    document.getElementById('lead').textContent='パソコンでは LINE が自動で開きません。「文をコピー」を押して、LINE で「LOTUS事務局」に貼り付けて送ってください。';
+    document.getElementById('lead').textContent='パソコンでは LINE が自動で開きません。「文をコピー」を押して、いつもやり取りしている LOTUS の担当者との LINE に貼り付けて送ってください。';
     document.getElementById('gop').hidden=true;document.getElementById('foot').hidden=true;
     cp.className='b2 main';
   }
