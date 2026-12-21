@@ -648,7 +648,7 @@ LK.tree($('#stage'),show);
      ['NGの報告の型','機材番号・症状・試したこと・結果','tachimawari.html#g-souko']]},
     {n:'3か月',a:'メンテと、現場のトラブルを倉庫で再現',i:[
      ['メンテ・修理の補助','症状と範囲を書いて、次の担当へ渡す','ugoki.html#wt3',[['ugoki.html#wt3-ng','戻ってきたNGの流れ']]],
-     ['現場のトラブルを倉庫で再現する','再現できたら、直し方まで残す','gijutsu.html#trouble'],
+     ['現場のトラブルを倉庫で再現する','再現できたら、直し方まで残す','gijutsu.html#trouble',[['ugoki.html#wt3-saigen','倉庫で再現する']]],
      ['よく出るタイルを1枚ずつ','ロック・モジュール交換・ケース入れまで(ステップ4)','gijutsu.html#dan-4'],
      ['よく出る機材から、扱いを覚える','重さ・電源・つなぎ方を、機材ごとに','kizai.html']]}
    ],
@@ -717,7 +717,7 @@ LK.tree($('#stage'),show);
     document.getElementById('jb-n').innerHTML=S.d+'<small> / '+S.t+'</small>';
     document.getElementById('jb-nx').textContent=S.nx?'次にやること:'+R[r][S.nx.s].i[S.nx.j][0]:'ぜんぶできた。次は後輩に教える番';
     /* 役の図の一覧(動きの staff-zu・ware-zu・chief-zu)への 1 行(12/17 10 時の回)。枚数は extra/mk_zulist.py の一覧と同じ */
-    var zu={staff:15,ware:5,chief:9}[r],za=document.getElementById('jb-zu');za.href='ugoki.html#'+r+'-zu';za.style.setProperty('--c',c);var z2=document.getElementById('jb-zu2');z2.hidden=r==='chief';z2.style.setProperty('--c',c);document.getElementById('jb-zun').textContent='動きの図'+zu+'枚を、絵で選ぶ';
+    var zu={staff:15,ware:6,chief:9}[r],za=document.getElementById('jb-zu');za.href='ugoki.html#'+r+'-zu';za.style.setProperty('--c',c);var z2=document.getElementById('jb-zu2');z2.hidden=r==='chief';z2.style.setProperty('--c',c);document.getElementById('jb-zun').textContent='動きの図'+zu+'枚を、絵で選ぶ';
     box.style.setProperty('--c',c);
     box.innerHTML=R[r].map(function(s,si){
       return '<div class="jbs'+(S.nx&&S.nx.s===si?' now':'')+'" style="--c:'+c+'"><div class="jbh"><span class="jbno led">'+(si+1)+'</span><span><b>'+E(s.n)+'</b><span class="jba">'+E(s.a)+'</span></span><span class="jbc led">'+S.st[si][0]+' / '+S.st[si][1]+'</span></div><ol class="jbl">'+
