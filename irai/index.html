@@ -21,6 +21,9 @@ p{margin:0 0 14px}
 .b:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 pre{white-space:pre-wrap;word-break:break-word;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 14px;font:inherit;font-size:14.5px}
 .s{color:var(--mut);font-size:13.5px;margin-bottom:6px}
+.b2{font:inherit;font-weight:700;min-height:46px;padding:10px 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.b2.main{display:block;width:100%;background:var(--brand);border-color:var(--brand);color:var(--card);font-size:18px;padding:16px}
+.st{color:var(--brand);font-weight:700;font-size:14px;margin-left:8px}
 a{color:var(--brand)}
 [hidden]{display:none}
 </style>
@@ -30,11 +33,12 @@ a{color:var(--brand)}
   <p class="co">LOTUS VISUAL</p>
   <div id="ok" hidden>
     <h1 id="h">LINE を開いています</h1>
-    <p>開かない時は、下のボタンを押してください。送り先に「LOTUS事務局」を選んで、そのまま送ってください。</p>
-    <p><a class="b" id="go" rel="noopener">LINE を開く</a></p>
+    <p id="lead">開かない時は、下のボタンを押してください。送り先に「LOTUS事務局」を選んで、そのまま送ってください。</p>
+    <p id="gop"><a class="b" id="go" rel="noopener">LINE を開く</a></p>
     <p class="s">送る文</p>
     <pre id="tx"></pre>
-    <p class="s">LINE が開かない時は、上の文をコピーして LINE に貼り付けてください。</p>
+    <p><button type="button" class="b2" id="cp">文をコピー</button> <span class="st" id="st" role="status"></span></p>
+    <p class="s" id="foot">LINE が開かない時は、「文をコピー」を押して LINE に貼り付けてください。</p>
   </div>
   <div id="ng" hidden>
     <h1>ページからやり直してください</h1>
@@ -56,7 +60,23 @@ a{color:var(--brand)}
   var line='https://line.me/R/share?text='+encodeURIComponent(t);
   var go=document.getElementById('go');
   go.href=line;document.getElementById('tx').textContent=t;document.getElementById('ok').hidden=false;
+  var st=document.getElementById('st'),cp=document.getElementById('cp');
+  cp.addEventListener('click',function(){
+    function okc(){st.textContent='コピーしました'}
+    function ngc(){st.textContent='コピーできませんでした。上の文を選んでコピーしてください'}
+    try{navigator.clipboard.writeText(t).then(okc,ngc)}catch(e){ngc()}
+  });
+  // スマホは LINE のアプリが開く。パソコンは line.me が LINE のアプリを開けないので、コピーして貼り付けてもらう
+  var ua=navigator.userAgent||'';
+  var phone=/Android|iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
   var moved=false;
+  if(!phone){
+    moved=true;
+    document.getElementById('h').textContent='LINE に貼り付けて送ってください';
+    document.getElementById('lead').textContent='パソコンでは LINE が自動で開きません。「文をコピー」を押して、LINE で「LOTUS事務局」に貼り付けて送ってください。';
+    document.getElementById('gop').hidden=true;document.getElementById('foot').hidden=true;
+    cp.className='b2 main';
+  }
   function open(){if(moved)return;moved=true;document.getElementById('h').textContent='LINE で送ってください';location.href=line}
   go.addEventListener('click',function(){moved=true;document.getElementById('h').textContent='LINE で送ってください'});
   var ping;
