@@ -645,11 +645,11 @@ LK.tree($('#stage'),show);
      ['ピックリストで照合して詰める','現場で出す順に詰める。要る時は仮組みして映るか確かめる','ugoki.html#wt4',[['ugoki.html#wt4-jb','現場準備の流れ']]],
      ['積み図を頭に入れてから積む','ゲートは必ず声を出してから動かす','ugoki.html#wt2',[['ugoki.html#wt2-tsumi','積み込みの順番'],['ugoki.html#st2-met','積み降ろしのヘルメット']]],
      ['積み込みが終わったら送る','車の番号・積み図どおりか・忘れ物なし。探しそうな物の場所まで','kata.html#t-tsumikomi',[['ugoki.html#wt2-houkoku','積み込みの報告は4つ']]],
-     ['NGの報告の型','機材番号・症状・試したこと・結果','tachimawari.html#g-souko']]},
+     ['NGの報告の型','機材番号・症状・試したこと・結果','tachimawari.html#g-souko',[['ugoki.html#wt3-houkoku','NGの報告は4つ']]]]},
     {n:'3か月',a:'メンテと、現場のトラブルを倉庫で再現',i:[
      ['メンテ・修理の補助','症状と範囲を書いて、次の担当へ渡す','ugoki.html#wt3',[['ugoki.html#wt3-ng','戻ってきたNGの流れ']]],
      ['現場のトラブルを倉庫で再現する','再現できたら、直し方まで残す','gijutsu.html#trouble',[['ugoki.html#wt3-saigen','倉庫で再現する']]],
-     ['よく出るタイルを1枚ずつ','ロック・モジュール交換・ケース入れまで(ステップ4)','gijutsu.html#dan-4'],
+     ['よく出るタイルを1枚ずつ','ロック・モジュール交換・ケース入れまで(ステップ4)','gijutsu.html#dan-4',[['ugoki.html#ph-p09','タイルのロック','写真'],['ugoki.html#ph-p02','ケース入れ','写真']]],
      ['よく出る機材から、扱いを覚える','重さ・電源・つなぎ方を、機材ごとに','kizai.html']]}
    ],
    chief:[
@@ -658,7 +658,7 @@ LK.tree($('#stage'),show);
      ['現場情報をそろえる','作業範囲、会場のルールと入り方','ugoki.html#ct1',[['ugoki.html#ct1-junbi','当日までの準備の流れ']]],
      ['図面で、施工順とケーブルルートを伝える','数量のためではなく、人に順番を伝えるために描く','ugoki.html#ct2',[['ugoki.html#ct7-route','ルートの決め方']]],
      ['何人要るかを出し、一人ずつに仕事を渡す','担当・持ち場・終わったら次、まで渡す','ugoki.html#ct6',[['ugoki.html#ct6-wata','一人ずつに渡す3つ']]],
-     ['前日の最終確認','安全の条件が分からなければ、止めて相談する','ugoki.html#ct5'],
+     ['前日の最終確認','安全の条件が分からなければ、止めて相談する','ugoki.html#ct5',[['ugoki.html#ct1-junbi','準備の流れの5番']]],
      ['当日、チーフが現場でやること','打ち合わせにはLOTUSの案を持って行く。変更は、始める前に、作業に入る全員へ。撤去の始めの指示は、合図を確かめてから','ugoki.html#ct10',[['ugoki.html#ct10-hi','当日のチーフの動き']]]]},
     {n:'次に',a:'先方とのやり取りと、会社への報告',i:[
      ['先に段取りを合わせる相手','舞監・鳶・他セクション・電源と、順番と取り合いを先に合わせる','ugoki.html#ct8',[['ugoki.html#ct8-aite','先に話をつける相手']]],
@@ -717,7 +717,7 @@ LK.tree($('#stage'),show);
     document.getElementById('jb-n').innerHTML=S.d+'<small> / '+S.t+'</small>';
     document.getElementById('jb-nx').textContent=S.nx?'次にやること:'+R[r][S.nx.s].i[S.nx.j][0]:'ぜんぶできた。次は後輩に教える番';
     /* 役の図の一覧(動きの staff-zu・ware-zu・chief-zu)への 1 行(12/17 10 時の回)。枚数は extra/mk_zulist.py の一覧と同じ */
-    var zu={staff:15,ware:9,chief:9}[r],za=document.getElementById('jb-zu');za.href='ugoki.html#'+r+'-zu';za.style.setProperty('--c',c);var z2=document.getElementById('jb-zu2');z2.hidden=r==='chief';z2.style.setProperty('--c',c);document.getElementById('jb-zun').textContent='動きの図'+zu+'枚を、絵で選ぶ';
+    var zu={staff:15,ware:10,chief:9}[r],za=document.getElementById('jb-zu');za.href='ugoki.html#'+r+'-zu';za.style.setProperty('--c',c);var z2=document.getElementById('jb-zu2');z2.hidden=r==='chief';z2.style.setProperty('--c',c);document.getElementById('jb-zun').textContent='動きの図'+zu+'枚を、絵で選ぶ';
     box.style.setProperty('--c',c);
     box.innerHTML=R[r].map(function(s,si){
       return '<div class="jbs'+(S.nx&&S.nx.s===si?' now':'')+'" style="--c:'+c+'"><div class="jbh"><span class="jbno led">'+(si+1)+'</span><span><b>'+E(s.n)+'</b><span class="jba">'+E(s.a)+'</span></span><span class="jbc led">'+S.st[si][0]+' / '+S.st[si][1]+'</span></div><ol class="jbl">'+
