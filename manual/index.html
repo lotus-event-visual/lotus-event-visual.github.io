@@ -664,7 +664,7 @@ LK.tree($('#stage'),show);
      ['先に段取りを合わせる相手','舞監・鳶・他セクション・電源と、順番と取り合いを先に合わせる','ugoki.html#ct8',[['ugoki.html#ct8-aite','先に話をつける相手']]],
      ['映像会社が上にいる時','主催・制作と直接決めず、まず映像会社の担当を通す','ugoki.html#ct9',[['ugoki.html#ct9-toosu','映像会社を通す']]],
      ['先方に聞かれた時','推測で答えない。確かめて、必ず戻って答える','kata.html#t-kikareta'],
-     ['会社へは、現場の状態で送る','いまどうか・予定どおり終わるか・何が要るか','tachimawari.html#g-owari'],
+     ['会社へは、現場の状態で送る','いまどうか・予定どおり終わるか・何が要るか','tachimawari.html#g-owari',[['ugoki.html#ct10-houkoku','会社への報告は4つ']]],
      ['その場で決めてはいけないこと','人員・機材・時間・作業範囲・安全の範囲などは、会社に確かめてから','ugoki.html#st10',[['ugoki.html#st10-sokutou','その場で決めないこと']]]]},
     {n:'その先',a:'止めるかの判断と、人を育てる',i:[
      ['止めるか続けるかを決めて、切り分ける','止めるか続けるかは責任者と決める。物理から見て、交換は最後','gijutsu.html#kiriwake'],
@@ -717,7 +717,7 @@ LK.tree($('#stage'),show);
     document.getElementById('jb-n').innerHTML=S.d+'<small> / '+S.t+'</small>';
     document.getElementById('jb-nx').textContent=S.nx?'次にやること:'+R[r][S.nx.s].i[S.nx.j][0]:'ぜんぶできた。次は後輩に教える番';
     /* 役の図の一覧(動きの staff-zu・ware-zu・chief-zu)への 1 行(12/17 10 時の回)。枚数は extra/mk_zulist.py の一覧と同じ */
-    var zu={staff:15,ware:10,chief:9}[r],za=document.getElementById('jb-zu');za.href='ugoki.html#'+r+'-zu';za.style.setProperty('--c',c);var z2=document.getElementById('jb-zu2');z2.hidden=r==='chief';z2.style.setProperty('--c',c);document.getElementById('jb-zun').textContent='動きの図'+zu+'枚を、絵で選ぶ';
+    var zu={staff:15,ware:10,chief:10}[r],za=document.getElementById('jb-zu');za.href='ugoki.html#'+r+'-zu';za.style.setProperty('--c',c);var z2=document.getElementById('jb-zu2');z2.hidden=r==='chief';z2.style.setProperty('--c',c);document.getElementById('jb-zun').textContent='動きの図'+zu+'枚を、絵で選ぶ';
     box.style.setProperty('--c',c);
     box.innerHTML=R[r].map(function(s,si){
       return '<div class="jbs'+(S.nx&&S.nx.s===si?' now':'')+'" style="--c:'+c+'"><div class="jbh"><span class="jbno led">'+(si+1)+'</span><span><b>'+E(s.n)+'</b><span class="jba">'+E(s.a)+'</span></span><span class="jbc led">'+S.st[si][0]+' / '+S.st[si][1]+'</span></div><ol class="jbl">'+
