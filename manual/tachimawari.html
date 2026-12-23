@@ -332,6 +332,37 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 #first-henji .fk-x{font-style:normal;word-break:keep-all;overflow-wrap:anywhere;min-width:0}#first-henji .nw{font-style:normal;white-space:nowrap}
 #first-henji .fk-me{word-break:keep-all;overflow-wrap:anywhere}
 
+/* 遅れる前に組み替える の図(12/23 10 時の回。部品と色は .fk・.fk-bar と同じ) */
+#pr-kumikae .fk-km{display:grid;gap:10px;max-width:560px}
+#pr-kumikae .fk-km-r{display:grid;gap:2px;min-width:0}
+#pr-kumikae .fk-km-l{margin:0 0 2px;font-size:13.5px;font-weight:900;color:var(--text);display:flex;gap:7px;align-items:baseline;line-height:1.45}
+#pr-kumikae .fk-km-l>span:last-child{word-break:keep-all;overflow-wrap:anywhere;min-width:0}
+#pr-kumikae .mk{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--ready);color:var(--ready);display:inline-grid;place-items:center;font-size:12px;line-height:1;align-self:center}
+#pr-kumikae .ng .mk{border-color:var(--on);color:var(--on)}
+#pr-kumikae .fk-km-w{position:relative;height:17px}
+#pr-kumikae .fk-km-p{position:absolute;top:0;font-size:11.5px;font-weight:700;color:var(--amber);white-space:nowrap;transform:translateX(-5px);line-height:1.4}
+#pr-kumikae .fk-km-p::before{content:"▼";font-size:9px;margin-right:2px}
+#pr-kumikae .fk-km-b{position:relative;display:flex;height:38px;border-radius:9px;border:1px solid var(--rule);background:linear-gradient(90deg,transparent 82%,color-mix(in srgb,var(--cyan) 16%,transparent) 82%)}
+#pr-kumikae .fk-km-b span{flex:none;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:900;color:var(--ink);line-height:1.15;text-align:center;padding:0 2px;word-break:keep-all;overflow-wrap:anywhere;min-width:0}
+#pr-kumikae .fk-km-b span:first-child{border-radius:8px 0 0 8px}
+#pr-kumikae .s1,#pr-kumikae .s3{background:var(--ready)}#pr-kumikae .s2{background:var(--vio)}#pr-kumikae .s4{background:var(--amber)}
+#pr-kumikae .s5{background:var(--on);color:#fff}
+#pr-kumikae .fk-km-b .s3,#pr-kumikae .fk-km-b .s2{border-left:2px solid var(--ink)}#pr-kumikae .fk-km-b .s4,#pr-kumikae .fk-km-b .s5{border-left:2px solid var(--ink)}
+#pr-kumikae .ln{position:absolute;left:82%;top:-6px;bottom:-6px;border-left:2px dashed var(--text)}
+#pr-kumikae .fk-km-x{margin:2px 0 0;font-size:12.5px;font-weight:900;text-align:right;color:var(--ready);line-height:1.4}
+#pr-kumikae .ng .fk-km-x{color:var(--on)}
+#pr-kumikae .fk-tg li{word-break:keep-all;overflow-wrap:anywhere;padding:6px 4px;font-size:12.5px;line-height:1.45;display:flex;flex-direction:column;justify-content:center}
+#pr-kumikae.go .fk-km-b span{animation:fkin .5s ease-out both}
+#pr-kumikae.go .fk-km-b span:nth-child(2){animation-delay:.5s}#pr-kumikae.go .fk-km-b span:nth-child(3){animation-delay:1s}
+@media(prefers-reduced-motion:reduce){#pr-kumikae.go .fk-km-b span{animation:none}}
+@media(max-width:360px){#pr-kumikae .fk-km-b span{font-size:10.5px}#pr-kumikae .fk-tg{grid-template-columns:1fr;max-width:none;gap:5px}#pr-kumikae .fk-tg li{display:flex;flex-direction:row;justify-content:flex-start;gap:8px;align-items:baseline;text-align:left;padding:6px 10px;border-top:1px solid var(--rule);border-left:3px solid var(--c);font-size:13px}#pr-kumikae .fk-tg i{display:inline;flex:none}}
+#pr-kumikae .fk-km-b .s5{justify-content:flex-start;padding-left:8px}
+#pr-kumikae .fk-km-lg{margin:0;font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+#pr-kumikae .fk-km-lg i{display:inline-block;width:0;height:18px;margin-left:6px;border-left:2px dashed var(--text)}
+#pr-kumikae .fk-km-h{margin:2px 0 0;font-size:13px;font-weight:900;color:var(--amber)}
+#pr-kumikae .fk-km-n{margin:0;font-size:13px;color:var(--text);line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+#pr-kumikae .fk-km-n b{font-weight:900;border:0;padding:0;background:none;color:var(--amber)}
+
 /* 上の帯(型・立ち回り・技術・決まりの 4 ページ):スマホで、時計だけの段をなくして 1 段に/目次 7 つを全部見せる(前は 3 つだけ見えて、今いるページの札も画面の外だった)。長い名前は短くし、読み上げは元の名前のまま */
 .nav i.w,.brand i.w{font-style:normal}
 @media(max-width:719px){
@@ -648,10 +679,28 @@ $('#bg').innerHTML=(D.beginner||[]).map(function(x,i){return '<div class="box '+
 var KG='<div class="fk" id="pr-koekake"><p class="fk-h">図で見る｜声掛けは一つずつ</p>'+
 '<ol class="fk-tg n3"><li class="k1"><i>1</i><span>良かった行動を<wbr>具体的に伝える</span></li><li class="k2"><i>2</i><span>困りごとを<wbr>一つ聞く</span></li><li class="k3"><i>3</i><span>次にやることを<wbr>一つだけ決める</span></li></ol>'+
 '<p class="fk-ng"><span>×</span><em>課題を一度に積みすぎる</em></p></div>';
-$('#pr').innerHTML=(D.principles||[]).map(function(x,i){return '<div class="box '+cs[i%5]+'"><h3>'+E(x.title)+'</h3><p>'+E(x.body)+'</p>'+(x.title==='声掛けは一つずつ'?KG:'')+'</div>'}).join('');
-(function(){var f=document.getElementById('pr-koekake');if(!f)return;
+/* 遅れる前に組み替える の図(12/23 10 時の回。文は決まりの文・動き ct6 の 3 と 6・型「作業が終わらなそう」だけ) */
+var KM='<div class="fk" id="pr-kumikae"><p class="fk-h">図で見る｜遅れる前に組み替える</p>'+
+'<p class="fk-km-lg"><i aria-hidden="true"></i>＝次のセクションの開始</p>'+
+'<div class="fk-km" role="img" aria-label="2つの進み方の比べ。遅れそうな段階で人と順番を変えると、予定どおり終わって次のセクションを止めない。遅れが分かってから動くと、組み替えが次のセクションの開始に食い込んで、次のセクションを止める。">'+
+'<div class="fk-km-r ok"><p class="fk-km-l"><span class="mk">○</span><span>遅れそうな段階で、<wbr>人と順番を変える</span></p>'+
+'<div class="fk-km-w"><span class="fk-km-p" style="left:32%">押しそう</span></div>'+
+'<div class="fk-km-b"><span class="s1" style="width:32%">作業</span><span class="s2" style="width:22%">組み替え</span><span class="s3" style="width:28%">予定どおり</span><i class="ln"></i></div>'+
+'<p class="fk-km-x">次のセクションを止めない</p></div>'+
+'<div class="fk-km-r ng"><p class="fk-km-l"><span class="mk">×</span><span>遅れが分かってから<wbr>動く</span></p>'+
+'<div class="fk-km-w"><span class="fk-km-p" style="left:58%">遅れが分かった</span></div>'+
+'<div class="fk-km-b"><span class="s1" style="width:32%">作業</span><span class="s4" style="width:26%">押し</span><span class="s5" style="width:36%">組み替え</span><i class="ln"></i></div>'+
+'<p class="fk-km-x">次のセクションを止める</p></div>'+
+'</div>'+
+'<p class="fk-km-h">チーフがすること</p>'+
+'<ol class="fk-tg n3"><li class="k1"><i>1</i><span>途中で<wbr>進みを見る</span></li><li class="k2"><i>2</i><span>人の配置と<wbr>順番を変える</span></li><li class="k3"><i>3</i><span>終わらない<wbr>見込みは、<wbr>早めに会社へ</span></li></ol>'+
+'<p class="fk-sf">組み替えても、高所・重量物・通電などは、経験のある人にだけ割り振る。</p>'+
+'<p class="fk-km-n"><b>スタッフは</b>、押しそうな時点でチーフへ（何が・何分・理由・代わりの順番）。決めるのはチーフ。</p>'+
+'<p class="fk-tos"><a class="fk-to" href="kata.html#t-owaranai">型で見る（作業が終わらなそう）</a><a class="fk-to" href="ugoki.html#ct6-wata">図で見る（一人ずつに渡す3つ）</a></p></div>';
+$('#pr').innerHTML=(D.principles||[]).map(function(x,i){return '<div class="box '+cs[i%5]+'"><h3>'+E(x.title)+'</h3><p>'+E(x.body)+'</p>'+(x.title==='声掛けは一つずつ'?KG:x.title==='遅れる前に組み替える'?KM:'')+'</div>'}).join('');
+['pr-koekake','pr-kumikae'].forEach(function(id){var f=document.getElementById(id);if(!f)return;
   if(!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){f.classList.add('on');return}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){f.classList.add('go');io.disconnect()}})},{threshold:.5});io.observe(f)})();
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){f.classList.add('go');io.disconnect()}})},{threshold:.5});io.observe(f)});
 var W={};(D.words||[]).forEach(function(w){(W[w.when]=W[w.when]||[]).push(w.text)});
 $('#wd').innerHTML=Object.keys(W).map(function(k){return '<h3 style="font-size:14px;color:var(--amber)">'+E(k)+'</h3><ul class="pl">'+W[k].map(function(t){return '<li>'+E(t)+'</li>'}).join('')+'</ul>'}).join('');
 })();
