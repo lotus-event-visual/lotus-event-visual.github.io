@@ -363,6 +363,23 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 #pr-kumikae .fk-km-n{margin:0;font-size:13px;color:var(--text);line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
 #pr-kumikae .fk-km-n b{font-weight:900;border:0;padding:0;background:none;color:var(--amber)}
 
+/* 振って、結果まで見る の図(12/23 16 時の回。部品と色は .fk-tg・.fk-ng・#pr-kumikae と同じ) */
+#pr-furu .fk-km-h{margin:2px 0 0;font-size:13px;font-weight:900;color:var(--amber)}
+#pr-furu .fk-tg li{word-break:keep-all;overflow-wrap:anywhere;padding:6px 4px;font-size:12.5px;line-height:1.45;display:flex;flex-direction:column;justify-content:center;position:relative}
+#pr-furu .fk-tg li+li::before{content:"›";position:absolute;left:-3px;top:50%;transform:translate(-50%,-50%);font-size:13px;font-weight:900;color:var(--muted);line-height:1}
+#pr-furu .fk-fr-w{margin:-4px 0 0;font-size:12px;color:var(--muted)}
+#pr-furu .fk-fr-e{margin:0 0 -4px;font-size:12px;font-weight:700;color:var(--vio)}
+#pr-furu .fk-fr-m{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-width:560px}
+#pr-furu .fk-fr-m li{display:flex;gap:8px;align-items:baseline;border:1px solid var(--rule);border-left:3px solid var(--vio);border-radius:8px;background:var(--panel-2);padding:6px 10px;font-size:13px;line-height:1.6;color:var(--text);min-width:0}
+#pr-furu .fk-fr-t{flex:none;font-size:11.5px;font-weight:900;color:var(--vio);border:1px solid var(--vio);border-radius:999px;padding:0 8px;line-height:1.6}
+#pr-furu .fk-fr-d{word-break:keep-all;overflow-wrap:anywhere;min-width:0}
+#pr-furu .fk-fr-x{display:grid;gap:4px}
+#pr-furu .fk-ng em{font-style:normal;word-break:keep-all;overflow-wrap:anywhere;min-width:0}
+#pr-furu .fk-km-n{margin:0;font-size:13px;color:var(--text);line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+#pr-furu .fk-km-n b{font-weight:900;border:0;padding:0;background:none;color:var(--amber)}
+@media(max-width:360px){#pr-furu .fk-tg{grid-template-columns:1fr;max-width:none;gap:5px}#pr-furu .fk-tg li{display:flex;flex-direction:row;justify-content:flex-start;gap:8px;align-items:baseline;text-align:left;padding:6px 10px;border-top:1px solid var(--rule);border-left:3px solid var(--c);font-size:13px}#pr-furu .fk-tg i{display:inline;flex:none}#pr-furu .fk-tg li+li::before{content:none}#pr-furu .fk-fr-m li{flex-direction:column;gap:2px}#pr-furu .fk-fr-t{align-self:flex-start}}
+@media(max-width:520px) and (min-width:361px){#pr-furu .fk-tg{grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px}#pr-furu .fk-tg li:nth-child(3)::before{content:none}}
+
 /* 上の帯(型・立ち回り・技術・決まりの 4 ページ):スマホで、時計だけの段をなくして 1 段に/目次 7 つを全部見せる(前は 3 つだけ見えて、今いるページの札も画面の外だった)。長い名前は短くし、読み上げは元の名前のまま */
 .nav i.w,.brand i.w{font-style:normal}
 @media(max-width:719px){
@@ -697,8 +714,17 @@ var KM='<div class="fk" id="pr-kumikae"><p class="fk-h">図で見る｜遅れる
 '<p class="fk-sf">組み替えても、高所・重量物・通電などは、経験のある人にだけ割り振る。</p>'+
 '<p class="fk-km-n"><b>スタッフは</b>、押しそうな時点でチーフへ（何が・何分・理由・代わりの順番）。決めるのはチーフ。</p>'+
 '<p class="fk-tos"><a class="fk-to" href="kata.html#t-owaranai">型で見る（作業が終わらなそう）</a><a class="fk-to" href="ugoki.html#ct6-wata">図で見る（一人ずつに渡す3つ）</a></p></div>';
-$('#pr').innerHTML=(D.principles||[]).map(function(x,i){return '<div class="box '+cs[i%5]+'"><h3>'+E(x.title)+'</h3><p>'+E(x.body)+'</p>'+(x.title==='声掛けは一つずつ'?KG:x.title==='遅れる前に組み替える'?KM:'')+'</div>'}).join('');
-['pr-koekake','pr-kumikae'].forEach(function(id){var f=document.getElementById(id);if(!f)return;
+/* 振って、結果まで見る の図(12/23 16 時の回。文は決まりの本文・動き #claim ③⑥⑦・吊りのロックの文だけ。通電と吊りのロックは分けて書く=監査 13:51) */
+var KF='<div class="fk" id="pr-furu"><p class="fk-h">図で見る｜振って、結果まで見る</p>'+
+'<p class="fk-km-h">チーフ・社員・経験の長い人がすること</p>'+
+'<ol class="fk-tg fk-fr-f"><li class="k1"><i>1</i><span>始まる前に<wbr>手割りを<wbr>伝える</span></li><li class="k2"><i>2</i><span>「終わりました」を<wbr>受ける</span></li><li class="k3"><i>3</i><span>1か所は<wbr>自分の目で<wbr>確かめる</span></li><li class="k4"><i>4</i><span>抜けを<wbr>フォロー<wbr>する</span></li></ol>'+
+'<p class="fk-fr-w">手割り＝誰が何をやるかの分担</p>'+
+'<p class="fk-fr-e">自分の目で見る中身は、たとえば</p><ul class="fk-fr-m"><li><span class="fk-fr-t">結線</span><span class="fk-fr-d">差し忘れ・ゆるみを見る。電源を入れて立ち上がるかは、電源担当・責任者に確かめてもらう（自分だけで入れない）</span></li><li><span class="fk-fr-t">吊り</span><span class="fk-fr-d">仕込みの時から、ロックは自分の目でも確かめる。交換したタイルは特に（人任せにしない）</span></li></ul>'+
+'<div class="fk-fr-x"><p class="fk-ng"><span>×</span><em>全部を自分でやろうとする</em></p><p class="fk-ng"><span>×</span><em>振ったまま、結果を見ない</em></p></div>'+
+'<p class="fk-km-n"><b>スタッフは</b>、任された所をやり切る。勝手に別の所へ移らない。終わったら「終わりました。次は◯◯やります」。結線は、差し忘れ・ゆるみを自分の目で見直してから言う。電源は自分だけで入れない。</p>'+
+'<p class="fk-tos"><a class="fk-to" href="ugoki.html#claim">動きで見る（クレームになりやすい事 ③⑥⑦）</a><a class="fk-to" href="ugoki.html#st4-misete">図で見る（始める前に見せる4つ）</a></p></div>';
+$('#pr').innerHTML=(D.principles||[]).map(function(x,i){return '<div class="box '+cs[i%5]+'"><h3>'+E(x.title)+'</h3><p>'+E(x.body)+'</p>'+(x.title==='声掛けは一つずつ'?KG:x.title==='遅れる前に組み替える'?KM:x.title==='振って、結果まで見る'?KF:'')+'</div>'}).join('');
+['pr-koekake','pr-kumikae','pr-furu'].forEach(function(id){var f=document.getElementById(id);if(!f)return;
   if(!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){f.classList.add('on');return}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){f.classList.add('go');io.disconnect()}})},{threshold:.5});io.observe(f)});
 var W={};(D.words||[]).forEach(function(w){(W[w.when]=W[w.when]||[]).push(w.text)});
