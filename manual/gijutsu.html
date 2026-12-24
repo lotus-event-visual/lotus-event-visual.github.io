@@ -566,7 +566,7 @@ $('#swap').innerHTML='<ul class="pl">'+(D.swap||[]).map(function(x){return '<li>
 $('#freq').innerHTML=(D.freq||[]).map(function(x){return '<li><b>'+E(x.name)+'</b>'+(x.note?' — '+E(x.note):'')+(FM[x.name]?'<span class="fz">'+FM[x.name].map(function(y){return '<a href="'+kz(y[1])+'" aria-label="'+E(x.name+':'+y[0])+'">'+E(y[0])+' ›</a>'}).join('')+'</span>':'')+'</li>'}).join('');
 /* ステップへ直接飛ぶ(#dan-4 など)。機材や図へ飛ぶ前に、今のステップを目印にしておく=「戻る」で同じ所が開いて出る */
 (function(){
-  function go(){var el=/^#dan-\w+$/.test(location.hash)&&document.getElementById(location.hash.slice(1));if(el){el.open=true;el.scrollIntoView({block:'start'})}}
+  function go(){var el=/^#dan-[\w-]+$/.test(location.hash)&&document.getElementById(location.hash.slice(1)),d=el&&el.closest('details');if(el){if(d)d.open=true;el.scrollIntoView({block:'start'})}}
   $('#dan').addEventListener('click',function(ev){var a=ev.target.closest('a[href]'),d=a&&a.closest('details');if(!d)return;if(!d.id)return;try{history.replaceState(history.state,'','#'+d.id)}catch(e){}});
   window.addEventListener('hashchange',go);go();
 })();

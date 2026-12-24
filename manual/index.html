@@ -318,6 +318,8 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 @media (min-width:320px) and (max-width:329px){.brand b{font-size:16px}}
 /* 12/21 01 時の回:役ごとの順番の文(題・説明・小さい説明の字)も文節で折り返す(.mut と同じ。Chrome・Android だけ効く。Safari は今までどおり)。根拠=https://developer.chrome.com/blog/css-i18n-features・https://caniuse.com/wf-word-break-auto-phrase */
 .jbt .tt,.jbt .ts,.jba{word-break:auto-phrase}
+/* 札の字は「、」の後で折る(幅 305 で「つ」「まで」だけが次の行に落ちないように。12/25 1 時の回) */
+.jbz .jbw>span{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -670,7 +672,7 @@ LK.tree($('#stage'),show);
      ['止めるか続けるかを決めて、切り分ける','止めるか続けるかは責任者と決める。物理から見て、交換は最後','gijutsu.html#kiriwake',[['ugoki.html#st7-shoho','異常はまず初報'],['ugoki.html#fs-shingou','信号の道']]],
      ['遅れそうな時点で組み替える','遅れてからではなく、人と順番を先に変える','kata.html#t-owaranai',[['tachimawari.html#pr-kumikae','遅れる前に組み替える']]],
      ['人を育てる','注意は次の合格条件まで言う。人格は否定しない','ugoki.html#ct11',[['ugoki.html#ct11-chui','注意は、次の合格条件まで'],['ugoki.html#ct11-kumu','新人の育て方']]],
-     ['計算と資料','図面から機材・ケーブル・電源の数を出し、積み図とリストを作る(ステップ10)','gijutsu.html#dan-10'],
+     ['計算と資料','図面から機材・ケーブル・電源の数を出し、積み図とリストを作る(ステップ10)','gijutsu.html#dan-10',[['gijutsu.html#dan-10-zu','計算は、面ごとに1つずつ']]],
      ['後輩と外注さんの「終わりました」も確かめる','社員・経験の長い人は、先方からチーフに近い人として見られる。1か所は自分の目で見て、抜けをフォローする','ugoki.html#claim',[['tachimawari.html#pr-furu','振って、結果まで見る']]]]}
    ]
   };
@@ -722,7 +724,7 @@ LK.tree($('#stage'),show);
     box.innerHTML=R[r].map(function(s,si){
       return '<div class="jbs'+(S.nx&&S.nx.s===si?' now':'')+'" style="--c:'+c+'"><div class="jbh"><span class="jbno led">'+(si+1)+'</span><span><b>'+E(s.n)+'</b><span class="jba">'+E(s.a)+'</span></span><span class="jbc led">'+S.st[si][0]+' / '+S.st[si][1]+'</span></div><ol class="jbl">'+
       s.i.map(function(x,j){var k=key(r,si,j),d=!!done[k],nx=S.nx&&S.nx.s===si&&S.nx.j===j,pg=PG[x[2].split('#')[0].split('/').pop()]||'';
-        return '<li class="jbi'+(d?' done':'')+(nx?' nx':'')+'"><button type="button" class="jbk" data-k="'+k+'" aria-pressed="'+d+'" aria-label="'+E(x[0])+'をできたにする"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="jbt" href="'+E(x[2])+'"><span class="tt">'+E(x[0])+(nx?'<span class="nxb">次はこれ</span>':'')+'</span><span class="ts">'+E(x[1])+'</span></a><span class="jbp">'+E(pg)+'</span>'+(x[3]?'<span class="jbz">'+x[3].map(function(z){return '<a href="'+E(z[0])+'" aria-label="'+(z[2]||'図')+'で見る：'+E(z[1])+'"><i aria-hidden="true">'+(z[2]||'図').charAt(0)+'</i>'+E(z[1])+(z[2]?'の'+z[2]:'')+'</a>'}).join('')+'</span>':'')+'</li>'}).join('')+'</ol></div>';
+        return '<li class="jbi'+(d?' done':'')+(nx?' nx':'')+'"><button type="button" class="jbk" data-k="'+k+'" aria-pressed="'+d+'" aria-label="'+E(x[0])+'をできたにする"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="jbt" href="'+E(x[2])+'"><span class="tt">'+E(x[0])+(nx?'<span class="nxb">次はこれ</span>':'')+'</span><span class="ts">'+E(x[1])+'</span></a><span class="jbp">'+E(pg)+'</span>'+(x[3]?'<span class="jbz">'+x[3].map(function(z){return '<a href="'+E(z[0])+'" aria-label="'+(z[2]||'図')+'で見る：'+E(z[1])+'"><i aria-hidden="true">'+(z[2]||'図').charAt(0)+'</i><span class="jbw">'+E(z[1]).split('、').map(function(q,i,a){return '<span>'+q+(i<a.length-1?'、':'')+'</span>'}).join('')+(z[2]?'の'+z[2]:'')+'</span></a>'}).join('')+'</span>':'')+'</li>'}).join('')+'</ol></div>';
     }).join('');
   }
   box.addEventListener('click',function(ev){var b=ev.target.closest('.jbk');if(!b)return;var k=b.dataset.k;if(done[k])delete done[k];else done[k]=1;save();draw()});
