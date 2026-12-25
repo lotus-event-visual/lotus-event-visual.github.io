@@ -380,6 +380,8 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 @media(max-width:360px){#pr-furu .fk-tg{grid-template-columns:1fr;max-width:none;gap:5px}#pr-furu .fk-tg li{display:flex;flex-direction:row;justify-content:flex-start;gap:8px;align-items:baseline;text-align:left;padding:6px 10px;border-top:1px solid var(--rule);border-left:3px solid var(--c);font-size:13px}#pr-furu .fk-tg i{display:inline;flex:none}#pr-furu .fk-tg li+li::before{content:none}#pr-furu .fk-fr-m li{flex-direction:column;gap:2px}#pr-furu .fk-fr-t{align-self:flex-start}}
 @media(max-width:520px) and (min-width:361px){#pr-furu .fk-tg{grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px}#pr-furu .fk-tg li:nth-child(3)::before{content:none}}
 #first-honki .nw{font-style:normal;white-space:nowrap}
+/* 12/25 22 時の回:スマホの幅で長音「ー」・小さいカナ(っ・ェ など)が行の頭に来ないように(入口・動き・型と同じ 1 行。字は変えない)。根拠=https://developer.mozilla.org/ja/docs/Web/CSS/line-break */
+body{line-break:strict}
 
 /* 上の帯(型・立ち回り・技術・決まりの 4 ページ):スマホで、時計だけの段をなくして 1 段に/目次 7 つを全部見せる(前は 3 つだけ見えて、今いるページの札も画面の外だった)。長い名前は短くし、読み上げは元の名前のまま */
 .nav i.w,.brand i.w{font-style:normal}
