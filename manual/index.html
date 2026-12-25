@@ -320,6 +320,8 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 .jbt .tt,.jbt .ts,.jba{word-break:auto-phrase}
 /* 札の字は「、」の後で折る(幅 305 で「つ」「まで」だけが次の行に落ちないように。12/25 1 時の回) */
 .jbz .jbw>span{white-space:nowrap}
+/* 12/25 16 時の回:スマホの幅で長音「ー」・小さいカナ(っ・ュ など)が行の頭に来ないように(動き ugoki と同じ。字は変えない)。根拠=https://developer.mozilla.org/ja/docs/Web/CSS/line-break */
+body{line-break:strict}
 </style>
 </head>
 <body>
@@ -372,7 +374,7 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 
 <section class="sec" id="junban">
   <h2><i>順</i>役ごとの覚える順番</h2>
-  <p class="mut">自分の役を選んで(ここでいつでも変えられます)、上から順に。できたら丸を押す(この端末に記録)。行を押すと、そのページの場所が開きます。図がある行は、「図」の札から図へ直接飛べます。</p>
+  <p class="mut">自分の役を選んで(ここでいつでも変えられます)、上から順に。できたら丸を押す(この端末に記録)。行を押すと、そのページの場所が開きます。図・写真・名前の札を押すと、そこへ直接飛べます。</p>
   <div class="seg" id="jb-seg" role="group" aria-label="役を選ぶ">
     <button type="button" data-jb="staff" aria-pressed="true">作業スタッフ</button>
     <button type="button" data-jb="ware" aria-pressed="false">倉庫</button>

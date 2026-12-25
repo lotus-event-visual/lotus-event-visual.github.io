@@ -4176,5 +4176,10 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
 /* くわしくのチェックの 1 行へ直接飛んだ時(ugoki.html#s7m4 など。12/19 16 時の回):上の帯の下に隠れないように空けて、その行だけ薄く色を付ける(行の高さは変えない) */
 ul.chk input{scroll-margin-top:130px}
 ul.chk li:has(>input:target){background:color-mix(in srgb,var(--acc) 18%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 18%,transparent);border-radius:4px}
-@media (max-width:859px){ul.chk input{scroll-margin-top:150px}}</style>
+@media (max-width:859px){ul.chk input{scroll-margin-top:150px}}
+/* 写真で覚えるの札へ直接飛んだ時(12/25):札の頭を上の帯のすぐ下に。前の札の尻尾がのぞかない。札の上の空き 26px が余白。--rolem は 56) の script。JS なしは前の 120/150px */
+article.ph{scroll-margin-top:var(--rolem,120px)}
+@media (max-width:859px){article.ph{scroll-margin-top:var(--rolem,150px)}}
+/* 行の頭に「ー」や小さい「ッ」「ョ」が来ないように(12/25 13 時の回。日本語の行頭の決まり=line-break:strict。折る所が 1 字前にずれるだけで字は変えない) */
+body{line-break:strict}</style>
 </body></html>
