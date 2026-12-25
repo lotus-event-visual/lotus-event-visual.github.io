@@ -226,6 +226,8 @@ details.kc[open] summary::after{content:"−"}
 .sos{display:flex;flex-wrap:wrap;gap:7px}
 .sos button{border:1px solid var(--rule);border-left:2px solid var(--on);background:var(--panel);color:var(--text);border-radius:10px;padding:9px 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;line-height:1.3}
 .sos button:hover,.sos button:focus-visible{box-shadow:0 0 0 1px var(--on),0 0 16px -8px var(--on);outline:none}
+/* 12/25 19 時の回:スマホの幅で長音「ー」・小さいカナ(っ・ェ など)が行の頭に来ないように(入口・動きと同じ 1 行。字は変えない)。根拠=https://developer.mozilla.org/ja/docs/Web/CSS/line-break */
+body{line-break:strict}
 
 /* 上の帯(型・立ち回り・技術・決まりの 4 ページ):スマホで、時計だけの段をなくして 1 段に/目次 7 つを全部見せる(前は 3 つだけ見えて、今いるページの札も画面の外だった)。長い名前は短くし、読み上げは元の名前のまま */
 .nav i.w,.brand i.w{font-style:normal}
