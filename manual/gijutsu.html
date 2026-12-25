@@ -287,6 +287,9 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 .kk .kk-x+.kk-x{margin-top:-4px}
 #dan-5-zu .kk-ng,#dan-5-zu .kk-x{word-break:auto-phrase}
 
+/* 12/26 1 時の回:スマホの幅で長音「ー」・小さいカナ(っ・ェ など)が行の頭に来ないように(入口・動き・型・立ち回りと同じ 1 行。字は変えない)。根拠=https://developer.mozilla.org/ja/docs/Web/CSS/line-break */
+body{line-break:strict}
+
 /* 上の帯(型・立ち回り・技術・決まりの 4 ページ):スマホで、時計だけの段をなくして 1 段に/目次 7 つを全部見せる(前は 3 つだけ見えて、今いるページの札も画面の外だった)。長い名前は短くし、読み上げは元の名前のまま */
 .nav i.w,.brand i.w{font-style:normal}
 @media(max-width:719px){
