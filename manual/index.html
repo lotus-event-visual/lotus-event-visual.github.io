@@ -322,6 +322,8 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 .jbz .jbw>span{white-space:nowrap}
 /* 12/25 16 時の回:スマホの幅で長音「ー」・小さいカナ(っ・ュ など)が行の頭に来ないように(動き ugoki と同じ。字は変えない)。根拠=https://developer.mozilla.org/ja/docs/Web/CSS/line-break */
 body{line-break:strict}
+/* 12/26 16 時の回:「できた」の札の「次にやること」も文節で折り返す(.mut・.jbt と同じ。幅 720 以上は札が細く「本気を見/せる」と言葉の途中で折れていた。Chrome・Android だけ効く。Safari は今までどおり。字は変えない) */
+.jb-cnt .s{word-break:auto-phrase}
 </style>
 </head>
 <body>
