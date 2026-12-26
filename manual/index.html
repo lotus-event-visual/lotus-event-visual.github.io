@@ -180,6 +180,8 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 @media print{.nav,.clock,.cp{display:none}body{background:#fff;color:#000}}
 
 .nav.sub{position:static;z-index:auto;border-bottom:0;background:transparent;padding-top:4px}
+/* 12/26 19 時の回:フッターの「入口へ戻る」を押しやすく(押せる所を上下 5px・左右 3px 広げる。行の高さは変えない。WCAG 2.5.8 の 24px 以上)*/
+.foot a{display:inline-block;padding:5px 3px;margin:-5px -3px}
 .fig{background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.055) 1px,transparent 1.6px) 0 0/9px 9px,linear-gradient(180deg,#181327,#110d1c);border:1px solid var(--rule);border-radius:16px;padding:10px 8px 8px}
 .fig svg{display:block;width:100%;height:auto;max-width:640px;margin:0 auto}
 .fl{stroke-dasharray:7 93;stroke-dashoffset:100;animation:flow 3.2s linear infinite}

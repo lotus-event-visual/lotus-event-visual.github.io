@@ -180,6 +180,8 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 @media print{.nav,.clock,.cp{display:none}body{background:#fff;color:#000}}
 
 .nav.sub{position:static;z-index:auto;border-bottom:0;background:transparent;padding-top:4px}
+/* 12/26 19 時の回:フッターの「入口へ戻る」を押しやすく(押せる所を上下 5px・左右 3px 広げる。行の高さは変えない。WCAG 2.5.8 の 24px 以上)*/
+.foot a{display:inline-block;padding:5px 3px;margin:-5px -3px}
 .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 5px;font-family:"DotGothic16",monospace;font-size:13px;margin-top:4px}
 .flow .f{border:1px solid var(--c);color:var(--c);border-radius:9px;padding:5px 8px;line-height:1.3;background:rgba(255,255,255,.03)}
 .flow i{font-style:normal;color:var(--muted)}
