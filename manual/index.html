@@ -326,6 +326,8 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 body{line-break:strict}
 /* 12/26 16 時の回:「できた」の札の「次にやること」も文節で折り返す(.mut・.jbt と同じ。幅 720 以上は札が細く「本気を見/せる」と言葉の途中で折れていた。Chrome・Android だけ効く。Safari は今までどおり。字は変えない) */
 .jb-cnt .s{word-break:auto-phrase}
+/* 12/26 22 時の回:安全の前提の箱(.kg-pre)も文節で折る(「チー/フ」「危/ない」「がま/んせず」と語の途中で折れていた。.mut・.jbt と同じ。Chrome・Android だけ効く)。末尾の「(自分で決めない)。」は HTML 側で折らない */
+.kg-pre{word-break:auto-phrase}
 </style>
 </head>
 <body>
@@ -359,7 +361,7 @@ body{line-break:strict}
 <section class="sec" id="kangae">
   <h2><i>考</i>現場の考え方</h2>
   <p class="mut">迷った時の基本を12に分けました。押すと、そのことが書いてある場所が開きます(見出しの下の「動き →」などが飛び先のページ)。</p>
-  <p class="kg-pre"><b>前提</b>やり方は、現場・その日のチーフ・元請で変わる時がある。安全がいちばんなのは、どの現場でも同じ。危ないと思ったら、声を出して作業を止め、チーフに知らせる。体調が悪い時も、がまんせずに作業を止めて、すぐチーフに言う。指示が食い違ったら、その作業だけ止めて、その日のチーフに確かめる(自分で決めない)。</p>
+  <p class="kg-pre"><b>前提</b>やり方は、現場・その日のチーフ・元請で変わる時がある。安全がいちばんなのは、どの現場でも同じ。危ないと思ったら、声を出して作業を止め、チーフに知らせる。体調が悪い時も、<span style="white-space:nowrap">がまんせずに</span>作業を止めて、すぐチーフに言う。指示が<span style="white-space:nowrap">食い違ったら</span>、その作業だけ止めて、その日のチーフに確かめる<span style="white-space:nowrap">(自分で決めない)。</span></p>
   <ol class="kg">
     <li><a class="c-v" href="ugoki.html#base"><span class="n">01</span><span class="t">いちばん大事な事</span><span class="to">動き</span></a></li>
     <li><a class="c-v" href="ugoki.html#st1"><span class="n">02</span><span class="t">現場に着いたら</span><span class="to">動き</span></a></li>

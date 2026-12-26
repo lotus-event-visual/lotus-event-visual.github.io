@@ -291,6 +291,9 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 
 /* 12/26 1 時の回:スマホの幅で長音「ー」・小さいカナ(っ・ェ など)が行の頭に来ないように(入口・動き・型・立ち回りと同じ 1 行。字は変えない)。根拠=https://developer.mozilla.org/ja/docs/Web/CSS/line-break */
 body{line-break:strict}
+/* 12/26 22 時の回:上の札「次にやるステップ」(#nx)を文節で折る(「運ぶ・置/く・しまう」「よく出るタ/イル」など語の途中で折れていた)。大きさ 18px は前の style 属性から移した。幅 340 以下は 17px=「運ぶ・置く・/しまう」を 2 行に収める(18px の文節だと 3 行)。auto-phrase は Chrome・Android だけ効く(Safari は今までどおり)。根拠=MDN word-break https://developer.mozilla.org/en-US/docs/Web/CSS/word-break */
+.tile #nx{font-size:18px;word-break:auto-phrase}
+@media(max-width:340px){.tile #nx{font-size:17px}}
 
 /* 上の帯(型・立ち回り・技術・決まりの 4 ページ):スマホで、時計だけの段をなくして 1 段に/目次 7 つを全部見せる(前は 3 つだけ見えて、今いるページの札も画面の外だった)。長い名前は短くし、読み上げは元の名前のまま */
 .nav i.w,.brand i.w{font-style:normal}
@@ -345,7 +348,7 @@ body{line-break:strict}
   <div class="fig" id="stairs" role="img" aria-label="ステップの階段。できた所が緑に光る"></div>
   <div class="tiles" style="grid-template-columns:repeat(2,minmax(0,1fr))">
     <div class="tile"><div class="k">できたステップ</div><div class="v" id="pg">0<small> / 10</small></div><div class="s">この端末に記録されます</div></div>
-    <div class="tile"><div class="k">次にやるステップ</div><div class="v" id="nx" style="font-size:18px;line-height:1.5">—</div><div class="s" id="nxs"></div></div>
+    <div class="tile"><div class="k">次にやるステップ</div><div class="v" id="nx" style="line-height:1.5">—</div><div class="s" id="nxs"></div></div>
   </div>
   <div class="dan" id="steps"></div>
   <details class="fold"><summary>現場が入ったら、順番を入れ替えていい</summary><div class="in" id="swap"></div></details>
@@ -562,7 +565,7 @@ function paint(){
     S.forEach(function(s,i){var ok=!!done[s.n],isN=next&&next.n===s.n,bh=14+i*6,x=x0+i*(bw+g),y=78-bh,col=ok?'var(--ready)':isN?'var(--amber)':'var(--off)';
       h+='<rect x="'+x.toFixed(1)+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="3" fill="'+col+'" opacity="'+(ok||isN?1:.45)+'"/><text x="'+(x+bw/2).toFixed(1)+'" y="92" text-anchor="middle" font-family="DotGothic16,monospace" font-size="'+(nr?11:10)+'" fill="'+(ok||isN?col:'var(--muted)')+'">'+(String(s.n).length>2?'随':s.n)+'</text>'});
     h+='</svg>';document.getElementById('stairs').innerHTML=h})();
-  $('#nx').textContent=next?next.title:'全部できた';$('#nxs').textContent=next?((/^\d+$/.test(String(next.n))?'ステップ'+next.n:next.n)+' ・ '+next.period):'';
+  (function(el,t){var P={'運ぶ・置く・しまう':['運ぶ・','置く・','しまう'],'線と電源の名前と向き':['線と電源の','名前と向き'],'金具と組み方':['金具と','組み方'],'よく出るタイル':['よく出る','タイル'],'画を合わせる':['画を','合わせる'],'同期・送出・オペ':['同期・','送出・','オペ'],'チーフの計算と資料':['チーフの','計算と資料'],'特殊な機材':['特殊な','機材'],'全部できた':['全部','できた']},g=P[t];el.textContent='';if(!g||g.join('')!==t){el.textContent=t;return}g.forEach(function(x,i){if(i)el.appendChild(document.createElement('wbr'));var sp=document.createElement('span');sp.style.whiteSpace='nowrap';sp.textContent=x;el.appendChild(sp)})})($('#nx'),next?next.title:'全部できた');/* 12/26 22 時の回:題を文節のかたまり(nowrap)に分けて、かたまりの間だけで折る=Safari(auto-phrase が効かない)でも「置/く」「タ/イル」と折れない。題が変わって表と合わない時は前と同じ字だけ */$('#nxs').textContent=next?((/^\d+$/.test(String(next.n))?'ステップ'+next.n:next.n)+' ・ '+next.period):'';
 }
 $('#steps').addEventListener('change',function(ev){var c=ev.target;if(c.matches('input[data-n]')){done[c.dataset.n]=c.checked;if(!c.checked)delete done[c.dataset.n];save();paint()}});
 paint();
