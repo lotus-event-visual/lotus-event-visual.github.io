@@ -4239,5 +4239,7 @@ article.ph{scroll-margin-top:var(--rolem,120px)}
 /* 行の頭に「ー」や小さい「ッ」「ョ」が来ないように(12/25 13 時の回。日本語の行頭の決まり=line-break:strict。折る所が 1 字前にずれるだけで字は変えない) */
 body{line-break:strict}
 /* 段・場面・図の箱へ直接飛んだ時(12/27 16 時の回):幅 859 以下も、頭を上の帯の下の端から 8px に(幅 860 以上と同じ空き)。前の物の尻尾がのぞかない・幅 561〜859 で箱の頭が帯の下に隠れない。--rolem は 56) の script。JS なしは前の 150px */
-@media (max-width:859px){.step,.scene,.fj,.fs,.fig-a,.zl,.ft,.fz,.fh,#sakiyomi,#base,#claim,#led-kanagu,.box.m2[id],#anken-renraku,#oshiekata{scroll-margin-top:calc(var(--rolem,142px) + 8px)}}</style>
+@media (max-width:859px){.step,.scene,.fj,.fs,.fig-a,.zl,.ft,.fz,.fh,#sakiyomi,#base,#claim,#led-kanagu,.box.m2[id],#anken-renraku,#oshiekata{scroll-margin-top:calc(var(--rolem,142px) + 8px)}}
+/* くわしくのチェックの 1 行へ直接飛んだ時も(12/27 19 時の回):幅 859 以下で、その行の薄い色の縁(6px)の上の端を上の帯の下の端から 8px に(段・場面・図と同じ空き)。前の行の尻尾がのぞかない。input は行の頭から 9px 下=+23px。JS なしは前の 150px */
+@media (max-width:859px){ul.chk input{scroll-margin-top:calc(var(--rolem,127px) + 23px)}}</style>
 </body></html>
