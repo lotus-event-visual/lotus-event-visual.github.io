@@ -328,6 +328,8 @@ body{line-break:strict}
 .jb-cnt .s{word-break:auto-phrase}
 /* 12/26 22 時の回:安全の前提の箱(.kg-pre)も文節で折る(「チー/フ」「危/ない」「がま/んせず」と語の途中で折れていた。.mut・.jbt と同じ。Chrome・Android だけ効く)。末尾の「(自分で決めない)。」は HTML 側で折らない */
 .kg-pre{word-break:auto-phrase}
+/* 12/28 13 時の回:幅 299 以下(折りたたみスマホの外の画面など)で、役ごとの順番の図・写真の札が 1 行のまま横にはみ出していた(幅 280 で「点灯チェックのタイミング」が 17px)。その幅だけ札の字を文節で折って枠の中に入れる(300 以上は今までどおり 1 行)。字は変えない。根拠=https://developer.chrome.com/blog/css-i18n-features ・ https://developer.mozilla.org/ja/docs/Web/CSS/white-space */
+@media (max-width:299px){.jbz a{max-width:100%}.jbz .jbw>span{white-space:normal;word-break:auto-phrase}}
 </style>
 </head>
 <body>
@@ -732,7 +734,7 @@ LK.tree($('#stage'),show);
     box.innerHTML=R[r].map(function(s,si){
       return '<div class="jbs'+(S.nx&&S.nx.s===si?' now':'')+'" style="--c:'+c+'"><div class="jbh"><span class="jbno led">'+(si+1)+'</span><span><b>'+E(s.n)+'</b><span class="jba">'+E(s.a)+'</span></span><span class="jbc led">'+S.st[si][0]+' / '+S.st[si][1]+'</span></div><ol class="jbl">'+
       s.i.map(function(x,j){var k=key(r,si,j),d=!!done[k],nx=S.nx&&S.nx.s===si&&S.nx.j===j,pg=PG[x[2].split('#')[0].split('/').pop()]||'';
-        return '<li class="jbi'+(d?' done':'')+(nx?' nx':'')+'"><button type="button" class="jbk" data-k="'+k+'" aria-pressed="'+d+'" aria-label="'+E(x[0])+'をできたにする"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="jbt" href="'+E(x[2])+'"><span class="tt">'+E(x[0])+(nx?'<span class="nxb">次はこれ</span>':'')+'</span><span class="ts">'+E(x[1])+'</span></a><span class="jbp">'+E(pg)+'</span>'+(x[3]?'<span class="jbz">'+x[3].map(function(z){return '<a href="'+E(z[0])+'" aria-label="'+(z[2]||'図')+'で見る：'+E(z[1])+'"><i aria-hidden="true">'+(z[2]||'図').charAt(0)+'</i><span class="jbw">'+E(z[1]).split('、').map(function(q,i,a){return '<span>'+q+(i<a.length-1?'、':(z[2]?'の'+z[2]:''))+'</span>'}).join('')+'</span></a>'}).join('')+'</span>':'')+'</li>'}).join('')+'</ol></div>';
+        return '<li class="jbi'+(d?' done':'')+(nx?' nx':'')+'"><button type="button" class="jbk" data-k="'+k+'" aria-pressed="'+d+'" aria-label="'+E(x[0])+'をできたにする"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="jbt" href="'+E(x[2])+'"><span class="tt">'+E(x[0])+(nx?'<span class="nxb">次はこれ</span>':'')+'</span><span class="ts">'+E(x[1])+'</span></a><span class="jbp">'+E(pg)+'</span>'+(x[3]?'<span class="jbz">'+x[3].map(function(z){return '<a href="'+E(z[0])+'" aria-label="'+(z[2]||'図')+'で見る：'+E(z[1])+'"><i aria-hidden="true">'+(z[2]||'図').charAt(0)+'</i><span class="jbw">'+E(z[1]).split('、').map(function(q,i,a){return '<span>'+q.replace(/なくす/g,'<span style="white-space:nowrap">なくす</span>')+(i<a.length-1?'、':(z[2]?'の'+z[2]:''))+'</span>'}).join('')+'</span></a>'}).join('')+'</span>':'')+'</li>'}).join('')+'</ol></div>';
     }).join('');
   }
   box.addEventListener('click',function(ev){var b=ev.target.closest('.jbk');if(!b)return;var k=b.dataset.k;if(done[k])delete done[k];else done[k]=1;save();draw()});
