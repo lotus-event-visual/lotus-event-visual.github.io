@@ -620,6 +620,8 @@ LK.tree($('#stage'),show);
 (function(){
   var box=document.getElementById('jb'),map=document.getElementById('jb-map');if(!box||!map)return;
   var E=LK.esc;
+  /* 12/28 16 時の回:「一人ずつ」を語の途中で折らない(文節の折り返しが「一 / 人ずつに」「一人 / ずつに」と割っていた=題・次はこれ・次にやること)。字は変えない */
+  var NW=function(s){return E(s).replace(/一人ずつ/g,'<span style="white-space:nowrap">一人ずつ</span>')};
   var PG={'kata.html':'型','tachimawari.html':'報告','gijutsu.html':'技術','kimari.html':'決まり','ugoki.html':'動き','kizai.html':'機材'};
   var COL={staff:'var(--lotus)',ware:'var(--cyan)',chief:'var(--amber)'};
   var R={
@@ -720,21 +722,21 @@ LK.tree($('#stage'),show);
     document.getElementById('tz-w').innerHTML=S.nx?NM[r]+'｜<wbr><span>'+E(R[r][S.nx.s].n)+'</span>':NM[r]+'の順番';
     document.getElementById('tz-n').innerHTML='<small>できた </small>'+S.d+' / '+S.t;
     document.getElementById('tz-t').innerHTML=R[r].map(function(s,si){return '<span style="flex:'+s.i.length+'">'+s.i.map(function(x,j){return '<i class="'+(done[key(r,si,j)]?'on':S.nx&&S.nx.s===si&&S.nx.j===j?'nx':'')+'"></i>'}).join('')+'</span>'}).join('');
-    document.getElementById('tz-x').innerHTML=S.nx?'<span class="nxb">次はこれ</span>'+E(R[r][S.nx.s].i[S.nx.j][0]):'ぜんぶできた。次は後輩に教える番';
+    document.getElementById('tz-x').innerHTML=S.nx?'<span class="nxb">次はこれ</span>'+NW(R[r][S.nx.s].i[S.nx.j][0]):'ぜんぶできた。次は後輩に教える番';
   }
   function draw(){
     var r=cur,c=COL[r],S=stat(r);drawTz(r,S);
     document.querySelectorAll('[data-jb]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.jb===r))});
     drawMap(r,S);
     document.getElementById('jb-n').innerHTML=S.d+'<small> / '+S.t+'</small>';
-    document.getElementById('jb-nx').textContent=S.nx?'次にやること:'+R[r][S.nx.s].i[S.nx.j][0]:'ぜんぶできた。次は後輩に教える番';
+    document.getElementById('jb-nx').innerHTML=S.nx?'次にやること:'+NW(R[r][S.nx.s].i[S.nx.j][0]):'ぜんぶできた。次は後輩に教える番';
     /* 役の図の一覧(動きの staff-zu・ware-zu・chief-zu)への 1 行(12/17 10 時の回)。枚数は extra/mk_zulist.py の一覧と同じ */
     var zu={staff:16,ware:10,chief:11}[r],za=document.getElementById('jb-zu');za.href='ugoki.html#'+r+'-zu';za.style.setProperty('--c',c);var z2=document.getElementById('jb-zu2');z2.hidden=r==='chief';z2.style.setProperty('--c',c);document.getElementById('jb-zun').textContent='動きの図'+zu+'枚を、絵で選ぶ';
     box.style.setProperty('--c',c);
     box.innerHTML=R[r].map(function(s,si){
       return '<div class="jbs'+(S.nx&&S.nx.s===si?' now':'')+'" style="--c:'+c+'"><div class="jbh"><span class="jbno led">'+(si+1)+'</span><span><b>'+E(s.n)+'</b><span class="jba">'+E(s.a)+'</span></span><span class="jbc led">'+S.st[si][0]+' / '+S.st[si][1]+'</span></div><ol class="jbl">'+
       s.i.map(function(x,j){var k=key(r,si,j),d=!!done[k],nx=S.nx&&S.nx.s===si&&S.nx.j===j,pg=PG[x[2].split('#')[0].split('/').pop()]||'';
-        return '<li class="jbi'+(d?' done':'')+(nx?' nx':'')+'"><button type="button" class="jbk" data-k="'+k+'" aria-pressed="'+d+'" aria-label="'+E(x[0])+'をできたにする"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="jbt" href="'+E(x[2])+'"><span class="tt">'+E(x[0])+(nx?'<span class="nxb">次はこれ</span>':'')+'</span><span class="ts">'+E(x[1])+'</span></a><span class="jbp">'+E(pg)+'</span>'+(x[3]?'<span class="jbz">'+x[3].map(function(z){return '<a href="'+E(z[0])+'" aria-label="'+(z[2]||'図')+'で見る：'+E(z[1])+'"><i aria-hidden="true">'+(z[2]||'図').charAt(0)+'</i><span class="jbw">'+E(z[1]).split('、').map(function(q,i,a){return '<span>'+q.replace(/なくす/g,'<span style="white-space:nowrap">なくす</span>')+(i<a.length-1?'、':(z[2]?'の'+z[2]:''))+'</span>'}).join('')+'</span></a>'}).join('')+'</span>':'')+'</li>'}).join('')+'</ol></div>';
+        return '<li class="jbi'+(d?' done':'')+(nx?' nx':'')+'"><button type="button" class="jbk" data-k="'+k+'" aria-pressed="'+d+'" aria-label="'+E(x[0])+'をできたにする"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="jbt" href="'+E(x[2])+'"><span class="tt">'+NW(x[0])+(nx?'<span class="nxb">次はこれ</span>':'')+'</span><span class="ts">'+NW(x[1])+'</span></a><span class="jbp">'+E(pg)+'</span>'+(x[3]?'<span class="jbz">'+x[3].map(function(z){return '<a href="'+E(z[0])+'" aria-label="'+(z[2]||'図')+'で見る：'+E(z[1])+'"><i aria-hidden="true">'+(z[2]||'図').charAt(0)+'</i><span class="jbw">'+E(z[1]).split('、').map(function(q,i,a){return '<span>'+q.replace(/なくす/g,'<span style="white-space:nowrap">なくす</span>')+(i<a.length-1?'、':(z[2]?'の'+z[2]:''))+'</span>'}).join('')+'</span></a>'}).join('')+'</span>':'')+'</li>'}).join('')+'</ol></div>';
     }).join('');
   }
   box.addEventListener('click',function(ev){var b=ev.target.closest('.jbk');if(!b)return;var k=b.dataset.k;if(done[k])delete done[k];else done[k]=1;save();draw()});
