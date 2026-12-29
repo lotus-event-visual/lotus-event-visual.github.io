@@ -339,6 +339,9 @@ body{line-break:strict}
 
 /* 12/29 7 時の回:上の帯の「次はこれ」(#tz-x)と「できた」の札の「次にやること」(#jb-nx)も、Safari(iPhone)で語の途中で折れていた(auto-phrase が効かない)=役ごとの順番の題と同じく keep-all にして、<wbr>(NW の表 WB=文節の切れ目と「・」の後)の所だけで折る。幅が足りない時だけ break-word */
 .tz-x b,.jb-cnt .s{word-break:keep-all;overflow-wrap:break-word}
+
+/* 12/29 13 時の回:入口の説明「「動き →」などが」を 1 かたまりに(閉じかぎの後と「動き」と「→」の間で折らない) */
+.mut .nb{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -371,7 +374,7 @@ body{line-break:strict}
 
 <section class="sec" id="kangae">
   <h2><i>考</i>現場の考え方</h2>
-  <p class="mut">迷った<wbr>時の<wbr>基本を<wbr>12に<wbr>分けました。<wbr>押すと、<wbr>そのことが<wbr>書いてある<wbr>場所が<wbr>開きます<wbr>(見出しの<wbr>下の<wbr>「動き →」などが<wbr>飛び先の<wbr>ページ)。</p>
+  <p class="mut">迷った<wbr>時の<wbr>基本を<wbr>12に<wbr>分けました。<wbr>押すと、<wbr>そのことが<wbr>書いてある<wbr>場所が<wbr>開きます<wbr>(見出しの<wbr>下の<wbr><span class="nb">「動き →」などが</span><wbr>飛び先の<wbr>ページ)。</p>
   <p class="kg-pre"><b>前提</b>やり方は、<wbr>現場・<wbr><span style="white-space:nowrap">その日の</span><wbr>チーフ・元請で<wbr>変わる<wbr>時が<wbr>ある。<wbr>安全が<wbr>いちばんなのは、<wbr>どの<wbr>現場でも<wbr>同じ。<wbr>危ないと<wbr>思ったら、<wbr>声を<wbr>出して<wbr>作業を<wbr>止め、<wbr>チーフに<wbr>知らせる。<wbr>体調が<wbr>悪い<wbr>時も、<wbr><span style="white-space:nowrap">がまんせずに</span><wbr>作業を<wbr>止めて、<wbr>すぐ<wbr>チーフに<wbr>言う。<wbr>指示が<wbr><span style="white-space:nowrap">食い違ったら</span>、<wbr>その<wbr>作業だけ<wbr>止めて、<wbr><span style="white-space:nowrap">その日の</span><wbr>チーフに<wbr>確かめる<wbr><span style="white-space:nowrap">(自分で決めない)。</span></p>
   <ol class="kg">
     <li><a class="c-v" href="ugoki.html#base"><span class="n">01</span><span class="t">いちばん大事な事</span><span class="to">動き</span></a></li>
