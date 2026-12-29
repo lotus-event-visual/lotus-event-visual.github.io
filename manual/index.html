@@ -336,6 +336,9 @@ body{line-break:strict}
 .kg-pre{word-break:keep-all;word-break:auto-phrase;overflow-wrap:break-word}
 /* 12/28 13 時の回:幅 299 以下(折りたたみスマホの外の画面など)で、役ごとの順番の図・写真の札が 1 行のまま横にはみ出していた(幅 280 で「点灯チェックのタイミング」が 17px)。その幅だけ札の字を文節で折って枠の中に入れる(300 以上は今までどおり 1 行)。字は変えない。根拠=https://developer.chrome.com/blog/css-i18n-features ・ https://developer.mozilla.org/ja/docs/Web/CSS/white-space */
 @media (max-width:299px){.jbz a{max-width:100%}.jbz .jbw>span{white-space:normal;word-break:auto-phrase}}
+
+/* 12/29 7 時の回:上の帯の「次はこれ」(#tz-x)と「できた」の札の「次にやること」(#jb-nx)も、Safari(iPhone)で語の途中で折れていた(auto-phrase が効かない)=役ごとの順番の題と同じく keep-all にして、<wbr>(NW の表 WB=文節の切れ目と「・」の後)の所だけで折る。幅が足りない時だけ break-word */
+.tz-x b,.jb-cnt .s{word-break:keep-all;overflow-wrap:break-word}
 </style>
 </head>
 <body>
