@@ -3538,7 +3538,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     <li><b>もう<wbr>1面も<wbr>単管などの<wbr>仕込みが<wbr>済んでいれば、<wbr>そのまま<wbr>組む</b><span>点灯チェックは、<wbr>最後に<wbr>まとめてでも<wbr>いい。<wbr>いつやるかは、<wbr>始める前に<wbr>チーフが<wbr>決めて<wbr>伝える</span></li>
   </ol>
   <div class="gn"><div class="topic">手を分ける時</div><div class="g"><b>GOOD</b><span>「◯◯さん、<wbr>2段目まで<wbr>来たので、<wbr>ここから<wbr>プロセッサーと<wbr>長引きを<wbr>お願いします。<wbr>終わったら<wbr>声かけて<wbr>ください」</span></div><div class="x"><b>NG</b><span>全員で<wbr>1面目に<wbr>張り付いて、<wbr>プロセッサーと<wbr>長引きが<wbr>最後に<wbr>残る</span></div></div>
-  <p class="nm-alt"><b>時間が<wbr>かかりそうな<wbr>時は</b>、<wbr>先に<wbr>プロセッサーと<wbr>本線を<wbr>引き回し、<wbr>立ち上げて<wbr>チェックする<wbr>（光らせる前に<wbr>「光らせます」と<wbr>声をかけるのは<wbr>同じ）。<wbr>どちらで<wbr>行くかは、<wbr>現場に<wbr>合わせて<wbr>チーフが<wbr>決める。</p>
+  <p class="nm-alt"><b>時間が<wbr>かかりそうな<wbr>時は</b>、<wbr>先に<wbr>プロセッサーと<wbr>本線を<wbr>引き回し、<wbr>立ち上げて<wbr>チェックする<wbr>（光らせる前に、<wbr>必ず<wbr>「光らせます」と<wbr>声をかける）。<wbr>どちらで<wbr>行くかは、<wbr>現場に<wbr>合わせて<wbr>チーフが<wbr>決める。</p>
 </section>
     <details class="more"><summary>くわしく<span>チェック 11</span></summary>
     <ul class="chk">
@@ -4251,7 +4251,7 @@ article.ph{scroll-margin-top:var(--rolem,120px)}
 /* 行の頭に「ー」や小さい「ッ」「ョ」が来ないように(12/25 13 時の回。日本語の行頭の決まり=line-break:strict。折る所が 1 字前にずれるだけで字は変えない) */
 body{line-break:strict}
 /* 段・場面・図の箱へ直接飛んだ時(12/27 16 時の回):幅 859 以下も、頭を上の帯の下の端から 8px に(幅 860 以上と同じ空き)。前の物の尻尾がのぞかない・幅 561〜859 で箱の頭が帯の下に隠れない。--rolem は 56) の script。JS なしは前の 150px */
-@media (max-width:859px){.step,.scene,.fj,.fs,.fig-a,.zl,.ft,.fz,.fh,#sakiyomi,#base,#claim,#led-kanagu,.box.m2[id],#anken-renraku,#oshiekata{scroll-margin-top:calc(var(--rolem,142px) + 8px)}}
+@media (max-width:859px){.step,.scene,.fj,.fs,.fig-a,.zl,.ft,.fz,.fh,#sakiyomi,#base,#claim,#led-kanagu,.box.m2[id],#anken-renraku,#oshiekata,#nimen{scroll-margin-top:calc(var(--rolem,142px) + 8px)}}
 /* くわしくのチェックの 1 行へ直接飛んだ時も(12/27 19 時の回):幅 859 以下で、その行の薄い色の縁(6px)の上の端を上の帯の下の端から 8px に(段・場面・図と同じ空き)。前の行の尻尾がのぞかない。input は行の頭から 9px 下=+23px。JS なしは前の 150px */
 @media (max-width:859px){ul.chk input{scroll-margin-top:calc(var(--rolem,127px) + 23px)}}</style>
 </body></html>
