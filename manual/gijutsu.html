@@ -10,7 +10,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* 司令室と同じ色と字:数字は LED の点の字、状態はタリーランプ、線は信号の流れ */
   color-scheme:dark;
   --ink:#0d0a14; --panel:#161222; --panel-2:#1e1930; --rule:#2e2747;
   --text:#f3eef9; --muted:#a199b8;
@@ -31,7 +30,6 @@ h1,h2,h3,p{margin:0}
 .wrap{max-width:1120px;margin:0 auto;padding:14px 14px 56px;display:grid;gap:16px}
 .led{font-family:var(--f-led);font-variant-numeric:tabular-nums;letter-spacing:.03em}
 
-/* 上の帯 */
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:var(--text)}
 .brand svg{width:38px;height:26px;color:var(--lotus);flex:none}
@@ -45,7 +43,6 @@ h1,h2,h3,p{margin:0}
 .nav a{flex:none;text-decoration:none;color:var(--muted);font-size:13px;font-weight:700;border:1px solid var(--rule);border-radius:999px;padding:6px 13px;background:var(--panel);white-space:nowrap}
 .nav a.cur,.nav a:hover{color:var(--ink);background:var(--text);border-color:var(--text)}
 
-/* 見出しと文 */
 .hero{display:grid;gap:8px}
 .hero h1{font-size:clamp(24px,6.4vw,38px);font-weight:900;line-height:1.3;letter-spacing:.02em}
 .hero p{color:var(--muted);font-size:15px}
@@ -60,7 +57,6 @@ h1,h2,h3,p{margin:0}
 ul.pl,ol.pl{margin:0;padding-left:1.25em;display:grid;gap:6px}
 .hl{color:var(--amber);font-weight:900}
 
-/* 数字の札 */
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .tile{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:10px 12px;min-width:0}
 .tile .k{font-size:11px;color:var(--muted);letter-spacing:.04em;line-height:1.4}
@@ -69,7 +65,6 @@ ul.pl,ol.pl{margin:0;padding-left:1.25em;display:grid;gap:6px}
 .tile .s{font-size:11px;color:var(--muted);line-height:1.4}
 @media(min-width:720px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
-/* 切り替え */
 .seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:14px;padding:3px;background:var(--panel);gap:2px}
 .seg button{border:0;background:transparent;padding:8px 14px;border-radius:11px;font-weight:700;font-size:14px;color:var(--muted);cursor:pointer;line-height:1.3}
 .seg button[aria-pressed="true"]{background:var(--text);color:var(--ink)}
@@ -78,7 +73,6 @@ ul.pl,ol.pl{margin:0;padding-left:1.25em;display:grid;gap:6px}
 button.chip{cursor:pointer;font-weight:700;padding:6px 12px;font-size:13px}
 button.chip[aria-pressed="true"]{background:var(--text);color:var(--ink);border-color:var(--text)}
 
-/* 系統図(幹から枝へ) */
 .stage{position:relative;overflow:hidden;border:1px solid var(--rule);border-radius:16px;padding:14px 12px 14px;
   background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.055) 1px,transparent 1.6px) 0 0/9px 9px,linear-gradient(180deg,#181327,#110d1c)}
 .stage-h{display:flex;justify-content:space-between;gap:8px;font-family:var(--f-led);font-size:11px;color:var(--muted);letter-spacing:.1em;margin-bottom:10px;position:relative}
@@ -120,7 +114,6 @@ button.chip[aria-pressed="true"]{background:var(--text);color:var(--ink);border-
 .btn{display:inline-flex;align-items:center;gap:6px;justify-self:start;text-decoration:none;font-weight:900;font-size:14px;color:var(--ink);background:var(--text);border:0;border-radius:999px;padding:9px 16px;cursor:pointer;line-height:1.3}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--rule)}
 
-/* 札の並び */
 .grid{display:grid;gap:10px}
 @media(min-width:720px){.grid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .box{--c:var(--rule);background:var(--panel);border:1px solid var(--rule);border-top:2px solid var(--c);border-radius:12px;padding:12px 14px;display:grid;gap:6px;align-content:start;min-width:0}
@@ -132,7 +125,6 @@ a.box{text-decoration:none;color:var(--text)}
 a.box:hover{box-shadow:0 0 0 1px var(--c),0 0 20px -6px var(--c)}
 .big{font-family:var(--f-led);font-size:26px;color:var(--amber);line-height:1.2}
 
-/* 表(狭い画面では札になる) */
 .t{width:100%;border-collapse:collapse;font-size:14.5px}
 .t th,.t td{border-bottom:1px solid var(--rule);padding:9px 10px;text-align:left;vertical-align:top;line-height:1.6}
 .t thead th{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.04em;background:var(--panel)}
@@ -147,7 +139,6 @@ a.box:hover{box-shadow:0 0 0 1px var(--c),0 0 20px -6px var(--c)}
   .t td:first-child{font-weight:900;font-size:15.5px}
 }
 
-/* 畳む */
 details.fold{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:0 14px}
 details.fold>summary{cursor:pointer;font-weight:900;padding:11px 0;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px}
 details.fold>summary::-webkit-details-marker{display:none}
@@ -155,7 +146,6 @@ details.fold>summary::after{content:"＋";font-family:var(--f-led);color:var(--m
 details.fold[open]>summary::after{content:"－"}
 details.fold>.in{padding:0 0 14px;display:grid;gap:8px;font-size:14.5px}
 
-/* そのまま使う文(コピー) */
 .tpl{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:10px 12px;display:grid;gap:6px;min-width:0}
 .tpl .th{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
 .tpl .th b{font-size:13px;color:var(--cyan);font-weight:900;line-height:1.4}
@@ -180,7 +170,6 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 @media print{.nav,.clock,.cp{display:none}body{background:#fff;color:#000}}
 
 .nav.sub{position:static;z-index:auto;border-bottom:0;background:transparent;padding-top:4px}
-/* 12/26 19 時の回:フッターの「入口へ戻る」を押しやすく(押せる所を上下 5px・左右 3px 広げる。行の高さは変えない。WCAG 2.5.8 の 24px 以上)*/
 .foot a{display:inline-block;padding:5px 3px;margin:-5px -3px}
 .loop{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;font-weight:700}
 .loop span{border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:4px 11px}
@@ -235,7 +224,6 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 .kref span{flex-basis:100%;font-family:"DotGothic16",monospace;font-size:12px;color:var(--amber)}
 .kref a.chip{text-decoration:none;font-weight:700;font-size:13px;padding:8px 12px;border-radius:10px;border-color:var(--amber);color:var(--amber);background:transparent}
 .kref a.chip::after{content:" ›"}
-/* 図・写真・表へ直接飛ぶ札(型の .fg と同じ形) */
 .fgs{display:flex;flex-wrap:wrap;gap:8px}
 #isofg{margin:0 0 10px}
 .fg{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 14px 4px 6px;border-radius:999px;border:1px solid #706890;background:color-mix(in srgb,var(--amber) 10%,transparent);color:var(--text);font-size:14px;font-weight:700;line-height:1.35;text-decoration:none}
@@ -244,7 +232,6 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 @media (hover:hover){.fg:hover{border-color:var(--amber)}}
 .fgn{display:inline-block;margin-left:8px;color:var(--amber);font-weight:700}
 .tr .fgs{margin-top:10px}
-/* 写真つきの名前(ステップの中)→ 機材マニュアル */
 .nsf{margin:0;padding:8px 12px;border-radius:10px;background:#3a1a20;color:#ffd9d3;font-size:14px;line-height:1.65}.nsf b{display:block;font-size:12px;letter-spacing:.06em}
 .nms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(138px,100%),1fr));gap:8px}
 .nm{display:flex;align-items:center;gap:6px;min-width:0;min-height:54px;padding:5px 4px 5px 5px;border:1px solid #706890;border-radius:12px;background:var(--panel-2);color:var(--text);font-size:13.5px;font-weight:700;line-height:1.3;text-decoration:none}
@@ -256,7 +243,6 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 .st,#dan-kotoba{scroll-margin-top:14px}
 .fz{display:flex;flex-wrap:wrap;gap:0 14px}.fz a{display:inline-flex;align-items:center;min-height:40px;color:var(--amber);font-size:14px;font-weight:700;text-underline-offset:3px}
 
-/* ステップ10の図「計算は、面ごとに1つずつ」(12/23 19 時の回。class の頭 kk-) */
 .kk{margin:0;padding:12px;border:1px solid var(--rule);border-radius:12px;background:#120e1c;display:grid;gap:10px}
 .kk-h{margin:0;font-size:15px;font-weight:800;line-height:1.5;word-break:auto-phrase}.kk-h b{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:999px;background:var(--amber);color:var(--ink);font-size:12px;vertical-align:2px}
 .kk-s{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}
@@ -272,30 +258,24 @@ body.paused .wire.flow,body.paused .lamp.on{animation-play-state:paused}
 @media (max-width:620px){.kk-f{grid-template-columns:repeat(2,minmax(0,1fr))}.kk-f li:nth-child(3)::before{display:none}}
 @media (max-width:360px){.kk-f{grid-template-columns:1fr}.kk-f li::before{display:none}}
 .kk-d{fill:var(--amber);font-size:12px;font-weight:700}
-/* ステップ6の図「画を合わせるのは、大きさ・色・形式」(12/23 22 時の回。.kk の部品をそのまま使う) */
 .kk-g3{grid-template-columns:repeat(3,minmax(0,1fr))}.kk-g3 li::before{display:none}
 .kk-o2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .kk-sub{margin:4px 0 0;font-size:14px;font-weight:800;line-height:1.5;color:var(--amber);word-break:auto-phrase}
 .kk-fr{fill:none;stroke:var(--cyan);stroke-width:1.2}.kk-c.kk-am{fill:var(--amber)}
 @media (max-width:520px){.kk-g3{grid-template-columns:1fr}}
 @media (max-width:360px){.kk-o2{grid-template-columns:1fr}.kk-o2 li::before{display:none}}
-/* ステップ9の図「2台以上で組む時は、倉庫で先に」(12/24 01 時の回。.kk の部品をそのまま使う) */
 .kk-g2{grid-template-columns:repeat(2,minmax(0,1fr))}.kk-g2 li::before{display:none}
 .kk-ln{stroke:var(--cyan);stroke-width:2}.kk-n{fill:var(--text);font-size:12px;font-weight:700}.kk-ok{fill:none;stroke:var(--amber);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:360px){.kk-g2{grid-template-columns:1fr}}
-/* ステップ5の図「大きい画面は、3段ほど組むごとに点ける」(12/24 04 時の回。.kk の部品をそのまま使う) */
 .kk-lt{fill:#1d4a57;stroke:var(--cyan);stroke-width:1.2}.kk-ngt{fill:#3a1620;stroke:var(--on);stroke-width:1.6}.kk-ngx{fill:#ff8f84;font-size:10px;font-weight:800}
 .kk-tr{fill:#3a3258}.kk-c.kk-rd{fill:#ff8f84}.kk-dn{fill:none;stroke:var(--on);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.kk-ld line{stroke:var(--amber);stroke-width:2;stroke-linecap:round}
 .kk .kk-x+.kk-x{margin-top:-4px}
 #dan-5-zu .kk-ng,#dan-5-zu .kk-x{word-break:auto-phrase}
 
-/* 12/26 1 時の回:スマホの幅で長音「ー」・小さいカナ(っ・ェ など)が行の頭に来ないように(入口・動き・型・立ち回りと同じ 1 行。字は変えない)。根拠=https://developer.mozilla.org/ja/docs/Web/CSS/line-break */
 body{line-break:strict}
-/* 12/26 22 時の回:上の札「次にやるステップ」(#nx)を文節で折る(「運ぶ・置/く・しまう」「よく出るタ/イル」など語の途中で折れていた)。大きさ 18px は前の style 属性から移した。幅 340 以下は 17px=「運ぶ・置く・/しまう」を 2 行に収める(18px の文節だと 3 行)。auto-phrase は Chrome・Android だけ効く(Safari は今までどおり)。根拠=MDN word-break https://developer.mozilla.org/en-US/docs/Web/CSS/word-break */
 .tile #nx{font-size:18px;word-break:auto-phrase}
 @media(max-width:340px){.tile #nx{font-size:17px}}
 
-/* 上の帯(型・立ち回り・技術・決まりの 4 ページ):スマホで、時計だけの段をなくして 1 段に/目次 7 つを全部見せる(前は 3 つだけ見えて、今いるページの札も画面の外だった)。長い名前は短くし、読み上げは元の名前のまま */
 .nav i.w,.brand i.w{font-style:normal}
 @media(max-width:719px){
   .nav:not(.sub){gap:5px;padding:6px 10px}
@@ -315,7 +295,6 @@ body{line-break:strict}
   .nav:not(.sub) a{font-size:12px;padding:0 2px;min-width:36px}
 }
 @media(max-width:319px){.nav:not(.sub){gap:3px;padding:6px 8px}.nav:not(.sub) a{font-size:11.5px;padding:0 1px;min-width:34px}}
-/* 2 段目(このページの目次):スマホで端が切れないように、全部を 1 段に入れる。入りきらない端末では折り返す */
 .nav.sub i{font-style:normal}.nav.sub i.n{display:none}
 @media(max-width:479px){
   .nav.sub{flex-wrap:wrap;gap:5px;padding:4px 10px 8px}
@@ -385,7 +364,6 @@ body{line-break:strict}
 
 <script>window.DATA={"loop":["名前が言える","出せる・しまえる","つなげる","点けて確かめる","人に説明できる"],"steps":[{"n":"1","period":"入社〜1か月","title":"運ぶ・置く・しまう","items":["カーゴ/ザル","ケースと蓋・番号","ダンディ(台車)","脚立","バミリ","入庫の4手順","NGの分け方","光ケーブルの掃除"],"goal":"言われた物を倉庫から迷わず出し、決まった場所へ正しく戻せる。","tip":"タイルとケーブルは種類・大きさ・通称まで覚えて、まず先輩どうしの会話についていけるようにする。"},{"n":"2","period":"〜3か月","title":"線と電源の名前と向き","items":["イーサコン/CAT6","光ケーブル(QUAD・DUO・Opticon)","SDI/HDMI/DVI","ODUケーブル","ソカペ","スパイダー","TRUE(トゥルーコン)","カムロック","ビームケーブル","電源ボックス","絶縁トランス(容量の見分け)"],"goal":"ケーブルと電源を名前で呼び分け、向きを間違えずに奥まで挿せる。","tip":"絶縁トランスは、容量の表示を読んでから運ぶ(取り違えたことがある)。ソカペは挿したら、甘刺しがないか手で確かめる。"},{"n":"3","period":"〜6か月","title":"金具と組み方","items":["カニ/黄ガニ","レール","吊り金具・バンパー","突き出し金具","自立金具(田の字・チューリップ・ウエイト)","単管","ラッシング","インシュロック","角度プレート"],"goal":"吊りと自立の金具を名前で出せて、指示どおりに組める。","tip":"自立は水平と画面の通りを見て、1段目だけでなく2段目でも水平を取る。"},{"n":"4","period":"〜6か月","title":"よく出るタイル","items":["DP2.6","DM2.6","CLI3.9/CLO3.9","CLM10(E/F/G/Z)","JDI","ロックの位置","full/half の違い","モジュール交換","ケースの枚数"],"goal":"よく出るタイルを1枚ずつ、ロック・モジュール交換・ケース入れまでできる。","tip":"CLI3.9 と CLO3.9 はNG交換のたびに入れ替わりやすいから、型番を読んでからケースへ戻す。"},{"n":"5","period":"〜1年","title":"点ける","items":["iSet/LED VISION","Z6・Z6 Pro","Z5","S4F","H10","レイアウト","マッピング","パラメーター","Main/BU(メインとバックアップ)","段ごとチェック"],"goal":"プロセッサーからタイルを読み込ませ、3段ほど組むごとに点灯を確かめられる。","tip":"組み切ってから点けると、直すのにLEDを下げて脚立を出すことになるから、3段ほど組むごとに点けて確かめる。"},{"n":"6","period":"〜1年半","title":"画を合わせる","items":["ImagePro/ImagePro 4K","VIO4K","スケーリング","チャート合わせ","色調整","黒浮き・白浮き","形式(p/i・59.94/60)"],"goal":"届いた映像を画面の大きさと色に合わせ、形式の違いに気づいて直せる。","tip":"黒が白っぽい時は、リセットの前に送出側のカラースペースを確かめ、違えば合わせる。"},{"n":"7","period":"〜2年","title":"ROE系","items":["SX40","Tessera S4","S8","XD","Tessera Remote","CB5","Ruby-C","GP2.6","V8S/V8T"],"goal":"ROE系のタイルとプロセッサーを、正しい順番で立ち上げて点けられる。","tip":"ROE は先にプロセッサー、あとでタイルの順で、メインが立ち上がってからバックアップを挿す。"},{"n":"8","period":"〜2年","title":"床LED","items":["CLF系(床LED)","レール","リフター・花道","マスク","ガンマ","雨養生"],"goal":"床LEDをレールに敷き、向きと外し方を間違えずに点けて撤去できる。","tip":"床タイルは片側から一気に剥がすと脚のネジが折れるから、レールとの間を少しずつ外してから剥がす。外し方は機種で違うので、始める前にチーフに聞く。"},{"n":"9","period":"〜2年半","title":"同期・送出・オペ","items":["Sync Generator/GENLOCK","Resolume Arena","スイッチャー","歌詞出し","モニターばら撒き"],"goal":"複数の映像の同期を取り、送出と切り替え、モニターへの配りができる。","tip":"分配や同期を2台以上で組む時は、現場でいきなりやらず倉庫で先に検証しておく。"},{"n":"10","period":"〜3年","title":"チーフの計算と資料","items":["タイルのドット数","ピック・レール・ポートの計算","重さ","ケーブル本数","電源配分","積み図","機材リスト","人数"],"goal":"図面から機材・ケーブル・電源の数を出し、積み図と機材リストを作れる。","tip":"数は左右対称だと思い込まずに面ごとに1つずつ出し、ケーブルの長さは準備の段階で精査する。"},{"n":"随時","period":"随時","title":"特殊な機材","items":["ecodot(メッシュ)","チェンスラ(チェーンスライダー)","キネシス","開閉・昇降LED","パワーリフト"],"goal":"特殊な機材の現場が入った時に、扱いと注意点を先に確かめて動ける。","tip":"動く画面はケーブルが挟まらない導線を先に決め、画面の動きを考えて配線する。"}],"swap":["入る現場が決まったら、その機材のステップを先取りしてよい。同じ機材・同じ形の現場のレポートを先に読んで現場感をつける。","撤去だけの参加でも、資料を読んでから入る。","使ったことのないタイル・金具は、現場の前に倉庫で一度触っておく。","現場で出たトラブルは、倉庫で再現してノートに残す。"],"freq":[{"name":"フロア・床LED","note":"床に敷くLEDの総称。倉庫でも現場でも一番多く出る言葉で、置き場の意味で言うこともある。"},{"name":"カーゴ/ザル","note":"運搬に使う入れ物。倉庫の入出庫で毎日のように出る。"},{"name":"プロセッサー","note":"現場のシステムの話の中心。機種の名前(Z6・SX40 など)でも呼ぶ。"},{"name":"バミリ","note":"目印に貼るテープ。ケーブルの両端の印やNGの印で出る。"},{"name":"レール","note":"吊りにも床LEDにも使う。倉庫でも現場でもよく出る。"},{"name":"モニター(ばら撒き含む)","note":"現場であちこちに置くモニター。現場の話で多い。"},{"name":"光ケーブル(Opticon・QUAD・DUO)","note":"信号を送る線。掃除・交換・差し口の話でよく出る。"},{"name":"自立金具(田の字・チューリップ・ウエイト)","note":"吊らずに立てる時の金具。現場で多い言葉。"},{"name":"トラス","note":"吊りの話で出る。現場で多い言葉。"},{"name":"JDI(JDI5.9・JDO3.9)","note":"倉庫のメンテと入出庫でよく出るタイル。背面の扱いに注意。"},{"name":"絶縁トランス","note":"電源の話の最初に出る。倉庫では容量の見分けが要る。"},{"name":"電源ボックス(電ボ・4ch・PDU)","note":"電源を分ける箱。現場の電源の話で出る。"},{"name":"カニ/黄ガニ/クランプ","note":"留める金具。倉庫でも現場でも出る。"},{"name":"SDI(12G含む)","note":"映像の信号線。現場のシステムの話で多い。"},{"name":"H10/H5/H2","note":"光と分配の機材。現場のシステムと、信号トラブルの話で出る。"},{"name":"雨養生・養生","note":"野外と床LEDで出る。濡らさない・乾かして戻すの話。"},{"name":"CLI3.9/CLO3.9","note":"倉庫でよく出るタイル。2つが入れ替わりやすい。"},{"name":"イーサコン/CAT6","note":"タイルへ信号を送る線。差し間違いの話でよく出る。"},{"name":"DP2.6","note":"倉庫のメンテと入出庫でよく出るタイル。"},{"name":"CLM10(E/F/G/Z type)","note":"現場でよく出るタイル。型が替わるとケーブルも替わる。"},{"name":"単管","note":"現場の組みで出る。長さの精査が要る。"},{"name":"HDMI/DVI","note":"入力の線。挿さっている種類を目で見る。"},{"name":"コンバーター/変換","note":"線の種類や形式を変える。数パターン持って行く。"},{"name":"イメプロ(ImagePro II・4K)","note":"スケーリングと形式の変換で出る。"},{"name":"iSet/LED VISION/カラーアダプト","note":"タイルを読み込み、色を合わせる制御ソフト。"}],"isolate":[{"step":"止めるか続けるかを責任者と決める","why":"本番中は無断で触らない決まりで、再起動・設定送信・初期化は責任者の判断だから。"},{"step":"どこまで正常かを見る(テストパターン→別PC直結→本線)","why":"どこから症状が乗るかが分かると、疑う範囲を絞れるから。"},{"step":"物理から見る(甘刺し・差し間違い・ケーブル長・コネクターの汚れ)","why":"設定をあれこれ疑った末に、差し間違いや甘刺しだった記録があるから。"},{"step":"経路を1本ずつ替える","why":"一度に2か所替えると、どちらで変わったのか分からなくなるから。"},{"step":"形式を合わせる(解像度・p/i・59.94/60・カラースペース・フレームレート)","why":"機材をリセットしても直らず、形式を合わせて直った記録があるから。"},{"step":"設定の持ち越しを疑う(前の現場の設定・パラメーターの版・ソフトの Build・同時起動)","why":"前の設定がプロセッサーに残り、PCの変更が反映されなかった記録があるから。"},{"step":"交換は最後にする","why":"交換で直っても、それで原因が確定したことにはならないから。"},{"step":"動画・写真で証拠を残し、番号と症状を倉庫へ伝える","why":"倉庫で再現しないNGは、出た時の状況が分からないと検証できないから。"}],"troubles":[{"cat":"fall","sym":"吊りのタイルを外す時","cause":"交換したタイルは、裏のロックがかからず磁石だけで付いていることがある。","fix":"","prevent":"外す前に毎回、ロックを自分の目で見る。交換したタイルはロックまで自分で確かめる。前後に脚立を立て、支える人と外す人を分ける。","where":"tile"},{"cat":"fall","sym":"リフターに組み込むLEDの固定","cause":"インシュロックの止めが甘く、載せる台が狭いと落ちる。","fix":"","prevent":"止め方を最初に全員で統一し、引き寄せるのでなく上に引き上げる形で止める。","where":"rig"},{"cat":"fall","sym":"リフターでケースを重ねて運ぶ時","cause":"","fix":"","prevent":"使うリフターの条件を荷役の責任者に確かめてから載せる。","where":"rig"},{"cat":"fall","sym":"床タイルを剥がしたら脚のネジが折れた","cause":"片側から一気に剥がした。別の型の床と同じ扱いをしていて、外し方の説明が足りなかった。","fix":"レールとタイルの間を少しずつ外してから剥がす。","prevent":"機種ごとの外し方を、作業の前に全員へ説明する。","where":"tile"},{"cat":"fall","sym":"JDI の背面に傷がつく","cause":"背面は傷がつきやすい。","fix":"","prevent":"ぶつけない。持つ場所を決めて持つ。","where":"tile"},{"cat":"souko","sym":"風の強い日の鉄扉","cause":"風であおられて急に閉まる。","fix":"","prevent":"扉は「カチッ」と音がするまで手で閉める。","where":"souko"},{"cat":"wiring","sym":"縦の流れがおかしい","cause":"バックアップとメインの差し間違い。イーサコンを延長した時にバミリを貼り間違えた疑い。","fix":"正しく差し直した。","prevent":"主系・予備系と両端のラベルを、配線図と照らし合わせる。","where":"link"},{"cat":"wiring","sym":"カラーバーが出ず作業が止まった","cause":"イーサコンの差し間違い。結線の担当どうしで認識がそろっていなかった。","fix":"","prevent":"直前の変更は、全員でそろえてから結線する。","where":"link"},{"cat":"wiring","sym":"3段目だけ電源が立ち上がらない","cause":"まだ分かっていない(テスターでは問題なし、立ち上げ直しでも直らなかった)。","fix":"LEDを下げ、脚立でタイルのケーブルをつなぎ直して解消。","prevent":"3段ほど組むごとに点灯を確かめてから次へ進む。","where":"link"},{"cat":"wiring","sym":"つなぎ忘れが数か所見つかった","cause":"チェックなしで組み進めた。","fix":"","prevent":"ダブルチェックをして、パラメーターは自分の目で確かめる。","where":"link"},{"cat":"wiring","sym":"床の一部モジュールが映らない","cause":"タイル裏の基板コネクターが外れていた。基板が緩むとボーダーラインが出る。","fix":"コネクターを差し直し、基板を押し込んだ。","prevent":"","where":"tile"},{"cat":"wiring","sym":"最後のタイルまで信号が届かない","cause":"信号ケーブルが長すぎた。","fix":"","prevent":"末端が届かない時は、ケーブルの長さを疑う。","where":"link"},{"cat":"wiring","sym":"ソカペや ODU が甘刺しになっている","cause":"奥まで入っていない。ODU は甘刺しが起きやすい。","fix":"設営後の空き時間に確かめた。","prevent":"毎朝、甘刺しチェックをする。","where":"power"},{"cat":"wiring","sym":"上段のNGが、上がると直前で消える","cause":"まだ分かっていない。高所作業車で上がると消えるため、段を特定できなかった。","fix":"疑わしい2枚とも交換した。","prevent":"エラーは出ている間に動画・画像で証拠を残す。","where":"tile"},{"cat":"signal","sym":"H10 が信号を受けない","cause":"Z5 の出力設定が Network で、光側に出ていなかった(fiber にするとイーサコン側に出ない)。","fix":"両方ともイーサコン出力に変え、基地に H10 を1台足して TX として使った。","prevent":"出力の方式は、図面の段階で確かめる。","where":"processor"},{"cat":"signal","sym":"光の信号が不安定","cause":"まだ分かっていない。","fix":"光コンバーターの差し口1・2を入れ替えたら安定し、戻しても安定した。","prevent":"原因が分からないまま直った時も、記録して責任者へ伝える。","where":"link"},{"cat":"signal","sym":"プロンプターPCの信号を卓で受けられない","cause":"まだ分かっていない。","fix":"ImagePro II を足して、1080/60p を 1080/59.94i に変換した。","prevent":"形式を事前に合わせておく。","where":"source"},{"cat":"signal","sym":"12G SDI がノーシグナルになる","cause":"分配器からの距離が長く、信号が減衰した。","fix":"途中に分配器を入れて1区間を短くし、その後は TX/RX で解決した。","prevent":"基地の位置によっては、12G SDI と光の変換を持って行く。","where":"link"},{"cat":"signal","sym":"PCとプロセッサーの接続が切れる","cause":"前の設定がプロセッサーに残り、PCで変えた内容が反映されなかった。","fix":"factory reset して作り直した(初期化は全設定が消えるおそれがあり、責任者の判断でやる)。","prevent":"","where":"processor"},{"cat":"signal","sym":"制御ソフトを2つ開くとタイルを読まない","cause":"iSet と LED VISION を同時に開いていた。","fix":"片方ずつ開いて使う。","prevent":"制御ソフトは、使う片方だけを開く。","where":"processor"},{"cat":"signal","sym":"朝 iSet を立ち上げるとLEDを全部読まない","cause":"バックアップを挿したまま、プロセッサーより先に iSet を立ち上げたという推定(未確定)。","fix":"全電源を落として再起動した。","prevent":"","where":"processor"},{"cat":"signal","sym":"XD 間の接続がつながったり切れたりする","cause":"メインとバックアップを同時に挿して電源を上げた。","fix":"マッピングが済んだ状態でメインだけをつなぎ、立ち上がってからバックアップを挿した。","prevent":"ROE は先にプロセッサー、あとでタイルの順で立ち上げる。","where":"receiver"},{"cat":"signal","sym":"Colorlight で立ち上げ順を間違えやすい","cause":"立ち上げの順番が機種によって逆になる。","fix":"","prevent":"立ち上げ順は機種ごとに責任者へ確かめる。","where":"processor"},{"cat":"signal","sym":"調整用PCがフリーズした","cause":"まだ分かっていない。","fix":"別のPC(ソフトの版が違う物)に切り替えた。","prevent":"予備のPCを用意し、ソフトの版を記録しておく(iSet は同じ番号でも Build で扱いが違う)。","where":"processor"},{"cat":"signal","sym":"入力ケーブルの見落とし・HD予定が4K設定","cause":"まだ分かっていない。","fix":"","prevent":"設定を触る前に、物理の経路と求められた仕様を照らし合わせる。","where":"link"},{"cat":"signal","sym":"SDI-光変換の入力が逆、LOOP OUT がちらつく","cause":"入力1・2が入れ替わっていた。ちらつきは接触不良の疑い(未確定)。","fix":"内部の光を入れ替えて戻した。","prevent":"管理表にNGと症状を書く。","where":"link"},{"cat":"picture","sym":"黄色い線と黒浮きが出る","cause":"コンバーターと S4 の組み合わせで出た例がある。","fix":"コンバーターを ImagePro に替えた。","prevent":"","where":"processor"},{"cat":"picture","sym":"ガンマを送っても色味が合わない","cause":"PCに入っていたパラメーターが古かった。full と half の明るさが合わない時も同じ。","fix":"メーカーから新しいパラメーターをもらって書き直し、最新を流した。","prevent":"パラメーターの版を管理する。","where":"processor"},{"cat":"picture","sym":"小さいクロップで画が震える・円の線が汚い","cause":"小さすぎるクロップ、またはプロセッサー(Z5)側でのスケーリング。","fix":"ImagePro などのスケーラーでリサイズした。","prevent":"","where":"processor"},{"cat":"picture","sym":"分配した素材の同期が取れない","cause":"まだ分かっていない(VIO4K の OUT に同期信号を乗せる設定で解消)。","fix":"VIO4K の OUT に同期信号を乗せた(倉庫で検証)。素材のずれには GENLOCK と Sync Generator(通して入れる)を使う。","prevent":"2台以上で組む時は、事前に倉庫で検証する。","where":"processor"},{"cat":"picture","sym":"バックアップ信号を入れると映像がカクカク","cause":"バックアップ信号が原因。","fix":"バックアップを抜いて解消した。","prevent":"","where":"link"},{"cat":"picture","sym":"カメラの映像がカクカクする","cause":"カメラと映像のフレームレートが合っていなかった。","fix":"フレームレートを統一した。","prevent":"","where":"source"},{"cat":"picture","sym":"黒に赤や青のノイズ・ちらつきが出る","cause":"まだ分かっていない。別PCの直結とテストパターンでは出ないため、FOH側の出力か光ケーブルと推定。","fix":"分配器を外す→HDMI交換→プロセッサー交換の順に試したが直らなかった。","prevent":"切り分けの順番を決め、試すたびに報告する。","where":"source"},{"cat":"picture","sym":"床タイルが一瞬ちらつく(ボーダーノイズ)","cause":"マスク交換の時のFW更新の後に数枚出た例がある(レシーバー側)。","fix":"タイルごと交換した。","prevent":"","where":"tile"},{"cat":"picture","sym":"S8 の SDI 入力でノイズが出る","cause":"まだ分かっていない(倉庫の検証では再現しなかった)。","fix":"様子見とした。","prevent":"倉庫で再現しないNGは、どういう状況で出たかを詳しく伝える。","where":"processor"},{"cat":"picture","sym":"暗いシーンで XD 前面の緑の光が目立つ","cause":"XD の前面パネルの光。","fix":"調整用PCから前面パネルを消した(操作は電話で案内)。","prevent":"暗転のある現場では、前面の光が客席から見えないよう黒で養生する。インジケーターを消した時は、撤去前に ON に戻してから電源を落とす。","where":"receiver"},{"cat":"mech","sym":"自立の水平が取れず交換のたびにドットNG","cause":"まだ分かっていない。","fix":"","prevent":"1段目だけでなく2段目でも水平を取り、直らなければ中断する。","where":"rig"},{"cat":"mech","sym":"外アールで単管の長さが足りない","cause":"持って行った単管の長さが足りなかった。","fix":"現場で継ぎ足した。","prevent":"","where":"rig"},{"cat":"mech","sym":"仮組みで磁石がリフターの縁に当たる","cause":"タイルの磁石の部分がリフターの縁に干渉した。","fix":"当たるタイルの磁石を外し、配線を横渡りから縦渡りに変えた。","prevent":"仮組みで見つけた違いは、全員に共有する。","where":"rig"},{"cat":"plan","sym":"ケーブル長の精査不足で仕込みが遅れた","cause":"準備の段階でケーブルの長さを精査していなかった。","fix":"","prevent":"準備で長さを精査して変換は数パターン持ち、開閉などで動く所は光でなくイーサコンにする。","where":"plan"},{"cat":"plan","sym":"撤去で忘れ物が続いた","cause":"焦って撤去した。","fix":"","prevent":"最終確認の時間を取れるよう、先に相談しておく。","where":"plan"},{"cat":"plan","sym":"工具を積んだ後に吊り替えを頼まれた","cause":"個人の工具まで積み終えた後に依頼が来た。","fix":"","prevent":"残す工具を、積み込みの前に決めておく。","where":"plan"},{"cat":"souko","sym":"絶縁トランスの容量を取り違えた","cause":"容量の違うトランスの取り違え。","fix":"ラベルを貼って区別できるようにした。","prevent":"表示の容量を読んでから出す。","where":"souko"},{"cat":"souko","sym":"二人で確認したのに誤出庫した","cause":"見ていた機材表が旧い版だった。","fix":"","prevent":"書き込みのある原本の機材リストを正にして、出庫と片付けで照合する。","where":"souko"},{"cat":"souko","sym":"借りたケーブルの数が合わない","cause":"借りた物・貸した物の数は、表記と合わないことがある。","fix":"","prevent":"届いたらその場で数え、違えばすぐ報告する。","where":"souko"},{"cat":"souko","sym":"野外から戻ったケースが濡れている","cause":"","fix":"ケースを乾かして拭く。","prevent":"濡れた物は拭いて十分に乾かし、内部への浸水がないかを見てから戻す。","where":"souko"},{"cat":"mech","sym":"野外の雨でコネクターや床が濡れる・結露","cause":"","fix":"","prevent":"野外ではイーサコンの受け口を下に向ける。床の雨養生のやり方はチーフが決める(両端を塞ぐと結露することがある)。","where":"rig"},{"cat":"plan","sym":"高所の交換手段を誰が用意するか曖昧","cause":"担当の境目が変わると、脚立などの用意が抜けることがある。","fix":"画面ごとに交換の方法を先に決めた(作業トラスに乗って昇降/途中まで降ろして長脚立/少し降ろして高所作業車)。","prevent":"高所の手段と道具の持ち主を、最初に文面で決める。","where":"plan"},{"cat":"plan","sym":"本番直前に作業用のトラスが無くなった","cause":"重量の都合で、メンテナンス用のトラスが使えなくなることがある。","fix":"作業を高所作業車に切り替え、動線を会場と舞台側に相談する。","prevent":"交換の計画は第2案まで持ち、高所作業車の台数・置き場・動線を会場と舞台側に確かめる。","where":"plan"},{"cat":"plan","sym":"LEDを降ろしたいが昇降は他社の担当","cause":"昇降が絡むトラスのモーター操作は担当の会社がやる決まりで、こちらでの操作はNG。","fix":"","prevent":"昇降・モーター・吊りの操作は担当の会社に頼み、自分たちでは触らない。","where":"rig"},{"cat":"plan","sym":"ケーブルの作成日を検証日の後に置いた","cause":"作業日の順番の組み違い。","fix":"チーフが「チェックの前に作っておいて」と直した。","prevent":"作る作業の日は、次の検証より前に置く。","where":"plan"},{"cat":"signal","sym":"1ポートの途中から先のタイルを読まない","cause":"タイル1枚のNGと、全体の読み込み不良が重なっていた。プロセッサーが立ち上がる前にタイルの電源を上げた可能性(未確定)。","fix":"全体の再起動→バックアップのプロセッサー→渡りケーブル→タイル、の順に試し、タイル交換で読んだ。メインに戻し、レイアウトを書き直して送出まで確かめ、セーブした。","prevent":"途中の1枚から先が読めない時は、その1枚と手前の1枚の出口を早めに疑う。","where":"tile"},{"cat":"signal","sym":"信号からテストパターンに切り替わらない","cause":"セーブの後にPCとプロセッサーの接続がまれに切れる、という見立て(未確定)。LANのランプは両方とも点滅していた。","fix":"LANを抜き差しし、ソフトを立ち上げ直したら出た。","prevent":"ランプが点滅していても操作が届かないことがあるから、プロセッサー本体でできる操作を確かめておく。","where":"processor"},{"cat":"wiring","sym":"読み込んでいるのに正しく光らない","cause":"レイアウトでハーフとフルのポートを間違えて書いていた。","fix":"タイル側の電源とプロセッサーのリセットでは直らなかった。","prevent":"リセットの前にレイアウトの型(フル/ハーフ)とポートを実物と見比べ、混ざる時のパラメーターは同時に送らずそれぞれで送る。","where":"processor"},{"cat":"signal","sym":"バックアップだけにするとタイルを読まない","cause":"まだ分かっていない。メインを挿している間は気づけなかった。","fix":"","prevent":"メインを抜いた状態でのバックアップ単独チェックを、仕込みのチェックに入れる。","where":"receiver"},{"cat":"wiring","sym":"絵がすぐに出ない","cause":"H10 の信号ケーブルの差し間違い。別の日には、甘刺しで電源と信号を読み込まない所があった。","fix":"","prevent":"設定を疑う前に、差し先と挿さり具合を見る。","where":"receiver"},{"cat":"signal","sym":"カラーバーが出ない(ImagePro 4K)","cause":"つないでいるケーブルが HDMI だと気づいていなかった。","fix":"","prevent":"入力の設定をする前に、実際に挿さっているケーブルの種類を目で見る。","where":"link"},{"cat":"signal","sym":"パラメーター送信中に線を抜きタイルが異常","cause":"パラメーターを送っている最中に、電源や信号の線を抜いた。","fix":"電源やプロセッサーの立ち上げ直しで直ることもある。","prevent":"送る前に「いまから送る、触らないで」と声に出し、終わったら「終わった」と言う。","where":"tile"},{"cat":"plan","sym":"設定を保存せず翌朝やり直しになった","cause":"変えた数値をセーブしないままにした。","fix":"翌朝に設定し直した。","prevent":"退館前の確認に「セーブしたか」を入れ、通電したらプロセッサーの設定がリセットされていないかをすぐ見る。","where":"processor"},{"cat":"signal","sym":"立ち上げ直したらボールLEDが信号を読まない","cause":"まだ分かっていない(検証は翌日へ持ち越し、結末は記録にない)。","fix":"","prevent":"持ち越す時は「試したこと・まだ試していないこと」を引き継ぎに書く。","where":"tile"},{"cat":"signal","sym":"SDI が入らない個体・機種がある","cause":"同じ型でも SDI が入らない個体がある。借り物のプロセッサーは SDI を正しく読まないことがある。モニターは名称の最後の「S」の有無で、SDI を読む型か分かる。","fix":"SDI を HDMI に変えるコンバーターを足した。","prevent":"個体が替わったら入力の種類を見直し、借り物のプロセッサーは倉庫で一度入力を通す。","where":"processor"},{"cat":"picture","sym":"設営中にノイズが出た(光の受け口)","cause":"プロセッサーの光ケーブルの受け口が悪かった。","fix":"別の口へ差し替えたら直った。","prevent":"光はケーブルだけでなく受け口も疑い、悪かった口を機材シートに書く。","where":"processor"},{"cat":"souko","sym":"光ケーブルの端面に銀色のキズがある","cause":"端面のキズ。キズのある物はNG。","fix":"NGのバミリを貼り、番号つきで写真を報告した。","prevent":"光の掃除の時に端面を見て、キズのある物はNGに分ける。","where":"link"},{"cat":"signal","sym":"信号がパカつく(type E のタイル)","cause":"まだ分かっていない(倉庫で再現検証中。結果は記録にない)。","fix":"版を上げたタイルを元の版へ戻し、メーカーから新しいパラメーターをもらう予定とした。","prevent":"タイルの版とパラメーターはメーカーの指示で扱い、版の確認は倉庫の責任者に確かめてからやる。","where":"tile"},{"cat":"picture","sym":"色が合わないタイルが数枚ある","cause":"タイルに残った設定のことがあり、壊れているとは限らない。1枚は calibration データが合っていない見立て(未確定)。","fix":"カラーアジャストとソフトエッジのリセット、カラースペースのファイルの入れ直しで大半は合った。","prevent":"現場ではリセットしてだめならタイルごと交換、原因探しは倉庫でやり、NGは症状別に数えて返す。","where":"tile"},{"cat":"signal","sym":"機構が動く時にLED側でエラーが出る","cause":"機構が動いている間は、LED側にエラーが出る可能性が高い。","fix":"","prevent":"動かす前後でエラーパケットを見比べ、見る頻度を上げる。","where":"link"},{"cat":"signal","sym":"延長が多くエラーの場所を探すのに手間取る","cause":"延長が多いと仕込みやバラしの手間は減るが、トラブルの時に場所を探すのに時間がかかる。","fix":"","prevent":"延長した位置を配線図に書いておく。","where":"link"},{"cat":"mech","sym":"回転・昇降する画面でケーブルが挟まる恐れ","cause":"画面が回転・昇降で動く。","fix":"","prevent":"ケーブルが挟まらない導線を確保し、画面の動きを考えて配線する。","where":"rig"},{"cat":"wiring","sym":"長い本番で甘刺しとピックの緩みが出る","cause":"本番期間が長く、タイルへ伸びるケーブルが甘刺しになり、ピックが緩んできた。","fix":"ソカペなどの甘刺しチェックをした。","prevent":"朝に甘刺しとエラーパケット、本番後にエラー、の2回を日課にする。","where":"link"},{"cat":"power","sym":"スパイダーの1口だけ電源が入らない","cause":"ソカペのNG(スパイダーを替えても変わらず、ソカペの交換で改善)。PDU側の口が原因でないことは倉庫の検証待ち。","fix":"末端のスパイダー→途中のソカペの順に1つずつ替え、ソカペにNGのバミリを貼った。","prevent":"NGの報告には、使っていたPDUの番号と口まで書く。","where":"power"},{"cat":"power","sym":"雨の後、台下が漏電で作業できない","cause":"雨の後の漏電。","fix":"通電の作業は止め、雨養生のチェックだけ行った。","prevent":"漏電中は通電チェックをしない。濡れた所と養生し直した所は写真に残し、責任者に送る。自分で通電を戻さない。通電の再開は電源の責任者が決める。","where":"power"},{"cat":"plan","sym":"タイルやプロセッサーの型が直前に替わった","cause":"型が替わると、ケーブル類・絶縁トランスの方式・入力の種類も一緒に替わる。","fix":"ケーブル類とトランスの指定を変え、ほかの案件で押さえていた個体を付け替えた。","prevent":"型が替わったら渡りケーブル・電源の方式・入力の種類・押さえ表を一緒に直し、リストを出し直す。","where":"plan"},{"cat":"wiring","sym":"床LEDのモジュールが点かない・色が違う","cause":"モジュールは向きや場所が違うと点灯しない。マスクの向きが違うと色が違う。","fix":"電源ケーブルを替えた時は配線の順番を守り、テスターで導通→通電の順に確かめた。","prevent":"床の「点かない」はまず向きと位置、色違いはマスクの向きを見る。","where":"tile"},{"cat":"souko","sym":"床LEDの信号ケーブルが挟まれてNGが多発","cause":"ケースへ逆向きに入れると信号ケーブルが奥に入り、挟まれる。","fix":"","prevent":"収納は倉庫が決めた向きで入れ、テープ付きとテープ無しは混ぜない。","where":"souko"},{"cat":"wiring","sym":"メンテ直後のタイルを使う時","cause":"メンテ直後はドットNGが出ることがある。","fix":"大量のモジュールを交換し、追加のモジュールを倉庫から持って来てもらった。","prevent":"メンテ直後のタイルを使う現場は、予備モジュールを多めに持つ。仕込み前の点灯チェックを念入りにする。協力会社に頼む時も、メンテ直後のタイルだと伝え、丁寧に扱ってもらう。","where":"tile"},{"cat":"souko","sym":"修理から戻ったタイルを棚に戻す時","cause":"","fix":"割れや欠けを見つけた物は分けておく。","prevent":"修理から戻った物は、マスクと角を見てから棚へ戻す。","where":"tile"},{"cat":"souko","sym":"型番が同じでも世代の違うタイルがある","cause":"世代の違うタイルが同じケースに混ざることがある。","fix":"","prevent":"見分け方をケースと機材シートに書いておく。","where":"souko"},{"cat":"plan","sym":"渡りケーブルの数が合わない","cause":"タイルの数え間違い。左右対称だと思い込んでいた。","fix":"","prevent":"必要数は図面の枚数から面ごとに1つずつ出し、借りたケーブルは返す前にもう一度確かめる。","where":"plan"},{"cat":"souko","sym":"付属品が足りない・中身が入れ替わる","cause":"ケースの付属品(電源ケーブルなど)が抜けていたり、中身が入れ替わっていることがある。","fix":"","prevent":"番号つきの機材はふたを開けて付属品まで見て、入れ物を替えた時は元のケースの場所を書いて引き継ぐ。","where":"souko"},{"cat":"souko","sym":"似たケーブル・似た金具が混ざっている","cause":"似たケーブルや、長さの違う金具が同じ場所に混ざることがある。","fix":"","prevent":"戻す時は端子の形と長さを見て、現場で挿さらない・届かない時は混入も疑う。","where":"souko"},{"cat":"souko","sym":"ケースのキャッチロックやキャスターが傷む","cause":"キャッチロックの緩みや、キャスターのネジ外れが起きる。","fix":"","prevent":"角や面をそろえ、はみ出したケーブルや金具がないように積み、傷みは見つけた日に写真と番号で報告する。","where":"souko"},{"cat":"souko","sym":"積み込みで荷が動く・上の物が落ちる恐れ","cause":"積み込みは荷が動きやすい。","fix":"","prevent":"ラッシングは上と下で固める。足場の悪い所ではケースを縦方向に押す(固定の本数と積み方は、運送側と倉庫の責任者の指示が正)。","where":"souko"},{"cat":"souko","sym":"片付けで機材の数が合わない","cause":"押さえ忘れのまま持ち出すと探せない。機材表の赤はNGの色なので、案件の色に使うと紛れる。","fix":"","prevent":"集め終わりと積み終わりに機材リストを倉庫へ流し、書き込みのある原本を置いて現場へはコピーを持って行く。","where":"souko"},{"cat":"plan","sym":"退館後のシステム機材の盗難・誤操作の恐れ","cause":"PCなどのシステム機材は盗難の恐れがある。前面のボタンを誤って押せる置き方も危ない。","fix":"","prevent":"退館の時にシステム機材へ黒布をかけ、前面のボタンには Lock をかける。電源が入ったままの機材や、切ったばかりでまだ熱い機材は、吸気口・排気口(風の出入りする穴)を黒布でふさがない(熱がこもって故障や火事のもとになる)。ふさがずにかけられない時は、かけずにチーフに聞く。電源を落とすか入れたままにするかは、自分で決めずにチーフに聞く(会場の決まりもある)。","where":"processor"},{"cat":"plan","sym":"会場ごとにケーブルの長さとルートが変わる","cause":"花道の長さや階段の位置が会場ごとに変わる。","fix":"使った長さとルートを仕込みの報告に残した。劇場では、ケーブルを見えない位置まで引くのにロープを使う。","prevent":"使った長さとルートを報告に残す(その会場の記録で、ほかの会場の目安にはしない)。","where":"plan"}],"safety":["外す前に毎回、ロックを自分の目で見る。交換したタイルはロックまで自分で確かめる。","吊りのタイルを外す時は前後に脚立を立て、支える人と外す人を分ける。","インシュロックで止める時は止め方を最初に全員で統一し、引き寄せるのでなく上に引き上げる形で止める。","高所は低く見える高さでも安全帯を着け、金具は腰より高い位置に掛ける。資格の要る作業は資格のある人だけがやる。","開いているリフターの穴と雨の後は特に危ない。慣れてきた頃こそ初心で動く。","昇降・モーター・吊りの操作は担当の会社だけがやる。LEDを降ろしたい時は頼む。","吊ってよい重さ・つないでよい枚数・電源の容量は、仕様書と責任者に確かめる。資料にあった数字を自分の判断で安全値に使わない。","漏電している間は通電チェックをしない。通電の再開は電源の責任者が決める。","本番中は無断で触らない。再起動・設定送信・初期化は責任者の判断でやる。","リフターでケースを運ぶ時は、使う機械の条件を荷役の責任者に確かめてから載せる。荷台では上に物を載せたまま走らせない。"],"photos":{"2":[{"f":"d32-00698f08.webp","c":"D型 → TRUE1","w":640,"h":480}],"3":[{"f":"d40-69fd8b54.webp","c":"吊り金具(レール用エンド金具)","w":640,"h":480},{"f":"d41-6e937d24.webp","c":"自立の足元(裏)とウエイト。数と位置は責任者が決める","w":640,"h":480}],"4":[{"f":"d01-5dc7d229.webp","c":"CLI3.9 正面","w":640,"h":480},{"f":"d09-69ac21d5.webp","c":"CLM10 M3 正面","w":480,"h":640}],"7":[{"f":"d03-d105c793.webp","c":"ROE Carbon CB5 正面","w":480,"h":640}],"8":[{"f":"d05-4fa66dbd.webp","c":"CLF5M2(床)正面","w":640,"h":480}]},"kata":[["gijutsu.html#kiriwake","gamen","画面の異常(本番中)"]],"katacat":[["fall","kowashita","壊した・NGを見つけた"],["fall","miss","ミスをした"],["wiring","miss","ミスをした"],["wiring","kowashita","壊した・NGを見つけた"],["wiring","kuichigai","指示が食い違った"],["signal","miss","ミスをした"],["signal","wakaranai","分からない・聞きたい"],["signal","gamen","画面の異常(本番中)"],["picture","kowashita","壊した・NGを見つけた"],["picture","gamen","画面の異常(本番中)"],["mech","owaranai","作業が終わらなそう"],["mech","kowashita","壊した・NGを見つけた"],["plan","mada","まだ決まっていない"],["plan","kuichigai","指示が食い違った"],["plan","kikareta","先方に聞かれた"],["plan","soudan","相談する"],["power","kowashita","壊した・NGを見つけた"],["power","gamen","画面の異常(本番中)"],["souko","souko","倉庫:引き継ぐ"],["souko","kowashita","壊した・NGを見つけた"]]};</script>
 <script>
-/* 共通:時計・コピー・系統図の線 */
 var LK=(function(){
 'use strict';
 var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -409,7 +387,6 @@ document.addEventListener('click',function(ev){
   if(!t){var x=b.closest('.tpl');if(x)t=x.querySelector('.tx').textContent}
   copyText(t,b);
 });
-/* 幹から枝へ:.tree の中の .root → .head → .leaf → .sink を線でつなぐ */
 function tree(stage,onPick){
   var svg=stage.querySelector('.wires'),NS='http://www.w3.org/2000/svg',hot=null,sel=null;
   function R(el,o){var r=el.getBoundingClientRect();return{l:r.left-o.left,t:r.top-o.top,r:r.right-o.left,b:r.bottom-o.top,cy:(r.top+r.bottom)/2-o.top}}
@@ -472,14 +449,13 @@ return{clock:clock,tree:tree,copy:copyText,esc:esc,reduce:reduce};
 var $=function(s){return document.querySelector(s)},D=window.DATA||{},E=LK.esc;
 LK.clock($('#tc'));
 $('#loop').innerHTML=(D.loop||[]).map(function(x,i){return (i?'<i>▸</i>':'')+'<span>'+E(x)+'</span>'}).join('');
-/* 図:段ごとに点ける(図の枠 440px 未満は 6 列・字を大きく) */
 (function(){
   var el=document.getElementById('wall');if(!el)return;
   function draw(){
   var nr=el.clientWidth<440,m=nr?'n':'w';if(el.dataset.m===m)return;el.dataset.m=m;
   var cols=nr?6:10,rows=4,tw=25,th=20,g=3,x0=34,y0=8,C=['var(--lotus)','#ff8fc0','#8fe0f0','var(--cyan)'],W=nr?228:340;
   var h='<svg viewBox="0 0 '+W+' 112"'+(nr?' style="max-width:300px;margin:0 auto"':'')+' aria-hidden="true">';
-  for(var r=0;r<rows;r++){ /* r=0 が一番下の段 */
+  for(var r=0;r<rows;r++){
     var y=y0+(rows-1-r)*(th+g);
     h+='<g class="wr r'+r+'" style="--c:'+C[r]+'">';
     for(var c=0;c<cols;c++)h+='<rect x="'+(x0+c*(tw+g)).toFixed(1)+'" y="'+y+'" width="'+tw+'" height="'+th+'" rx="2"/>';
@@ -491,12 +467,10 @@ $('#loop').innerHTML=(D.loop||[]).map(function(x,i){return (i?'<i>▸</i>':'')+'
   }
   draw();window.addEventListener('resize',draw);
 })();
-/* 1 段 */
 var KEY='lotus-dan-v1',done={};
 try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){done={}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
 var S=D.steps||[],PH=D.photos||{};
-/* 同じ話の図・写真・表(動きのページ)へ直接飛ぶ札。[種類, 飛び先, 札の字]。種類の一字目が丸の中に出る */
 var FG={
  1:[['図','st2-met','積み降ろしでヘルメットをかぶる車'],['図','wt2-tsumi','積み込みの順番'],['図','wt3-ng','戻ってきたNGの流れ'],['図','st8-hachi','八の字巻き'],['図','st3-tame','溜め場の作り方'],['写真','ph-tame','搬入・溜め場']],
  2:[['図','st15-ama','あまざしをなくす挿し方'],['図','fs-shingou','信号の道(線がつながる順番)'],['写真','ph-hai','配線・結線']],
@@ -509,7 +483,6 @@ var FG={
  10:[['図','ct1-junbi','当日までの準備の流れ'],['図','ct7-route','ケーブルルートの決め方'],['図','ct6-wata','人数と、一人ずつに渡す3つ']]
 },FGK=[['図','st7-shoho','本番中の異常はまず初報'],['図','fs-shingou','信号の道']],
 FGT=[['図','st15-ama','あまざしをなくす挿し方']];
-/* トラブルの札から、同じ話の図へ(見出しの文で引く) */
 var FGS={
  '吊りのタイルを外す時':['図','st11-hazusu','吊りタイルを外す時の決まり'],
  '縦の流れがおかしい':['図','fs-shingou-4','信号の道の「4 イーサコン」'],
@@ -528,11 +501,8 @@ var FGS={
  '撤去で忘れ物が続いた':['図','ft-tekkyo','撤去の流れ'],
  '光ケーブルの端面に銀色のキズがある':['図','wt3-ng','戻ってきたNGの流れ']
 };
-/* 覚える名前 → 機材マニュアル(写真・重さ・電源・つなぎ方)。[札の字, 小さい字, 目印, 絵の番号]。字だけの物は写真なしのまま。「名前@ステップ」はそのステップだけ。絵は extra/mk_names.py */
 var KM={"イーサコン/CAT6":[["イーサコン","CAT6","hp-neutrik-ne8mc6-mo",0]],"光ケーブル(QUAD・DUO・Opticon)":[["光ケーブル","QUAD・DUO・Opticon","q=光ケーブル",1]],"ソカペ":[["ソカペ","","q=ソカペ",2]],"スパイダー":[["スパイダー","","pz094",3]],"TRUE(トゥルーコン)":[["TRUE","トゥルーコン","hp-neutrik-powercon-true1",4]],"カムロック":[["カムロック","","q=カムロック",5]],"電源ボックス":[["電源ボックス","","pz073",6]],"絶縁トランス(容量の見分け)":[["絶縁トランス","容量の見分け","q=絶縁トランス",7]],"吊り金具・バンパー":[["吊り金具","","q=吊り金具",9],"バンパー"],"レール@3":[["レール","吊り用","pz107",8]],"DP2.6":[["DP2.6","","q=DP2.6",10]],"DM2.6":[["DM2.6","","pz002",11]],"CLI3.9/CLO3.9":[["CLI3.9","屋内","pz006",12],["CLO3.9","屋外","pz007",13]],"CLM10(E/F/G/Z)":[["CLM10","E/F/G/Z","q=CLM10",14]],"JDI":[["JDI","","q=JDI",15]],"Z6・Z6 Pro":[["Z6・Z6 Pro","","q=Z6",16]],"Z5":[["Z5","","pz075",17]],"S4F":[["S4F","","pz074",18]],"H10":[["H10","","q=H10",19]],"ImagePro/ImagePro 4K":[["ImagePro","イメプロ・4K","q=イメプロ",20]],"VIO4K":[["VIO4K","","pz034",21]],"SX40":[["SX40","","pz082",22]],"Tessera S4":[["Tessera S4","","pz080",23]],"S8":[["S8","","pz081",24]],"XD":[["XD","","pz058",25]],"CB5":[["CB5","","q=CB5",26]],"Ruby-C":[["Ruby-C","","hp-roe-rubyc26",27]],"V8S/V8T":[["V8S","","pz015",28],"V8T"],"CLF系(床LED)":[["CLF系","床LED","pz010",29]],"Sync Generator/GENLOCK":[["Sync Generator","GENLOCK","hp-aja-gen10",30]],"スイッチャー":[["スイッチャー","例:V-160HD","hp-roland-v160hd",31]],"ecodot(メッシュ)":[["ecodot","メッシュ","pz020",32]]};
 var FM={"フロア・床LED":[["写真を見る","pz010"]],"プロセッサー":[["写真で見分ける","proc"]],"モニター(ばら撒き含む)":[["写真を見る","mon"]],"光ケーブル(Opticon・QUAD・DUO)":[["写真を見る","q=光ケーブル"]],"JDI(JDI5.9・JDO3.9)":[["JDI の写真","q=JDI"]],"絶縁トランス":[["写真を見る","q=絶縁トランス"]],"電源ボックス(電ボ・4ch・PDU)":[["写真を見る","pz073"]],"H10/H5/H2":[["H10 の写真","q=H10"]],"CLI3.9/CLO3.9":[["CLI3.9","pz006"],["CLO3.9","pz007"]],"イーサコン/CAT6":[["イーサコンの写真","hp-neutrik-ne8mc6-mo"]],"DP2.6":[["写真を見る","q=DP2.6"]],"CLM10(E/F/G/Z type)":[["写真を見る","q=CLM10"]],"コンバーター/変換":[["写真を見る","henkan"]],"イメプロ(ImagePro II・4K)":[["写真を見る","q=イメプロ"]]};
-/* 動きのページの SAFETY と同じ文 */
-/* ステップ10の図「計算は、面ごとに1つずつ」(12/23 19 時の回。文は steps[9] の goal・items・tip だけ。列と段の数は絵の作例) */
 var FIG5='<figure class="kk" id="dan-5-zu"><p class="kk-h"><b>図で見る</b>大きい画面は、3段ほど組むごとに点ける</p><svg class="kk-s" viewBox="0 0 320 180" role="img" aria-label="左は3段ごとに点けて確かめる。右は全部組み切ってから点けたら、上の方の1枚がNG。直すのに、LEDを下げて脚立を出すことになる"><text class="kk-c kk-am" x="78" y="16" text-anchor="middle">3段ごと</text><rect class="kk-tr" x="20" y="25" width="117" height="5" rx="2"/><rect class="kk-lt" x="26" y="34" width="24" height="14" rx="2"/><rect class="kk-lt" x="53" y="34" width="24" height="14" rx="2"/><rect class="kk-lt" x="80" y="34" width="24" height="14" rx="2"/><rect class="kk-lt" x="107" y="34" width="24" height="14" rx="2"/><rect class="kk-lt" x="26" y="51" width="24" height="14" rx="2"/><rect class="kk-lt" x="53" y="51" width="24" height="14" rx="2"/><rect class="kk-lt" x="80" y="51" width="24" height="14" rx="2"/><rect class="kk-lt" x="107" y="51" width="24" height="14" rx="2"/><rect class="kk-lt" x="26" y="68" width="24" height="14" rx="2"/><rect class="kk-lt" x="53" y="68" width="24" height="14" rx="2"/><rect class="kk-lt" x="80" y="68" width="24" height="14" rx="2"/><rect class="kk-lt" x="107" y="68" width="24" height="14" rx="2"/><path class="kk-ok" d="M64 98 l6 6 l12 -12"/><text class="kk-l" x="78" y="152" text-anchor="middle">点けて確かめる</text><text class="kk-c kk-rd" x="236" y="16" text-anchor="middle">組み切ってから</text><rect class="kk-tr" x="178" y="25" width="117" height="5" rx="2"/><rect class="kk-lt" x="184" y="34" width="24" height="14" rx="2"/><rect class="kk-lt" x="211" y="34" width="24" height="14" rx="2"/><rect class="kk-lt" x="238" y="34" width="24" height="14" rx="2"/><rect class="kk-lt" x="265" y="34" width="24" height="14" rx="2"/><rect class="kk-lt" x="184" y="51" width="24" height="14" rx="2"/><rect class="kk-ngt" x="211" y="51" width="24" height="14" rx="2"/><text class="kk-ngx" x="223" y="62" text-anchor="middle">NG</text><rect class="kk-lt" x="238" y="51" width="24" height="14" rx="2"/><rect class="kk-lt" x="265" y="51" width="24" height="14" rx="2"/><rect class="kk-lt" x="184" y="68" width="24" height="14" rx="2"/><rect class="kk-lt" x="211" y="68" width="24" height="14" rx="2"/><rect class="kk-lt" x="238" y="68" width="24" height="14" rx="2"/><rect class="kk-lt" x="265" y="68" width="24" height="14" rx="2"/><rect class="kk-lt" x="184" y="85" width="24" height="14" rx="2"/><rect class="kk-lt" x="211" y="85" width="24" height="14" rx="2"/><rect class="kk-lt" x="238" y="85" width="24" height="14" rx="2"/><rect class="kk-lt" x="265" y="85" width="24" height="14" rx="2"/><rect class="kk-lt" x="184" y="102" width="24" height="14" rx="2"/><rect class="kk-lt" x="211" y="102" width="24" height="14" rx="2"/><rect class="kk-lt" x="238" y="102" width="24" height="14" rx="2"/><rect class="kk-lt" x="265" y="102" width="24" height="14" rx="2"/><rect class="kk-lt" x="184" y="119" width="24" height="14" rx="2"/><rect class="kk-lt" x="211" y="119" width="24" height="14" rx="2"/><rect class="kk-lt" x="238" y="119" width="24" height="14" rx="2"/><rect class="kk-lt" x="265" y="119" width="24" height="14" rx="2"/><path class="kk-dn" d="M306 34 v22 m-5 -6 l5 6 l5 -6"/><g class="kk-ld"><line x1="299" y1="82" x2="299" y2="133"/><line x1="313" y1="82" x2="313" y2="133"/><line x1="299" y1="92" x2="313" y2="92"/><line x1="299" y1="104" x2="313" y2="104"/><line x1="299" y1="116" x2="313" y2="116"/><line x1="299" y1="128" x2="313" y2="128"/></g><text class="kk-l" x="236" y="152" text-anchor="middle">直すのに</text><text class="kk-l" x="236" y="172" text-anchor="middle">下げて、脚立を出す</text></svg><p class="kk-ng"><b>×</b>大きい画面を組み切ってから、初めて点ける</p><p class="kk-x">点ける前に「光らせます」と声をかける。高い所の人（他セクションも）には必ず</p><p class="kk-x">展示会の小さい画面は、全部組んでからまとめて見ることもある。始める前に責任者に確かめる</p></figure>';
 var FIG6='<figure class="kk" id="dan-6-zu"><p class="kk-h"><b>図で見る</b>画を合わせるのは、大きさ・色・形式</p><ul class="kk-f kk-g3"><li><b>大きさ</b><small>届いた映像を、画面の大きさに合わせる（スケーリング）</small></li><li><b>色</b><small>色調整・黒浮き・白浮き</small></li><li><b>形式</b><small>p/i・59.94/60 の違いに気づいて直す</small></li></ul><p class="kk-sub">黒が白っぽい時は、リセットの前に</p><ol class="kk-f kk-o2"><li><i>1</i><b>送出側のカラースペースを確かめる</b></li><li><i>2</i><b>違えば合わせる</b></li></ol><svg class="kk-s" viewBox="0 0 320 106" role="img" aria-label="左は黒浮きで、黒が白っぽい。右は合わせた後で、黒は黒く見える"><text class="kk-c kk-am" x="78" y="16" text-anchor="middle">黒浮き</text><text class="kk-c" x="242" y="16" text-anchor="middle">合わせた後</text><rect x="15" y="26" width="21" height="50" fill="#4d4d4d"/><rect x="36" y="26" width="21" height="50" fill="#6b6b6b"/><rect x="57" y="26" width="21" height="50" fill="#8a8a8a"/><rect x="78" y="26" width="21" height="50" fill="#a8a8a8"/><rect x="99" y="26" width="21" height="50" fill="#c7c7c7"/><rect x="120" y="26" width="21" height="50" fill="#e6e6e6"/><rect class="kk-fr" x="15" y="26" width="126" height="50" rx="2"/><rect x="179" y="26" width="21" height="50" fill="#000000"/><rect x="200" y="26" width="21" height="50" fill="#333333"/><rect x="221" y="26" width="21" height="50" fill="#666666"/><rect x="242" y="26" width="21" height="50" fill="#999999"/><rect x="263" y="26" width="21" height="50" fill="#cccccc"/><rect x="284" y="26" width="21" height="50" fill="#ffffff"/><rect class="kk-fr" x="179" y="26" width="126" height="50" rx="2"/><text class="kk-ne" x="160" y="58" text-anchor="middle">→</text><text class="kk-l" x="78" y="98" text-anchor="middle">黒が白っぽい</text><text class="kk-l" x="242" y="98" text-anchor="middle">黒は黒く</text></svg><p class="kk-ng"><b>×</b>確かめずに、先にリセットする</p></figure>';
 var FIG9='<figure class="kk" id="dan-9-zu"><p class="kk-h"><b>図で見る</b>2台以上で組む時は、倉庫で先に検証</p><ul class="kk-f kk-g2"><li><b>分配</b><small>モニターばら撒き</small></li><li><b>同期</b><small>Sync Generator/<wbr>GENLOCK</small></li></ul><ol class="kk-f kk-o2"><li><i>1</i><b>倉庫で先に組んで、検証する</b></li><li><i>2</i><b>現場で組む</b></li></ol><svg class="kk-s" viewBox="0 0 320 92" role="img" aria-label="左は倉庫で、2台をつないで先に検証する。右は現場で組む。検証の印は倉庫の側だけ"><text class="kk-c kk-am" x="75" y="16" text-anchor="middle">倉庫で先に</text><rect class="kk-fr" x="10" y="24" width="130" height="62" rx="6"/><rect class="kk-t" x="22" y="46" width="44" height="26" rx="3"/><rect class="kk-t" x="84" y="46" width="44" height="26" rx="3"/><line class="kk-ln" x1="66" y1="59" x2="84" y2="59"/><text class="kk-n" x="44" y="63" text-anchor="middle">1台目</text><text class="kk-n" x="106" y="63" text-anchor="middle">2台目</text><path class="kk-ok" d="M68 35 l5 5 l10 -10"/><text class="kk-ne" x="160" y="64" text-anchor="middle">→</text><text class="kk-c" x="245" y="16" text-anchor="middle">現場</text><rect class="kk-fr" x="180" y="24" width="130" height="62" rx="6"/><rect class="kk-t" x="192" y="46" width="44" height="26" rx="3"/><rect class="kk-t" x="254" y="46" width="44" height="26" rx="3"/><line class="kk-ln" x1="236" y1="59" x2="254" y2="59"/><text class="kk-n" x="214" y="63" text-anchor="middle">1台目</text><text class="kk-n" x="276" y="63" text-anchor="middle">2台目</text></svg><p class="kk-ng"><b>×</b>現場でいきなり組む</p></figure>';
@@ -565,26 +535,23 @@ function paint(){
     S.forEach(function(s,i){var ok=!!done[s.n],isN=next&&next.n===s.n,bh=14+i*6,x=x0+i*(bw+g),y=78-bh,col=ok?'var(--ready)':isN?'var(--amber)':'var(--off)';
       h+='<rect x="'+x.toFixed(1)+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="3" fill="'+col+'" opacity="'+(ok||isN?1:.45)+'"/><text x="'+(x+bw/2).toFixed(1)+'" y="92" text-anchor="middle" font-family="DotGothic16,monospace" font-size="'+(nr?11:10)+'" fill="'+(ok||isN?col:'var(--muted)')+'">'+(String(s.n).length>2?'随':s.n)+'</text>'});
     h+='</svg>';document.getElementById('stairs').innerHTML=h})();
-  (function(el,t){var P={'運ぶ・置く・しまう':['運ぶ・','置く・','しまう'],'線と電源の名前と向き':['線と電源の','名前と向き'],'金具と組み方':['金具と','組み方'],'よく出るタイル':['よく出る','タイル'],'画を合わせる':['画を','合わせる'],'同期・送出・オペ':['同期・','送出・','オペ'],'チーフの計算と資料':['チーフの','計算と資料'],'特殊な機材':['特殊な','機材'],'全部できた':['全部','できた']},g=P[t];el.textContent='';if(!g||g.join('')!==t){el.textContent=t;return}g.forEach(function(x,i){if(i)el.appendChild(document.createElement('wbr'));var sp=document.createElement('span');sp.style.whiteSpace='nowrap';sp.textContent=x;el.appendChild(sp)})})($('#nx'),next?next.title:'全部できた');/* 12/26 22 時の回:題を文節のかたまり(nowrap)に分けて、かたまりの間だけで折る=Safari(auto-phrase が効かない)でも「置/く」「タ/イル」と折れない。題が変わって表と合わない時は前と同じ字だけ */$('#nxs').textContent=next?((/^\d+$/.test(String(next.n))?'ステップ'+next.n:next.n)+' ・ '+next.period):'';
+  (function(el,t){var P={'運ぶ・置く・しまう':['運ぶ・','置く・','しまう'],'線と電源の名前と向き':['線と電源の','名前と向き'],'金具と組み方':['金具と','組み方'],'よく出るタイル':['よく出る','タイル'],'画を合わせる':['画を','合わせる'],'同期・送出・オペ':['同期・','送出・','オペ'],'チーフの計算と資料':['チーフの','計算と資料'],'特殊な機材':['特殊な','機材'],'全部できた':['全部','できた']},g=P[t];el.textContent='';if(!g||g.join('')!==t){el.textContent=t;return}g.forEach(function(x,i){if(i)el.appendChild(document.createElement('wbr'));var sp=document.createElement('span');sp.style.whiteSpace='nowrap';sp.textContent=x;el.appendChild(sp)})})($('#nx'),next?next.title:'全部できた'); $('#nxs').textContent=next?((/^\d+$/.test(String(next.n))?'ステップ'+next.n:next.n)+' ・ '+next.period):'';
 }
 $('#steps').addEventListener('change',function(ev){var c=ev.target;if(c.matches('input[data-n]')){done[c.dataset.n]=c.checked;if(!c.checked)delete done[c.dataset.n];save();paint()}});
 paint();
 window.addEventListener('resize',function(){var st=document.getElementById('stairs');if(st&&(st.clientWidth<440?'n':'w')!==st.dataset.m)paint()});
 $('#swap').innerHTML='<ul class="pl">'+(D.swap||[]).map(function(x){return '<li>'+E(x)+'</li>'}).join('')+'</ul>';
 $('#freq').innerHTML=(D.freq||[]).map(function(x){return '<li><b>'+E(x.name)+'</b>'+(x.note?' — '+E(x.note):'')+(FM[x.name]?'<span class="fz">'+FM[x.name].map(function(y){return '<a href="'+kz(y[1])+'" aria-label="'+E(x.name+':'+y[0])+'">'+E(y[0])+' ›</a>'}).join('')+'</span>':'')+'</li>'}).join('');
-/* ステップへ直接飛ぶ(#dan-4 など)。機材や図へ飛ぶ前に、今のステップを目印にしておく=「戻る」で同じ所が開いて出る */
 (function(){
   function go(){var el=/^#dan-[\w-]+$/.test(location.hash)&&document.getElementById(location.hash.slice(1)),d=el&&el.closest('details');if(el){if(d)d.open=true;el.scrollIntoView({block:'start'})}}
   $('#dan').addEventListener('click',function(ev){var a=ev.target.closest('a[href]'),d=a&&a.closest('details');if(!d)return;if(!d.id)return;try{history.replaceState(history.state,'','#'+d.id)}catch(e){}});
   window.addEventListener('hashchange',go);go();
 })();
 
-/* 2 トラブル */
 var WH=[['source','送出','PC・スイッチャー'],['processor','プロセッサー','Z6・SX40 ほか'],['link','線','光・イーサ・SDI'],['receiver','受け','H10・分配'],['tile','タイル','モジュール']];
 var WH2=[['power','電源',''],['rig','吊り・床','金具・リフター'],['plan','段取り','図面・連絡'],['souko','倉庫','積み・番号']];
 var CAT={fall:['落下・破損','var(--on)'],wiring:['点かない・配線','var(--amber)'],signal:['信号が来ない・切れる','var(--cyan)'],picture:['画がおかしい','var(--vio)'],mech:['機械・吊り','var(--lotus)'],plan:['段取りの変更','var(--ready)'],power:['電源','var(--amber)'],souko:['倉庫・積み込み','var(--cyan)']};
 var T=D.troubles||[],hs=history.state||{},fw=hs.tw||null,fc=hs.tc||null,fq='';
-/* 選んだ札は覚えておく=機材や型を見て「戻る」と、同じ札のまま */
 function keep(){try{history.replaceState(Object.assign({},history.state,{tw:fw,tc:fc}),'')}catch(e){}}
 function count(k,v){return T.filter(function(t){return t[k]===v}).length}
 function drawF(){
@@ -592,7 +559,6 @@ function drawF(){
     '<span class="ar">｜</span>'+WH2.map(function(w){return '<button type="button" data-w="'+w[0]+'" aria-pressed="'+(fw===w[0])+'"><b>'+w[1]+'</b><span>'+count('where',w[0])+'件</span></button>'}).join('');
   $('#cats').innerHTML=Object.keys(CAT).filter(function(k){return count('cat',k)}).map(function(k){return '<button type="button" class="chip" data-c="'+k+'" aria-pressed="'+(fc===k)+'">'+CAT[k][0]+'</button>'}).join('');
 }
-/* 機材ごとの「うまくいかない時」(機材マニュアルの #ng-○○)へ。疑う所・症状に合う物だけ出す */
 var NGN={led:'LEDパネル',proc:'LEDプロセッサー',pj:'プロジェクター・レンズ',sw:'スイッチャー・スケーラー',sig:'信号変換・分配・光伝送',mon:'モニター・計測',pwr:'電源・ケーブル',rig:'設営・リギング・高所作業'};
 var NGW={source:['sw','sig'],processor:['proc'],link:['sig','led','pwr'],receiver:['proc','sig'],tile:['led'],power:['pwr'],rig:['rig']},NGC={wiring:['led','pwr'],signal:['proc','sig','led','sw'],picture:['led','proc'],mech:['rig'],power:['pwr']};
 function ngl(a){return a&&a.length?'<span>機材ごとの見る順番</span>'+a.map(function(k){return '<a class="chip" href="'+kz('ng-'+k)+'">'+NGN[k]+'</a>'}).join(''):''}
@@ -616,7 +582,6 @@ $('#chain').addEventListener('click',function(ev){var b=ev.target.closest('[data
 $('#cats').addEventListener('click',function(ev){var b=ev.target.closest('[data-c]');if(!b)return;fc=fc===b.dataset.c?null:b.dataset.c;keep();drawF();drawL()});
 $('#q').addEventListener('input',function(){fq=this.value;drawL()});
 drawF();drawL();
-/* 3・4 */
 $('#isofg').innerHTML=fgs(FGK);
 $('#ngall').innerHTML=ngl(Object.keys(NGN));
 $('#iso').innerHTML=(D.isolate||[]).map(function(x){return '<li>'+E(x.step)+(x.why?'<small>'+E(x.why)+'</small>':'')+'</li>'}).join('');
@@ -654,7 +619,6 @@ $('#safe').innerHTML=(D.safety||[]).map(function(x){return '<li>'+E(x)+'</li>'})
   var mode='';function draw(){var m=el.clientWidth<440?'n':'w';if(m===mode)return;mode=m;el.innerHTML=m==='n'?narrow():h}
   draw();window.addEventListener('resize',draw);
 })();
-/* 字を大きくしている端末などで目次が入りきらない時は、今いるページの札が見える所まで寄せる */
 (function(){var n=document.querySelector('.nav:not(.sub)'),c=n&&n.querySelector('.cur');function f(){if(c&&n.scrollWidth>n.clientWidth+1)n.scrollLeft=c.offsetLeft-(n.clientWidth-c.offsetWidth)/2}f();window.addEventListener('load',f)})();
 </script>
 </body>

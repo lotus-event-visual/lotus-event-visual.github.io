@@ -4,7 +4,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-/* 現場の進行表のように、上に役割タブ、下に「工程順のカード＋チェック」。帯は gaffer(バミリ)テープの黄色を1か所だけ */
 :root{
   --bg:#f3f4f2; --panel:#ffffff; --ink:#15191c; --sub:#5a6168; --line:#d8dcd9;
   --tape:#f2c230; --tape-ink:#2a2100; --acc:#16624f; --acc-soft:#e3efe9;
@@ -115,7 +114,6 @@ nav.jump a:hover{border-color:var(--acc)}
 footer{color:var(--sub);font-size:12.5px;padding-block:20px 40px;border-top:1px solid var(--line)}
 @media (max-width:560px){nav.roles button span{display:none}.step{grid-template-columns:40px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
-/* v12：色は4つだけ。赤＝安全・NG／金＝コツ・ここを見る／青＝ことば・受け答え／緑＝できた・GOOD */
 :root{--talk:#1f5fa8;--talk-soft:#e6eef8;--good-soft:#e2f1e7;--ng-soft:#fbe7e4}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--talk:#8bb8ee;--talk-soft:#17263a;--good-soft:#16291e;--ng-soft:#33191a}}
 :root[data-theme="dark"]{--talk:#8bb8ee;--talk-soft:#17263a;--good-soft:#16291e;--ng-soft:#33191a}
@@ -126,7 +124,6 @@ footer{color:var(--sub);font-size:12.5px;padding-block:20px 40px;border-top:1px 
 nav.roles{grid-template-columns:repeat(4,minmax(0,1fr))}
 nav.roles button.ph-tab b{color:inherit}
 nav.roles button.ph-tab{border-color:var(--tape)}
-/* GOOD / NG を大きく */
 .say{background:none;padding:0}
 .say div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;margin:6px 0;padding:10px 12px;border-radius:10px;font-size:15.5px;background:var(--good-soft)}
 .say div:has(.ng){background:var(--ng-soft)}
@@ -138,7 +135,6 @@ nav.roles button.ph-tab{border-color:var(--tape)}
 .gn .g b{background:var(--good)}.gn .x b{background:var(--ng)}
 .gn .pair{display:grid;gap:6px;padding:0;background:none}
 .gn .topic{font-size:12.5px;color:var(--sub);font-weight:700;margin:6px 0 -2px}
-/* ことば（青） */
 .step.talk .when{background:var(--talk);color:var(--panel)}
 .step.talk h3{display:flex;gap:8px;align-items:center;color:var(--talk)}
 .step.talk .no b{color:var(--talk)}
@@ -150,7 +146,6 @@ nav.roles button.ph-tab{border-color:var(--tape)}
 .f3 .msg{color:var(--sub)}
 .f3.done{border:2px solid var(--good);background:var(--good-soft)}
 .f3.done .msg{color:var(--good);font-weight:700}
-/* クイズ */
 details.quiz{margin-top:12px;border:2px solid var(--ink);border-radius:12px;background:var(--panel)}
 details.quiz>summary{cursor:pointer;list-style:none;padding:12px 14px;display:grid;gap:4px}
 details.quiz>summary::-webkit-details-marker{display:none}
@@ -159,9 +154,7 @@ details.quiz>summary::-webkit-details-marker{display:none}
 .qopen{justify-self:start;font-size:13px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:1px 12px;margin-top:4px}
 details.quiz[open] .qopen{display:none}
 .qa{margin:0 14px 14px;padding:10px 12px;border-radius:10px;background:var(--good-soft);font-size:15px}
-/* 写真へのリンク */
 a.phl{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:13.5px;font-weight:700;text-decoration:none;color:var(--tape-ink);background:var(--tape);border-radius:999px;padding:3px 12px}
-/* 写真の章 */
 .scene{padding-top:18px;scroll-margin-top:120px}
 .scenehead{display:flex;align-items:center;gap:8px;border-top:3px solid var(--ink);padding-top:14px}
 .scenehead h3{font-family:var(--f-display);font-weight:900;font-size:22px;margin:0}
@@ -190,7 +183,6 @@ dialog#lb .lbclose{font:inherit;font-weight:700;display:block;margin:0 0 8px aut
   .pin{width:26px;height:26px;font-size:14px}
 }
 
-/* v13：写真の「見る場所」の丸と矢印 */
 .frame svg.mk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .mk .rsh{fill:none;stroke:rgba(0,0,0,.55);stroke-width:13}
 .mk .rin{fill:none;stroke:var(--tape);stroke-width:6}
@@ -271,12 +263,9 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .fj .fj-safe{max-width:none;margin:6px 12px 10px;padding:8px 12px;border-radius:8px;background:var(--safe-bg);color:var(--safe-ink);font-size:13.5px;line-height:1.6}.fj .fj-safe b{margin-right:6px;font-family:var(--f-mono);letter-spacing:.06em}
 .fj-go{display:flex;align-items:center;min-height:44px;padding:0 14px;border-top:1px solid var(--line);font-size:14px;font-weight:700;color:var(--acc);text-decoration:none}
 @media (max-width:560px){.fj{margin-left:-54px}.fj-b{grid-template-columns:minmax(0,1fr);padding:8px 8px 2px}.fj svg{margin:0 auto}}
-/* 2 列の境目(画面 561〜959px)は、2 列にすると図が 215〜439px に縮んで図の中の字が 10〜13px になるので、図を上・手順を下の 1 列のままにする(12/15 10 時の回)。960px からと、高さの低い画面(スマホ横向き=高さ 500px 未満。図と手順を並べて見せる)は前と同じ 2 列 */
 @media (min-width:561px) and (max-width:959px) and (min-height:500px){.fj-b{grid-template-columns:minmax(0,1fr)}.fj svg{margin:0 auto}}
 @media (prefers-reduced-motion:reduce){.fj *{transition:none!important;animation:none!important}}
-/* 図が小さく出る時(図の幅 330px 未満=スマホ縦・2 列の幅)だけ図の中の字を大きく(JS が #fj-jiritsu に .fj-n を付ける。12/14 13 時の回)。大きく出る時は前と同じ */
 #fj-jiritsu.fj-n .tx{font-size:15px}#fj-jiritsu.fj-n .tx.s{font-size:14.3px}#fj-jiritsu.fj-n .ngt{font-size:14.3px}
-/* 12/20 22 時の回:図の段の文を、文節の切れ目で折り返す(Chrome・Android。iPhone の Safari は今までどおり=未対応の値は無視される)。html の lang="ja" が要る=ugoki_fix.py 60) */
 .fj-steps button{word-break:auto-phrase}
 
 .fs{margin:12px 0 6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -326,7 +315,6 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 }
 @media (prefers-reduced-motion:reduce){.fs *{transition:none!important;animation:none!important}}
 .fs-first{margin:6px 0 4px;font-weight:700}
-/* 図:ライブと展示会の組む順番(M-08) */
 .ft{margin:12px 0 0;padding:12px 12px 10px;border:1px solid var(--line);border-left:4px solid var(--tape);border-radius:8px;background:var(--panel)}
 .ft-h{font-weight:700;font-size:14px;margin:0 0 8px}
 .ft-row{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;align-items:center;padding:6px 0;border-top:1px dashed var(--line)}
@@ -343,7 +331,6 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .ft{scroll-margin-top:110px}
 @media (max-width:560px){.ft{margin-left:-54px;padding:10px 8px 8px;scroll-margin-top:150px}}
 
-/* 図:吊りタイルを外す時 */
 .fz{margin:12px 0 0;padding:12px 12px 10px;border:1px solid var(--line);border-left:4px solid var(--tape);border-radius:8px;background:var(--panel)}
 .fz-h{font-weight:700;font-size:14px;margin:0 0 8px}
 .fz-wrap{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:12px;align-items:start}
@@ -368,10 +355,8 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .fz-n{margin:8px 0 0;padding:8px 0 0;border-top:1px dashed var(--line);font-size:14px;line-height:1.6;font-weight:700}
 @media (max-width:640px){.fz-wrap{grid-template-columns:1fr}.fz-svg{max-width:340px;margin:0 auto}}
 .fz{scroll-margin-top:110px}
-/* スマホ:自立・信号の図と同じく、STEP の番号の列まで広げて図を縮めない */
 @media (max-width:560px){.fz{margin-left:-54px;padding:10px 8px 8px;scroll-margin-top:150px}.fz-s{font-size:14px}.fz-lb{font-size:15px}.fz-lb.fz-see{font-size:14px}}
 
-/* 図:撤去の流れ(M-06 続き。fig-jiritsu の .fj の枠・段の並びをそのまま使う) */
 .ft .ft-fl{stroke:var(--line);stroke-width:2}
 .ft .ft-pipe{fill:var(--sub)}
 .ft .ft-tl{fill:url(#ft-dot);stroke:var(--sub);stroke-width:1}
@@ -410,12 +395,9 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .ft:not(.fj-js) svg [data-k]{display:none}
 .ft .fj-steps li:last-child span{color:var(--sub)}
 @media (prefers-reduced-motion:reduce){.fj-js.ft g.cur .ft-lit rect{opacity:.92;fill:#30a46c}}
-/* 図が小さく出る時(図の幅 330px 未満)だけ図の中の字を大きく(JS が .ft-n を付ける。12/14 10 時の回) */
 .ft.ft-n .ft-tx{font-size:17px}.ft.ft-n .ft-tx.s{font-size:16px}.ft.ft-n .ft-chip text{font-size:16px}
 .ft.ft-n .ft-num text{font-size:16px}.ft.ft-n .ft-lnum{font-size:15px}.ft.ft-n .ft-ngt{font-size:15px}.ft.ft-n .ft-bnum{font-size:16px}
-/* 図の頭の 1 行(札から直接飛んで来た人が、手順より先に見る) */
 .ft .ftk-top{margin:10px 12px 0}
-/* 図:積み込みの順番(M-06 続き、12/6 01:28。倉庫の業務2。fig-jiritsu の .fj の枠・段の並びをそのまま使う) */
 .fk .fk-gr{stroke:var(--line);stroke-width:2}
 .fk .fk-cab{fill:var(--panel);stroke:var(--sub);stroke-width:2;stroke-linejoin:round}
 .fk .fk-win{fill:color-mix(in srgb,var(--sub) 30%,transparent)}
@@ -452,10 +434,9 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .fk .fj-steps li:last-child span{color:var(--sub)}
 .fk:not(.fj-js) .fk-hl{opacity:0}
 @media (prefers-reduced-motion:reduce){.fj-js.fk .fk-it{transition:none}.fj-js.fk [data-k]:not(.on) .fk-it{transform:none}}
-/* 図が小さく出る時(図の幅 330px 未満=スマホ縦・2 列の幅)だけ図の中の字を大きく(JS が #wt2-tsumi に .fk-n を付ける。12/15 1 時の回)。大きく出る時は前と同じ */
 #wt2-tsumi.fk-n .fk-tx{font-size:15.5px}#wt2-tsumi.fk-n .fk-tx.s{font-size:14.5px}#wt2-tsumi.fk-n .fk-num text{font-size:14px}#wt2-tsumi.fk-n .fk-chip text{font-size:16px}
 .np{margin:20px 0 6px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:0 12px 6px}.np-h{display:inline-flex;align-items:center;gap:6px;position:relative;top:-11px;margin:0 0 -8px -4px;padding:4px 12px 4px 9px;background:var(--tape);color:var(--tape-ink);font-weight:700;font-size:13.5px;line-height:1.4;border-radius:2px;transform:rotate(-1.5deg);box-shadow:0 1px 2px rgba(0,0,0,.12)}.np-h svg{width:15px;height:15px;flex:none}.np-s{margin:0 0 2px;font-size:13.5px;color:var(--sub);line-height:1.5}.np-l{list-style:none;margin:0;padding:0}.np-l li{position:relative;padding:8px 0 8px 20px;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.6}.np-l li:first-child{border-top:0}.np-l li::before{content:"";position:absolute;left:3px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--acc)}
-.box.m2 b{display:block;margin-bottom:2px}.sakiyomi{margin:4px 0 2px;padding-left:1.5em}.sakiyomi li{margin:4px 0;line-height:1.6}.sakiyomi li::marker{color:var(--acc);font-weight:700}#sakiyomi,#base{scroll-margin-top:110px}@media (max-width:560px){#sakiyomi,#base{scroll-margin-top:150px}}/* 図:戻ってきたNGの流れ(M-06 続き、12/9 16時。倉庫の業務3。fig-jiritsu の .fj の枠・段の並びをそのまま使う。文は同じ段の key・チェック・先輩の日報の言葉だけ) */
+.box.m2 b{display:block;margin-bottom:2px}.sakiyomi{margin:4px 0 2px;padding-left:1.5em}.sakiyomi li{margin:4px 0;line-height:1.6}.sakiyomi li::marker{color:var(--acc);font-weight:700}#sakiyomi,#base{scroll-margin-top:110px}@media (max-width:560px){#sakiyomi,#base{scroll-margin-top:150px}}
 .fn .fn-gr{stroke:var(--line);stroke-width:2}
 .fn .fn-zok{fill:color-mix(in srgb,#30a46c 10%,transparent);stroke:#30a46c;stroke-width:2;stroke-dasharray:7 4}
 .fn .fn-zng{fill:color-mix(in srgb,#d93a2b 10%,transparent);stroke:#d93a2b;stroke-width:2;stroke-dasharray:7 4}
@@ -488,9 +469,7 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .fn:not(.fj-js) .fn-stack{opacity:.28}
 .fn .fj-steps li:last-child span{color:var(--sub)}
 @media (prefers-reduced-motion:reduce){.fj-js.fn .fn-it{transition:none}.fj-js.fn [data-k]:not(.on) .fn-it{transform:none}}
-/* 図が小さく出る時(図の幅 330px 未満=スマホ縦・2 列の幅)だけ図の中の字を大きく(JS が #wt3-ng に .fn-n を付ける。12/14 19 時の回)。大きく出る時は前と同じ */
 #wt3-ng.fn-n .fn-tx{font-size:15.5px}#wt3-ng.fn-n .fn-tx.s{font-size:14.5px}#wt3-ng.fn-n .fn-ct,#wt3-ng.fn-n .fn-tt{font-size:14px}
-/* 図:現場準備の流れ(M-06 続き、12/9 22時。倉庫の業務4。fig-ng の .fj の枠・段の並びをそのまま使う。文は同じ段の key・チェック・先輩の日報の言葉だけ) */
 .fq .fq-gr{stroke:var(--line);stroke-width:2}
 .fq .fq-bd{fill:#fff;stroke:var(--ink);stroke-width:1.5}.fq .fq-clip{fill:var(--sub)}
 .fq .fq-ln{stroke:var(--sub);stroke-width:2.2;stroke-linecap:round}
@@ -526,9 +505,7 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .fq:not(.fj-js) svg [data-k] .fq-m{display:none}
 .fq:not(.fj-js) .fq-st{opacity:.35}
 @media (prefers-reduced-motion:reduce){.fj-js.fq .fq-it{transition:none}.fj-js.fq [data-k]:not(.on) .fq-it{transform:none}}
-/* 図が小さく出る時(図の幅 330px 未満=スマホ縦・2 列の幅)だけ図の中の字を大きく(JS が #wt4-jb に .fq-n を付ける。12/14 22 時の回)。大きく出る時は前と同じ */
 #wt4-jb.fq-n .fq-tx{font-size:15.5px}#wt4-jb.fq-n .fq-tx.s{font-size:14.5px}#wt4-jb.fq-n .fq-ct,#wt4-jb.fq-n .fq-tt,#wt4-jb.fq-n .fq-tt.b,#wt4-jb.fq-n .fq-cn,#wt4-jb.fq-n .fq-pt,#wt4-jb.fq-n .fq-pt.s,#wt4-jb.fq-n .fq-lb,#wt4-jb.fq-n .fq-no{font-size:14px}
-/* 図:八の字巻き(M-06 続き、12/10 4時。撤去 st8。fig-jiritsu の .fj の枠・段の並びをそのまま使う。文の元と根拠は順番表 M-06 の 12/10 4 時の行) */
 .fh{--fh-j:var(--acc);--fh-g:#e0702b}
 .fh .fh-cb{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
 .fh .fh-plug{fill:var(--ink)}.fh .fh-pin{stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
@@ -557,12 +534,9 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .fj-js.fh .cur .fh-m{opacity:1}
 .fh:not(.fj-js) svg [data-k] .fh-m{display:none}
 @media (prefers-reduced-motion:reduce){.fj-js.fh [data-k] .fh-lp,.fj-js.fh .fh-m{transition:none}}
-/* 12/11 22時:撤去の「図で見る（八の字巻き）」と倉庫の業務4から #st8-hachi へ飛んだ時、図の見出しが上の帯(375 幅で 97px)の下に隠れていた → 吊り・展示会の図と同じ着地の余白 */
 .fh{scroll-margin-top:110px}
 @media (max-width:560px){.fh{scroll-margin-top:150px}}
-/* 図が小さく出る時(図の幅 330px 未満=スマホ縦・2 列の幅)だけ図の中の字を大きく(JS が #st8-hachi に .fh-n を付ける。12/14 16 時の回)。大きく出る時は前と同じ */
 #st8-hachi.fh-n .fh-tx{font-size:15.5px}#st8-hachi.fh-n .fh-tx.s,#st8-hachi.fh-n .fh-lb,#st8-hachi.fh-n .fh-ct,#st8-hachi.fh-n .fh-sm{font-size:14.5px}
-/* 図:一人ずつに渡す3つ(M-06 続き、12/15 16 時の回。チーフの ct6。.fj の枠・段の並びをそのまま使う。文は同じ段の key・GOOD/NG・チェック(c20a・c10a〜c10h・c20b)の言葉だけ) */
 .fw{--w1:#d6336c;--w2:#0c8599;--w3:#e0a800}
 .fw .fw-gr{stroke:var(--line);stroke-width:2}
 .fw .fw-wall rect{fill:#1c1f24;stroke:var(--sub);stroke-width:1.5}.fw .fw-wall path{stroke:#4a515c;stroke-width:1.2}
@@ -594,7 +568,6 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .fj-js.fw .p-mv{transition:transform 1.1s ease .3s}
 .fj-js.fw[data-s="6"] .p-mv{transform:translateX(232px)}
 #ct6-wata.fw-n .fw-tx{font-size:16.5px}#ct6-wata.fw-n .fw-tx.s{font-size:15px}#ct6-wata.fw-n .fw-lb,#ct6-wata.fw-n .fw-lt,#ct6-wata.fw-n .fw-ct,#ct6-wata.fw-n .fw-nt,#ct6-wata.fw-n .fw-tg text{font-size:15.1px}
-/* 図:先に話をつける相手(M-06 続き、12/15 16 時の回。チーフの ct8。.fj の枠・段の並びをそのまま使う。文は同じ段の key・チェック(c7a〜c7e・c31a)の言葉だけ) */
 .fy .fy-gr{stroke:var(--line);stroke-width:2}
 .fy .fy-bm{stroke:var(--sub);stroke-width:5;stroke-linecap:round}.fy .fy-ch{stroke:var(--ink);stroke-width:2}.fy .fy-mo{fill:#c9761a;stroke:var(--ink);stroke-width:1.2}
 .fy .fy-tr{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
@@ -619,7 +592,6 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .fj-js.fy .fy-m{opacity:0;transition:opacity .3s ease}.fj-js.fy .cur .fy-m{opacity:1}
 .fy:not(.fj-js) .fy-m{display:none}
 #ct8-aite.fy-n .fy-tx{font-size:16.5px}#ct8-aite.fy-n .fy-tx.s{font-size:15.1px}#ct8-aite.fy-n .fy-tg text{font-size:15.1px}
-/* 図:画面の異常は、まず初報(M-05/M-06 続き、12/15 19 時の回。本番前の st7。.fj の枠・段の並びをそのまま使う。文は型 gamen(data/kata.json → kata.pub.json)の動く・言う・例・やらないと、同じ段のチェック s7m1(新人は触らない)、立ち回りの「画面の異常が直った時」の例の言葉だけ) */
 .fv .fv-wall rect{fill:#1f6f78;stroke:var(--sub);stroke-width:1.5}.fv .fv-wall path{stroke:#4a9aa2;stroke-width:1.2}
 .fv .fv-fl{fill:#2b8a94;stroke:#bfe3e6;stroke-width:1.1;stroke-linejoin:round}
 .fv .fv-dk{fill:#101215;stroke:#4a515c;stroke-width:1.1;transition:opacity .4s ease}.fv[data-s="5"] .fv-dk{opacity:0}
@@ -640,7 +612,6 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .fj-js.fv .fv-m{opacity:0;transition:opacity .3s ease}.fj-js.fv .cur .fv-m{opacity:1}
 .fv:not(.fj-js) .fv-m{display:none}
 #st7-shoho.fv-n .fv-tx{font-size:16.5px}#st7-shoho.fv-n .fv-tx.s{font-size:15.1px}#st7-shoho.fv-n .fv-tg text,#st7-shoho.fv-n .fv-pn,#st7-shoho.fv-n .fv-si{font-size:15.1px}#st7-shoho.fv-n .fv-q{font-size:15.8px}
-/* 図:当日までの準備の流れ(M-05/M-06 続き、12/16 4 時の回。チーフの ct1〜ct5 を 1 本の線に並べた図。.fj の枠・段の並びをそのまま使う。文は ct1〜ct5 の key・チェックの言葉だけ。金額は図に出さない) */
 .kj .kj-ln{stroke:var(--line);stroke-width:4;stroke-linecap:round}.kj .kj-dt{fill:var(--panel);stroke:#8b95a0;stroke-width:2.4}
 .kj .kj-dp{fill:var(--tape);stroke:var(--ink);stroke-width:1.4}.kj .kj-dn{stroke:var(--tape);stroke-width:4;stroke-linecap:round}.kj .kj-nw{fill:var(--tape);stroke:var(--ink);stroke-width:2}
 .kj .kj-wh rect{fill:var(--ink)}.kj .kj-wh text{font:800 13.5px/1 var(--f-body);fill:var(--panel);text-anchor:middle}
@@ -662,7 +633,6 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .fj-js.kj .kj-m{opacity:0;transition:opacity .3s ease}.fj-js.kj .cur .kj-m{opacity:1}
 .kj:not(.fj-js) .kj-m{display:none}.kj:not(.fj-js) [data-k="1"] .kj-m{display:inline}
 #ct1-junbi.kj-n .kj-tx{font-size:16.5px}#ct1-junbi.kj-n .kj-tx.s,#ct1-junbi.kj-n .kj-tg text,#ct1-junbi.kj-n .kj-nm,#ct1-junbi.kj-n .kj-wh text,#ct1-junbi.kj-n .kj-it text,#ct1-junbi.kj-n .kj-st,#ct1-junbi.kj-n .kj-no text,#ct1-junbi.kj-n .kj-q text{font-size:15.1px}
-/* 図:ケーブルルートの決め方(M-05/M-06 続き、12/16 4 時の回。チーフの ct7。.fj の枠・段の並びをそのまま使う。舞台を上から見た図に、決める順に線を足していく。文は同じ段の key・チェック(c9a〜c9g)と、クレームの箱③の「電源担当に確かめる」の言葉だけ) */
 .ku .ku-sg{fill:none;stroke:#8b95a0;stroke-width:2;stroke-dasharray:5 4}
 .ku .ku-wl rect{fill:#3b4a78;stroke:var(--ink);stroke-width:1.6}.ku .ku-wl path{stroke:#fff;stroke-opacity:.35;stroke-width:1.2}.ku .ku-wl text{font:800 14px/1 var(--f-body);fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#3b4a78;stroke-width:4px}
 .ku .ku-sd,.ku .ku-nm{font:700 13.5px/1 var(--f-body);fill:var(--ink);text-anchor:middle}.ku .ku-nm.l{text-anchor:start}
@@ -695,7 +665,6 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 @media (prefers-reduced-motion:no-preference){.fj-js.ku[data-s="5"] .ku-fl{animation:ku-go 1.1s linear infinite}}
 @keyframes ku-go{to{stroke-dashoffset:-32}}
 #ct7-route.ku-n .ku-tx{font-size:16.5px}#ct7-route.ku-n .ku-tx.s,#ct7-route.ku-n .ku-tg text,#ct7-route.ku-n .ku-nm,#ct7-route.ku-n .ku-sd,#ct7-route.ku-n .ku-st text,#ct7-route.ku-n .ku-ai text,#ct7-route.ku-n .ku-ds text,#ct7-route.ku-n .ku-dkt,#ct7-route.ku-n .ku-wl text,#ct7-route.ku-n .ku-no text{font-size:15.1px}
-/* 図:映像会社を通す(M-05/M-06 続き、12/15 22 時の回。チーフの ct9。.fj の枠・段の並びをそのまま使う。文は同じ段の key・チェック(c8a〜c8d)と、ct0 の「すぐ答えられない時」の GOOD/NG の言葉だけ) */
 .fm .fm-wy{fill:none;stroke:#0c8599;stroke-width:3;stroke-linecap:round}
 .fm .fm-pe{stroke:var(--ink);stroke-width:1.3}.fm .fm-pe.a{fill:var(--tape)}.fm .fm-pe.c{fill:#8b95a0}
 .fm .fm-nm text,.fm .fm-nl{font:700 13px/1 var(--f-body);fill:var(--ink)}.fm .fm-nm text{text-anchor:middle}
@@ -713,7 +682,6 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .fj-js.fm .fm-m{opacity:0;transition:opacity .3s ease}.fj-js.fm .cur .fm-m{opacity:1}
 .fm:not(.fj-js) .fm-m{display:none}
 #ct9-toosu.fm-n .fm-tx{font-size:16.5px}#ct9-toosu.fm-n .fm-tx.s,#ct9-toosu.fm-n .fm-tg text,#ct9-toosu.fm-n .fm-nm text,#ct9-toosu.fm-n .fm-bub text,#ct9-toosu.fm-n .fm-ngb text,#ct9-toosu.fm-n .fm-sc text,#ct9-toosu.fm-n .fm-nl{font-size:15.1px}
-/* 図:当日のチーフの動き(M-05/M-06 続き、12/16 1 時の回。チーフの ct10。.fj の枠・段の並びをそのまま使う。文は同じ段の key・チェック(c6b・c32a・c32b・c32d・c32e・c32g・c6e)と撤去の図の SAFETY(舞台監督などの合図を確かめて、指示を出す)の言葉だけ) */
 .fe .fe-ln{stroke:var(--line);stroke-width:4;stroke-linecap:round}.fe .fe-dt{fill:var(--panel);stroke:#8b95a0;stroke-width:2.4}
 .fe .fe-dp{fill:var(--tape);stroke:var(--ink);stroke-width:1.4}.fe .fe-dn{stroke:var(--tape);stroke-width:4;stroke-linecap:round}.fe .fe-nw{fill:var(--tape);stroke:var(--ink);stroke-width:2}
 .fe .fe-wh rect{fill:var(--ink)}.fe .fe-wh text{font:800 13.5px/1 var(--f-body);fill:var(--panel);text-anchor:middle}
@@ -736,7 +704,6 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .fj-js.fe .fe-m{opacity:0;transition:opacity .3s ease}.fj-js.fe .cur .fe-m{opacity:1}
 .fe:not(.fj-js) .fe-m{display:none}
 #ct10-hi.fe-n .fe-tx{font-size:16.5px}#ct10-hi.fe-n .fe-tx.s,#ct10-hi.fe-n .fe-tg text,#ct10-hi.fe-n .fe-nm,#ct10-hi.fe-n .fe-wh text,#ct10-hi.fe-n .fe-sl text,#ct10-hi.fe-n .fe-st,#ct10-hi.fe-n .fe-tm text,#ct10-hi.fe-n .fe-bt text{font-size:15.1px}
-/* 図:注意は、次の合格条件まで(M-05/M-06 続き、12/15 22 時の回。チーフの ct11。.fj の枠・段の並びをそのまま使う。文は同じ段の key・チェック(c20c・c20d・c21b)と、ct0 の「注意する時」の GOOD/NG、立ち回りの倉庫×悪い時(人ではなく行動・次の合格条件を一つ・理由を添える・本人に直接)の言葉だけ) */
 .fg .fg-gr{stroke:var(--line);stroke-width:2}
 .fg .fg-pe{stroke:var(--ink);stroke-width:1.3}.fg .fg-pe.a{fill:var(--tape)}.fg .fg-pe.b{fill:#2b8a94}.fg .fg-pe.d{fill:#8b95a0}
 .fg .fg-nm{font:700 13px/1 var(--f-body);fill:var(--ink);text-anchor:middle}
@@ -751,7 +718,6 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .fj-js.fg .fg-m{opacity:0;transition:opacity .3s ease}.fj-js.fg .cur .fg-m{opacity:1}
 .fg:not(.fj-js) .fg-m{display:none}
 #ct11-chui.fg-n .fg-tx{font-size:16.5px}#ct11-chui.fg-n .fg-tx.s,#ct11-chui.fg-n .fg-nm,#ct11-chui.fg-n .fg-tg text{font-size:15.1px}
-/* 図:あまざしをなくす挿し方 */
 .oq .oq-cb{fill:none;stroke:#6b7480;stroke-linecap:butt}.oq .oq-bt{fill:#454d56;stroke:var(--ink);stroke-width:1.2}.oq .oq-bd{fill:#2f353c;stroke:var(--ink);stroke-width:1.5}
 .oq .oq-mt{fill:#c9d0d6;stroke:#1c1f24;stroke-width:1.5}.oq .oq-sk{fill:#8b95a0;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}.oq .oq-hl{fill:#eef1f3}
 .oq .oq-rg rect{fill:var(--tape);stroke:#1c1f24;stroke-width:1.5}.oq .oq-rg path{stroke:#1c1f24;stroke-width:1.6}
@@ -789,7 +755,6 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 @keyframes oq-turn{from{transform:rotate(-70deg)}to{transform:none}}
 @keyframes oq-slip{from{transform:none}to{transform:translateX(-16px)}}
 #st15-ama.oq-n .oq-tx{font-size:16.5px}#st15-ama.oq-n .oq-tx.s,#st15-ama.oq-n .oq-tg text,#st15-ama.oq-n .oq-nm,#st15-ama.oq-n .oq-no text{font-size:15.1px}#st15-ama.oq-n .oq-q{font-size:17.5px}
-/* 図:溜め場の作り方 */
 .tq .tq-sg{fill:var(--bg,#f2f2ef);stroke:var(--line);stroke-width:1.6}.tq .tq-pt{fill:#0c8599;fill-opacity:.16}
 .tq .tq-wl rect{fill:#1c1f24;stroke:#0c8599;stroke-width:2}.tq .tq-wl text{font:800 13.5px/1 var(--f-body);fill:#fff;text-anchor:middle}
 .tq .tq-cs rect{fill:#4a525c;stroke:#1c1f24;stroke-width:1.5}.tq .tq-cs path{stroke:#c9d0d6;stroke-width:2;fill:none}.tq .tq-cs .l{fill:#c9d0d6}.tq .tq-cs .w{fill:#1c1f24;stroke:#8b95a0;stroke-width:2}
@@ -812,7 +777,6 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .fj-js.tq .tq-m{opacity:0;transition:opacity .3s ease}.fj-js.tq .cur .tq-m{opacity:1}
 .tq:not(.fj-js) .tq-m{display:none}.tq:not(.fj-js) [data-k="1"] .tq-m{display:inline}
 #st3-tame.tq-n .tq-tx{font-size:16.5px}#st3-tame.tq-n .tq-tx.s,#st3-tame.tq-n .tq-tg text,#st3-tame.tq-n .tq-nm,#st3-tame.tq-n .tq-ot text,#st3-tame.tq-n .tq-me text,#st3-tame.tq-n .tq-wl text{font-size:15.1px}
-/* 図:積み降ろしのヘルメットがいる車 */
 .mt .mt-in{padding:10px 12px 12px}
 .mt p{max-width:none}.mt .mt-ld{margin:0 0 10px;font-size:14px;line-height:1.6}.mt .mt-ld b{font-weight:700}
 .mt .mt-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
@@ -842,7 +806,6 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 @media (min-width:560px) and (max-width:699px){.mt .mt-g li{display:grid;grid-template-columns:190px minmax(0,1fr);column-gap:12px;align-items:center}.mt .mt-tr{grid-row:1 / span 3}}
 .mt .mt-cp{font:700 14px/1 var(--f-body);fill:var(--ink);text-anchor:middle}
 .mt .mt-nb{display:inline-block}.mt .mt-nt{margin:10px 0 0;padding:0 0 0 1.2em;font-size:14px;line-height:1.65;color:var(--ink)}
-/* 図:動かしたら、グループに流す */
 .nz .nz-in{padding:10px 12px 12px}.nz p{max-width:none;margin:0}.nz .nz-nb{display:inline-block}
 .nz .nz-ld{margin:0 0 10px;font-size:14px;line-height:1.6}
 .nz .nz-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
@@ -868,7 +831,6 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .nz .nz-ng circle{fill:#d93a2b;stroke:#fff;stroke-width:1.8}.nz .nz-ds{stroke:var(--sub);stroke-width:3.4;stroke-dasharray:5 5;fill:none}
 @media (max-width:759px){.nz .nz-c{grid-template-columns:minmax(0,1fr)}.nz .nz-in{padding:8px 10px 10px}.nz .nz-c>li{grid-template-rows:none;grid-row:auto}.nz .nz-tp{grid-template-columns:112px minmax(0,1fr);gap:10px;align-items:center}.nz .nz-tp svg{margin:0}}
 @media (max-width:339px){.nz .nz-tp{grid-template-columns:92px minmax(0,1fr)}}
-/* 図:着いてから、動き出すまで */
 .cq .cq-fl{fill:var(--bg,#f2f2ef);stroke:var(--line);stroke-width:1.6}
 .cq .cq-wl rect{fill:#1c1f24;stroke:#0c8599;stroke-width:2}.cq .cq-wl text{font:800 13.5px/1 var(--f-body);fill:#fff;text-anchor:middle}
 .cq .cq-mn circle,.cq .cq-mn path{stroke:#1c1f24;stroke-width:1.5}.cq .cq-mn.o circle,.cq .cq-mn.o path{fill:#8b95a0}.cq .cq-mn.c circle,.cq .cq-mn.c path{fill:#f0a020}.cq .cq-mn.m circle,.cq .cq-mn.m path{fill:#0c8599}
@@ -890,7 +852,6 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .cq:not(.fj-js) .cq-m{display:none}.cq:not(.fj-js) [data-k="1"] .cq-m{display:inline}
 .cq .fj-steps li:last-child span{color:var(--sub)}.cq .fj-steps li:last-child b{color:var(--ink)}
 #st1-chaku.cq-n .cq-tx{font-size:16.5px}#st1-chaku.cq-n .cq-tx.s,#st1-chaku.cq-n .cq-nm,#st1-chaku.cq-n .cq-tg text,#st1-chaku.cq-n .cq-wl text,#st1-chaku.cq-n .cq-sy text,#st1-chaku.cq-n .cq-pt,#st1-chaku.cq-n text.cq-bt{font-size:15.1px}
-/* 図:始める前に見せる4つ */
 .mz .mz-in{padding:10px 12px 12px}.mz p{max-width:none;margin:0}.mz .mz-nb{display:inline-block}
 .mz .mz-ld{margin:0 0 10px;font-size:14px;line-height:1.6}
 .mz .mz-c{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
@@ -917,7 +878,6 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 @media (max-width:859px){.mz .mz-c{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:559px){.mz .mz-c{grid-template-columns:minmax(0,1fr)}.mz .mz-in{padding:8px 10px 10px}.mz .mz-c>li{grid-template-rows:none;grid-row:auto}.mz .mz-tp{grid-template-columns:124px minmax(0,1fr);gap:12px;align-items:center}.mz .mz-tp svg{margin:0}}
 @media (max-width:339px){.mz .mz-tp{grid-template-columns:100px minmax(0,1fr)}}
-/* 図:こう聞かれたら、その場で決めない */
 .sq .sq-in{padding:10px 12px 12px}.sq p{max-width:none;margin:0}.sq .sq-nb{display:inline-block}
 .sq .sq-ld{margin:0 0 10px;font-size:14px;line-height:1.6}
 .sq .sq-c{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
@@ -938,7 +898,6 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 @media (max-width:659px){.sq .sq-c{grid-template-columns:minmax(0,1fr);gap:7px}.sq .sq-in{padding:8px 10px 10px}}
 @media (max-width:339px){.sq .sq-c>li{grid-template-columns:100px minmax(0,1fr);gap:10px}.sq .sq-k svg{width:24px;height:24px}.sq .sq-k{font-size:13.5px;gap:5px}}
 
-/* 図だけ先に見る */
 .zl{margin:10px 0 4px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 .zl>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:9px 12px;min-height:44px}
 .zl>summary::-webkit-details-marker{display:none}
@@ -963,12 +922,10 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 .zl-m{font-style:normal;font-size:9px;line-height:16px;width:16px;height:16px;border-radius:50%;background:var(--acc);color:var(--panel);text-align:center;display:inline-block;margin-right:3px}
 .zl-g .zl-m{position:absolute;top:5px;right:5px;margin:0}
 @media print{.zl{display:none}}
-/* 囲みの中の短い行(12/17) */
 .box.m2 ul.pl{list-style:none;margin:6px 0 2px;padding:0;display:grid;gap:7px}
 .box.m2 ul.pl li{margin:0;padding:0 0 0 9px;border-left:4px solid var(--acc);font-size:14.5px;line-height:1.65}
 .box.m2 ul.pl li::before{content:none}
 .box.m2[id]{scroll-margin-top:110px}@media (max-width:859px){.box.m2[id]{scroll-margin-top:150px}}
-/* 図:新人の育て方(M-05/M-06 続き、12/17 16 時の回。チーフの ct11。12:18 の囲みの 5 行を、文の中身は変えずに図へ) */
 .kz .kz-in{padding:10px 12px 12px}.kz p{max-width:none;margin:0}.kz .kz-nb{display:inline-block}
 .kz .kz-lg{display:flex;gap:10px;font-size:12.5px;font-weight:700;color:var(--ink);margin-left:auto}.kz .kz-lg span{display:inline-flex;align-items:center;gap:5px}
 .kz .kz-lg i{width:13px;height:13px;border-radius:50%;border:1.3px solid var(--ink)}.kz .kz-lg i.a{background:var(--tape)}.kz .kz-lg i.b{background:#2b8a94}.kz .kz-lg i.c{background:#e0894a}.kz .kz-lg i.d{background:#a394dc}.kz .kz-lg i.e{background:#d9738f}.kz .kz-lg i+i{margin-left:-10px}
@@ -993,7 +950,6 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 @media (max-width:859px){.kz .kz-c{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:559px){.kz .kz-in{padding:8px 10px 10px}}
 @media (max-width:339px){.kz .kz-tx{font-size:14.5px}.kz .kz-tx.l{font-size:15.5px}}
-/* 上の帯(動き・機材):目次 7 つを 1 段に、行き来のリンクはその下の 1 段に。ほかの 4 ページと同じ並びと短い名前 */
 .mt{background:#17272d;color:#f3f6ed;font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif}
 .mt-i{max-width:1280px;margin:0 auto;padding:8px 10px 0}
 .mt i.w{font-style:normal;display:none}
@@ -1009,7 +965,6 @@ p.ng .ngt{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999p
 @media(min-width:480px){.mt i.w{display:inline}}
 @media(min-width:900px){.mt-i{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;padding:8px 16px}.mt-t a{flex:none;padding:0 13px}}
 @media(max-width:319px){.mt-t{gap:3px}.mt-t a{font-size:11.5px;padding:0 1px;min-width:33px}}
-/* 動きのページの上 */
 header.top{padding-block:0 4px}
 header.top .mt{box-shadow:0 0 0 100vmax #17272d;clip-path:inset(0 -100vmax);margin-bottom:16px}
 header.top .mt-i{padding-inline:0}
@@ -1025,9 +980,7 @@ nav.jump a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px
 .rolehead .sb a{display:inline-flex;align-items:center;min-height:40px;color:var(--ink);text-underline-offset:3px}
 .rolehead h2:focus:not(:focus-visible){outline:none}
 @media(min-width:561px) and (max-width:859px){section.role{scroll-margin-top:var(--rolem,112px)}}
-/* 場面 → 機材 */
 .kref.kz span{color:#17624f}.kref.kz a{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;border-color:#9cc9b8;background:#eef8f3;color:#0f4638}
-/* 図:本番の画で、4つを探す(12/18 16 時の回) */
 .fm .fm-in{padding:10px 12px 12px}.fm p{max-width:none;margin:0}
 .fm .fm-ld{font-size:14px;line-height:1.6}
 .fm .fm-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}
@@ -1058,7 +1011,6 @@ nav.jump a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px
 .fm .fm-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .fm .fm-nt{margin-top:10px;padding-left:9px;border-left:4px solid var(--acc);font-size:14px;line-height:1.65}
 @media (max-width:759px){.fm .fm-f{grid-template-columns:minmax(0,1fr)}}
-/* 図:3つの声かけ(12/20 16 時の回。搬入 st2。.fj の枠・段の並びをそのまま使う。文は型 koekake・st2 と st6 の SAFETY・st6 のくわしくの言葉だけ) */
 .fo .fo-pe{stroke:var(--ink);stroke-width:1.3}.fo .fo-pe.a{fill:var(--tape)}.fo .fo-pe.b{fill:#2b8a94}.fo .fo-pe.c{fill:#8b95a0}
 .fo .fo-nm{font:700 13px/1 var(--f-body);fill:var(--ink);text-anchor:middle}
 .fo .fo-bub{fill:#fff;stroke:var(--ink);stroke-width:1.5}.fo .fo-bub.b{fill:#e3f4f5}
@@ -1076,7 +1028,6 @@ nav.jump a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px
 .fj-js.fo .fo-m{opacity:0;transition:opacity .3s ease}.fj-js.fo .cur .fo-m{opacity:1}
 .fo:not(.fj-js) .fo-m{display:none}
 #st2-koe.fo-n .fo-tx{font-size:16.5px}#st2-koe.fo-n .fo-tx.s,#st2-koe.fo-n .fo-tg text,#st2-koe.fo-n .fo-nm,#st2-koe.fo-n .fo-q,#st2-koe.fo-n .fo-st text{font-size:15.1px}
-/* 図:手が空いたら、3つ(12/24 19 時の回。ugoki_fix.py の 72) で st9 の GOOD/NG の下へ) */
 .fte .fte-in{padding:10px 12px 12px;display:grid;gap:10px}.fte p{max-width:none;margin:0}.fte .fte-nb{display:inline-block}
 .fte .fte-ld{font-size:14px;line-height:1.6}.fte .fte-ld b{font-weight:800}
 .fte .fte-say{display:flex;gap:10px;align-items:flex-start}
@@ -1112,7 +1063,6 @@ nav.jump a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px
 .fte .fte-ngt{font-style:normal;flex:1 1 auto;min-width:0}.fte .fte-ngt i{font-style:normal}
 @media (max-width:559px){.fte .fte-tg{grid-template-columns:minmax(0,1fr)}.fte .fte-tg>li{flex-direction:row;text-align:left;gap:8px;padding:7px 8px}}
 @media (max-width:359px){.fte .fte-tg>li{flex-direction:row;text-align:left}.fte .fte-tg svg{width:30px;height:25px}}
-/* 図:倉庫で再現する(12/21 10 時の回。ugoki_fix.py の 64) で wt3 の wt3-ng の下へ) */
 .fx .fx-in{padding:10px 12px 12px}.fx p{max-width:none;margin:0}.fx .fx-nb{display:inline-block}
 .fx .fx-ld{margin:0 0 10px;font-size:14px;line-height:1.6}
 .fx .fx-c{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0;counter-reset:none}
@@ -1136,7 +1086,6 @@ nav.jump a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px
 @media (max-width:559px){.fx .fx-in{padding:8px 10px 10px}.fx .fx-c{grid-template-columns:minmax(0,1fr)}.fx .fx-c>li{grid-template-columns:96px minmax(0,1fr);column-gap:12px;align-items:center}.fx .fx-c svg{grid-row:span 2;margin:0}}
 @media (max-width:359px){.fx .fx-c>li{grid-template-columns:56px minmax(0,1fr);column-gap:10px}.fx .fx-t{font-size:16px;gap:6px}.fx .fx-t i{width:22px;height:22px}}
 .fx .fx-t,.fx .fx-w,.fx .fx-last span{word-break:auto-phrase}
-/* 図:引き継ぎは4つ(12/21 22 時の回。ugoki_fix.py の 65) で wt1 の wt1-nagasu の下へ) */
 .fb .fb-in{padding:10px 12px 12px;display:grid;gap:10px}.fb p{max-width:none;margin:0}.fb .fb-nb{display:inline-block}
 .fb .fb-ld{font-size:14px;line-height:1.6}.fb .fb-ld b{font-weight:800}
 .fb .fb-say{display:flex;gap:10px;align-items:flex-start}
@@ -1163,7 +1112,6 @@ nav.jump a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px
 .fb .fb-ld,.fb .fb-ng,.fb .fb-say p{word-break:auto-phrase}
 @media (max-width:559px){.fb .fb-in{padding:8px 10px 10px}.fb .fb-tg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:359px){.fb .fb-say{gap:6px}.fb .fb-who{padding:3px 8px}.fb .fb-say p{font-size:14px;padding:8px 10px}.fb .fb-tg>li{flex-direction:column;gap:3px;padding:6px 4px;text-align:center}.fb .fb-tg svg{width:32px;height:27px}.fb .fb-tg span{font-size:13.5px}}
-/* 図:相談は4つ(12/22 01 時の回。ugoki_fix.py の 66) で wt5 の本文の下へ) */
 .fa .fa-in{padding:10px 12px 12px;display:grid;gap:10px}.fa p{max-width:none;margin:0}.fa .fa-nb{display:inline-block}
 .fa .fa-ld{font-size:14px;line-height:1.6}.fa .fa-ld b{font-weight:800}
 .fa .fa-say{display:flex;gap:10px;align-items:flex-start}
@@ -1192,7 +1140,6 @@ nav.jump a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px
 @media (max-width:359px){.fa .fa-say{gap:6px}.fa .fa-who{padding:3px 8px}.fa .fa-say p{font-size:14px;padding:8px 10px}.fa .fa-tg>li{flex-direction:column;gap:3px;padding:6px 4px;text-align:center}.fa .fa-tg svg{width:32px;height:27px}.fa .fa-tg span{font-size:13.5px}}
 .fa .fa-nw{white-space:nowrap}.fa .fa-n{word-break:auto-phrase}
 .fa .fa-q{fill:#0c8599;stroke:var(--panel);stroke-width:1.6}.fa .fa-bulb{fill:#f2c94c;stroke:var(--ink);stroke-width:1.6}.fa .fa-ck{fill:var(--panel);stroke:#6b4fbb;stroke-width:2.400}.fa .fa-l2{fill:none;stroke:var(--ink);stroke-width:2.400;stroke-linecap:round;stroke-linejoin:round}.fa .fa-l{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
-/* 図:言い返さない・他人事にしない(12/22 04 時の回。ugoki_fix.py の 67) で #claim の頭の文の下へ。部品と色は fig-soudan〈fa-〉にそろえた) */
 .fc{margin:6px 0 14px}.fc .fc-in{padding:10px 12px 12px;display:grid;gap:12px}.fc p{max-width:none;margin:0}.fc .fc-nb{display:inline-block}
 .fc .fc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .fc .fc-pr{display:grid;gap:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 12px}
@@ -1215,7 +1162,6 @@ nav.jump a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px
 .fc .fc-to::after{content:" ›"}.fc .fc-nw{white-space:nowrap}.fc .fc-n2{display:block;margin-top:6px}
 @media (max-width:559px){.fc .fc-in{padding:8px 10px 10px}.fc .fc-row{grid-template-columns:minmax(0,1fr)}.fc .fc-pr{padding:9px 10px}}
 @media (max-width:359px){.fc .fc-x,.fc .fc-o{font-size:14px;padding:8px 9px 8px 34px}.fc .fc-mk{left:7px;width:20px;height:20px;font-size:12px}.fc .fc-b{font-size:14px}}
-/* 図:積み込みの報告は4つ(12/22 10 時の回。ugoki_fix.py の 68) で wt2 の図 wt2-tsumi の下へ) */
 .fd .fd-in{padding:10px 12px 12px;display:grid;gap:10px}.fd p{max-width:none;margin:0}.fd .fd-nb{display:inline-block}
 .fd .fd-ld{font-size:14px;line-height:1.6}.fd .fd-ld b{font-weight:800}
 .fd .fd-say{display:flex;gap:10px;align-items:flex-start}
@@ -1250,7 +1196,6 @@ nav.jump a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px
 .fd .fd-pp{fill:var(--panel);stroke:var(--ink);stroke-width:1.600}.fd .fd-gr{fill:none;stroke:var(--sub);stroke-width:1.600;stroke-linecap:round}.fd .fd-sq{fill:#0c8599}
 .fd .fd-lens{fill:var(--panel);fill-opacity:.85;stroke:#c2410c;stroke-width:2.400}.fd .fd-hd{fill:none;stroke:#c2410c;stroke-width:3;stroke-linecap:round}
 .fd .fd-c1{fill:var(--tape);stroke:var(--panel);stroke-width:1}.fd .fd-c2{fill:#8a929c;stroke:var(--panel);stroke-width:1}
-/* 図:NGの報告は4つ(12/22 13 時の回。ugoki_fix.py の 69) で wt3 の図 wt3-ng の下・wt3-saigen の上へ。元=fig-hikitsugi.css) */
 .fi .fi-in{padding:10px 12px 12px;display:grid;gap:10px}.fi p{max-width:none;margin:0}.fi .fi-nb{display:inline-block}
 .fi .fi-ld{font-size:14px;line-height:1.6}.fi .fi-ld b{font-weight:800}
 .fi .fi-say{display:flex;gap:10px;align-items:flex-start}
@@ -1283,7 +1228,6 @@ nav.jump a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px
 .fi .fi-on{fill:#0c8599}.fi .fi-off{fill:#1f2328;stroke:#c2410c;stroke-width:1.200}.fi .fi-cl{fill:var(--panel);stroke:var(--sub);stroke-width:1.500}.fi .fi-hd2{fill:none;stroke:var(--sub);stroke-width:1.400;stroke-linecap:round}
 .fi .fi-cb{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}.fi .fi-pl{fill:var(--panel);stroke:var(--ink);stroke-width:1.600}.fi .fi-ar{fill:none;stroke:#0c8599;stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round}
 .fi .fi-pp{fill:var(--panel);stroke:var(--ink);stroke-width:1.600}.fi .fi-gr{fill:none;stroke:var(--sub);stroke-width:1.600;stroke-linecap:round}
-/* 図:会社への報告は4つ(12/22 22 時の回。ugoki_fix.py の 70) で ct10 の図 ct10-hi とその script の下・ct10-yotei の上へ。元=fig-hikitsugi.css) */
 .fu .fu-in{padding:10px 12px 12px;display:grid;gap:10px}.fu p{max-width:none;margin:0}.fu .fu-nb{display:inline-block}
 .fu .fu-ld{font-size:14px;line-height:1.6}.fu .fu-ld b{font-weight:800}
 .fu .fu-say{display:flex;gap:10px;align-items:flex-start}
@@ -1317,7 +1261,6 @@ nav.jump a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px
 .fu .fu-fl{fill:none;stroke:var(--ink);stroke-width:1.600;stroke-linecap:round}.fu .fu-fg{fill:#d63384}
 .fu .fu-tr{fill:var(--tape);stroke:var(--ink);stroke-width:1.500;stroke-linejoin:round}.fu .fu-w2{fill:none;stroke:#1c1f24;stroke-width:2.200;stroke-linecap:round}
 .fu .fu-cm{fill:var(--panel);stroke:var(--ink);stroke-width:1.700;stroke-linejoin:round}.fu .fu-ln{fill:none;stroke:#6b4fbb;stroke-width:2.200}
-/* 図:先方への答えは4つ(12/23 4 時の回。ugoki_fix.py の 71) で ct10 の図 ct10-houkoku の下・ct10-yotei の上へ。元=fig-hikitsugi.css) */
 .fp .fp-in{padding:10px 12px 12px;display:grid;gap:10px}.fp p{max-width:none;margin:0}.fp .fp-nb{display:inline-block}
 .fp .fp-ld{font-size:14px;line-height:1.6}.fp .fp-ld b{font-weight:800}
 .fp .fp-say{display:flex;gap:10px;align-items:flex-start}
@@ -1430,7 +1373,6 @@ nav.jump a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px
   <p class="clend">それでもクレームを受けたら、すぐ会社へ一報する。お客さんへの原因の説明や約束は、会社と相談してから。</p>
 </details>
 
-<!-- v14：先輩の退勤の振り返り -->
 <style>
 #voices .vlead{margin:4px 0 0;max-width:62ch}
 #voices ol.vrank{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px;columns:auto}
@@ -1456,7 +1398,6 @@ nav.jump a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px
   <details class="quiz"><summary><span class="qtag">うまくいった話</span><span class="qq">積み込みで、余分な物を現場へ持って行かずに済んだ。先輩は何をした？</span><span class="qopen">答えを見る</span></summary><div class="qa"><b>流す人と積む人で、二人で確かめた。</b>「積む段階でもチェックしておく事が大切と知りました」。積む前の一回のダブルチェックで、現場での探し物と持ち帰りが減ります。</div></details>
 </details>
 
-<!-- v14：今日の1問 -->
 <style>
 #q1{margin-top:14px;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 14px}
 #q1 .q1h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -1475,7 +1416,6 @@ var c=q[i].cloneNode(true);c.open=false;b.innerHTML='';b.appendChild(c);n.textCo
 x.addEventListener('click',pick);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pick);else setTimeout(pick,0)})();
 </script>
 
-<!-- 作業スタッフ -->
 <section class="role" id="staff" role="tabpanel" aria-labelledby="t-staff">
   <div class="rolehead"><h2>作業スタッフ</h2><p>チーフ以外の現場スタッフ。チーフの補佐になることは全部、自分の仕事です。</p><p class="sk">「責任者」とある所は、その日のチーフに言う・聞く。自分で決めない。</p><p class="sb"><a href="#base">はじめての人は、先に「全員の共通基礎」から ↑</a></p></div>
   <nav class="jump" aria-label="場面へ移動"><a href="#st0">受け答え</a><a href="#st1">到着</a><a href="#st2">搬入</a><a href="#st3">溜め場</a><a href="#st4">教える</a><a href="#st5">LED設営</a><a href="#st11">吊り</a><a href="#st12">自立</a><a href="#st13">床</a><a href="#st14">屋外</a><a href="#st15">配線</a><a href="#st6">点灯</a><a href="#st7">本番前</a><a href="#st8">撤去</a><a href="#st9">言われがち</a><a href="#st10">決めない</a></nav>
@@ -1568,7 +1508,6 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
   bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
   set(1);
-  /* 図が小さく出る時(図の幅 330px 未満=スマホ縦)だけ .cq-n を付けて図の中の字を大きく(ほかの図と同じ 330px) */
   var sv=f.querySelector('svg'),fit=function(){var w=sv.getBoundingClientRect().width;if(w)f.classList.toggle('cq-n',w<330)};
   fit();
   if('ResizeObserver' in window)new ResizeObserver(fit).observe(sv);else window.addEventListener('resize',fit);
@@ -1667,7 +1606,6 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
   bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
   set(1);
-  /* 図が小さく出る時(図の幅 330px 未満=スマホ縦)だけ .fo-n を付けて図の中の字を大きく(ほかの図と同じ 330px) */
   var sv=f.querySelector('svg'),fit=function(){var w=sv.getBoundingClientRect().width;if(w)f.classList.toggle('fo-n',w<330)};
   fit();
   if('ResizeObserver' in window)new ResizeObserver(fit).observe(sv);else window.addEventListener('resize',fit);
@@ -1766,7 +1704,6 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
   bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
   set(1);
-  /* 図が小さく出る時(図の幅 330px 未満=スマホ縦)だけ .tq-n を付けて図の中の字を大きく(ほかの図と同じ 330px) */
   var sv=f.querySelector('svg'),fit=function(){var w=sv.getBoundingClientRect().width;if(w)f.classList.toggle('tq-n',w<330)};
   fit();
   if('ResizeObserver' in window)new ResizeObserver(fit).observe(sv);else window.addEventListener('resize',fit);
@@ -1983,8 +1920,6 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
   bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
   set(N);
-  /* 図が小さく出る時(図の幅 330px 未満)だけ .fj-n を付けて字を大きく(12/14 13 時の回)。大きく出る時は前と同じ */
-  /* 字を大きくした時は、右端の「通り」と左端の「固定」を少し内へ寄せる(図に字を足す・並べ替える時は T[n] の番号と「11 個」の確かめを見直す) */
   var sv=f.querySelector('svg'),T=f.querySelectorAll('svg text'),mode='',nar=T.length===11&&T[4].textContent==='通り'&&T[6].textContent==='固定'?[[T[4],'x','288'],[T[6],'x','2']]:[];
   nar.forEach(function(a){a.push(a[0].getAttribute(a[1]))});
   var fit=function(){var w=sv.getBoundingClientRect().width;if(!w)return;var m=w<330?'n':'w';if(m===mode)return;mode=m;f.classList.toggle('fj-n',m==='n');nar.forEach(function(a){a[0].setAttribute(a[1],m==='n'?a[2]:a[3])})};
@@ -2139,7 +2074,6 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
   bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
   set(1);
-  /* 図が小さく出る時(図の幅 330px 未満=スマホ縦)だけ .oq-n を付けて図の中の字を大きく(ほかの図と同じ 330px) */
   var sv=f.querySelector('svg'),fit=function(){var w=sv.getBoundingClientRect().width;if(w)f.classList.toggle('oq-n',w<330)};
   fit();
   if('ResizeObserver' in window)new ResizeObserver(fit).observe(sv);else window.addEventListener('resize',fit);
@@ -2211,9 +2145,7 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
   bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1,false)})});
   function jump(){var m=/^#fs-shingou-([1-9])$/.exec(location.hash||'');if(!m)return false;touched=true;stop();set(Math.min(N,+m[1]),false);first(ps[s-1]);return true}
-  /* 番号で飛ぶと上の「まず責任者（チーフ）に伝える」が画面の外に出ることがあるので、同じ決まりを開いた所の頭にも出す(2 と 5 は中に書いてある) */
   function first(e){if(s===2||s===5||e.querySelector('.fs-first'))return;var d=document.createElement('p');d.className='fs-first';d.textContent='まず責任者（チーフ）に伝える。本番中や映像が出ている線は、自分だけで触らない。';var h=e.querySelector('ul');e.insertBefore(d,h)}
-  /* 番号で飛んだ時、スマホでは見る所が画面の下に隠れるので、全部見える所まで送る(見る所の頭は帯の下に残す) */
   f.addEventListener('figland',function(){var r=ps[s-1].getBoundingClientRect(),d=Math.min(r.bottom+16-window.innerHeight,r.top-190);if(r.height&&d>0)window.scrollBy({top:d,behavior:'instant'})});
   if(!jump())set(1,false);
   window.addEventListener('hashchange',jump);
@@ -2393,7 +2325,6 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
   bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
   set(1);
-  /* 図が小さく出る時(図の幅 330px 未満=スマホ縦)だけ .fv-n を付けて図の中の字を大きく(ほかの図と同じ 330px) */
   var sv=f.querySelector('svg'),fit=function(){var w=sv.getBoundingClientRect().width;if(w)f.classList.toggle('fv-n',w<330)};
   fit();
   if('ResizeObserver' in window)new ResizeObserver(fit).observe(sv);else window.addEventListener('resize',fit);
@@ -2506,7 +2437,6 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
   bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
   set(1);
-  /* 図が小さく出る時(図の幅 330px 未満=スマホ縦・2 列の幅)だけ字を大きくし、はみ出す字を少し寄せる(12/14 10 時の回)。大きく出る時は前と同じ。図に字を足す・並べ替える時は T[n] の番号と「21 個」の確かめを必ず見直す */
   var sv=f.querySelector('svg'),T=f.querySelectorAll('svg text'),C=f.querySelectorAll('svg .ft-num circle'),L=f.querySelectorAll('svg .ft-lidc'),mode='',
       nar=[[T[4],'x','249'],[T[7],'x','184'],[T[7],'y','151.5'],[T[8],'x','184'],[T[8],'y','187.5'],[T[9],'x','112'],[T[10],'x','112'],[T[11],'x','60'],[T[11],'y','118'],
            [T[17],'x','241'],[T[17],'y','148'],[T[18],'x','270'],[T[18],'y','168'],
@@ -2586,8 +2516,6 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
   bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
   set(1);
-  /* 図が小さく出る時(図の幅 330px 未満=スマホ縦・2 列の幅)だけ .fh-n を付けて字を大きく(12/14 16 時の回)。大きく出る時は前と同じ */
-  /* 字を大きくした時は、輪の横の「同じ」「大きさ」の行の間を少し空け、「左手」を箱から少し離し、上の 2 行目をコネクタから少し離す(字は中身で探す。見つからない字は動かさない。2 行目の y=52 や「左手」の字を変えた・増やした時はここも見直す) */
   var sv=f.querySelector('svg'),T=[].slice.call(f.querySelectorAll('svg text')),mode='',nar=[];
   [['左手','x','38'],['同じ','y','153'],['大きさ','y','172']].forEach(function(a){T.forEach(function(e){if(e.textContent===a[0])nar.push([e,a[1],a[2]])})});
   T.forEach(function(e){if(/(^| )s( |$)/.test(e.getAttribute('class')||'')&&e.getAttribute('y')==='52')nar.push([e,'y','51'])});
@@ -2690,7 +2618,6 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   </div></article>
 </section>
 
-<!-- 倉庫スタッフ -->
 <section class="role" id="ware" role="tabpanel" aria-labelledby="t-ware" hidden>
   <div class="rolehead"><h2>倉庫スタッフ</h2><p>内勤。現場の速さは倉庫で決まります。</p><p class="sk">「責任者」とある所は、倉庫の責任者に言う・聞く。自分で決めない。</p><p class="sb"><a href="#base">はじめての人は、先に「全員の共通基礎」から ↑</a></p></div>
   <nav class="jump" aria-label="場面へ移動"><a href="#wt0">受け答え</a><a href="#wt1">整理</a><a href="#wt2">積み降ろし</a><a href="#wt3">メンテ</a><a href="#wt4">現場準備</a><a href="#wt5">困ったら</a></nav>
@@ -2858,8 +2785,6 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
   bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
   set(1);
-  /* 図が小さく出る時(図の幅 330px 未満=スマホ縦・2 列の幅)だけ .fk-n を付けて字を大きく(12/15 1 時の回)。大きく出る時は前と同じ */
-  /* 字を大きくした時は、番号の丸を少し大きく(r 9→10)して 2 上へ・数字も 1.5 上へ(黄色い枠にくっつかないように。元の値で探す。見つからない物は動かさない。図の座標や字を変えた時はここも見直す) */
   var sv=f.querySelector('svg'),mode='',nar=[];
   [].slice.call(sv.querySelectorAll('.fk-num circle')).forEach(function(e){if(e.getAttribute('r')==='9'){var c=e.getAttribute('cy');nar.push([e,'r','10','9']);nar.push([e,'cy',String(+c-2),c])}});
   [].slice.call(sv.querySelectorAll('.fk-num text')).forEach(function(e){var y=e.getAttribute('y');nar.push([e,'y',String(+y-1.5),y])});
@@ -2983,8 +2908,6 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
   bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
   set(1);
-  /* 図が小さく出る時(図の幅 330px 未満=スマホ縦・2 列の幅)だけ .fn-n を付けて字を大きく(12/14 19 時の回)。大きく出る時は前と同じ */
-  /* 字を大きくした時は、札「番号・症状」の幅を広げて左へ、NG のテープを高く、「担当者へ」「次の担当へ」を少し右へ(元の値で探す。見つからない物は動かさない。図の座標や字を変えた時はここも見直す) */
   var sv=f.querySelector('svg'),mode='',nar=[];
   [['rect.fn-chip','x','168','152'],['rect.fn-chip','width','66','82'],['text.fn-ct','x','201','193'],
    ['rect.fn-tape','y','164','162'],['rect.fn-tape','y','196','194'],['text.fn-tt','y','173','174.5'],['text.fn-tt','y','205','206.5']].forEach(function(a){
@@ -3135,8 +3058,6 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   function jump(){var m=/^#wt4-jb-([1-9])$/.exec(location.hash||'');if(!m)return false;touched=true;stop();set(Math.min(N,+m[1]));return true}
   if(!jump())set(1);
   window.addEventListener('hashchange',jump);
-  /* 図が小さく出る時(図の幅 330px 未満=スマホ縦・2 列の幅)だけ .fq-n を付けて字を大きく(12/14 22 時の回)。大きく出る時は前と同じ */
-  /* 字を大きくした時は、小さいテープ「上手」・札「センター」・プロセッサーの箱 2 つを広げ、小さいテープと上のプロセッサーを少し左へ(枠・矢印との間を空ける)、下のプロセッサーと「LED」を少し左へ・「モニターまで」を少し右へ、プロセッサーとケースの番号の字を箱の真ん中へ(元の値で探す。見つからない物は動かさない。図の座標や字を変えた時はここも見直す) */
   var sv=f.querySelector('svg'),mode='',nar=[];
   [['rect.fq-tape','x','114','112'],['text.fq-tt','x','131','130'],['rect.fq-tape','width','34','36'],['rect.fq-tape','y','182','180'],['rect.fq-tape','height','15','19'],['text.fq-tt','y','193','194.5'],
    ['rect.fq-tape','x','130','128'],['rect.fq-tape','width','62','66'],
@@ -3194,7 +3115,6 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   </div></article>
 </section>
 
-<!-- チーフ -->
 <section class="role" id="chief" role="tabpanel" aria-labelledby="t-chief" hidden>
   <div class="rolehead"><h2>チーフ</h2><p>現場が始まるまでの資料を準備順に。案件によって不要なものは除きます。</p><p class="sk">吊り・固定・重り・電源の数字は、チーフも自分だけで決めない。仕様書や機材の説明書を見て、元請さんや吊り・電源の担当の人に確かめる。</p></div>
   <nav class="jump" aria-label="場面へ移動"><a href="#ct0">受け答え</a><a href="#ct1">受注</a><a href="#ct2">図面</a><a href="#ct3">人員・移動</a><a href="#ct4">倉庫</a><a href="#ct5">最終確認</a><a href="#ct6">人数と指示</a><a href="#ct7">ケーブル</a><a href="#ct8">話をつける</a><a href="#ct9">映像会社</a><a href="#ct10">現場</a><a href="#ct11">育てる</a></nav>
@@ -3295,7 +3215,6 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
   bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
   set(1);
-  /* 図が小さく出る時(図の幅 330px 未満=スマホ縦)だけ .kj-n を付けて図の中の字を大きく(ほかの図と同じ 330px) */
   var sv=f.querySelector('svg'),fit=function(){var w=sv.getBoundingClientRect().width;if(w)f.classList.toggle('kj-n',w<330)};
   fit();
   if('ResizeObserver' in window)new ResizeObserver(fit).observe(sv);else window.addEventListener('resize',fit);
@@ -3519,7 +3438,6 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
   bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
   set(1);
-  /* 図が小さく出る時(図の幅 330px 未満=スマホ縦)だけ .fw-n を付けて図の中の字を大きく(ほかの図と同じ 330px) */
   var sv=f.querySelector('svg'),fit=function(){var w=sv.getBoundingClientRect().width;if(w)f.classList.toggle('fw-n',w<330)};
   fit();
   if('ResizeObserver' in window)new ResizeObserver(fit).observe(sv);else window.addEventListener('resize',fit);
@@ -3635,7 +3553,6 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
   bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
   set(1);
-  /* 図が小さく出る時(図の幅 330px 未満=スマホ縦)だけ .ku-n を付けて図の中の字を大きく(ほかの図と同じ 330px) */
   var sv=f.querySelector('svg'),fit=function(){var w=sv.getBoundingClientRect().width;if(w)f.classList.toggle('ku-n',w<330)};
   fit();
   if('ResizeObserver' in window)new ResizeObserver(fit).observe(sv);else window.addEventListener('resize',fit);
@@ -3726,7 +3643,6 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
   bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
   set(1);
-  /* 図が小さく出る時(図の幅 330px 未満=スマホ縦)だけ .fy-n を付けて図の中の字を大きく(ほかの図と同じ 330px) */
   var sv=f.querySelector('svg'),fit=function(){var w=sv.getBoundingClientRect().width;if(w)f.classList.toggle('fy-n',w<330)};
   fit();
   if('ResizeObserver' in window)new ResizeObserver(fit).observe(sv);else window.addEventListener('resize',fit);
@@ -3809,7 +3725,6 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
   bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
   set(1);
-  /* 図が小さく出る時(図の幅 330px 未満=スマホ縦)だけ .fm-n を付けて図の中の字を大きく(ほかの図と同じ 330px) */
   var sv=f.querySelector('svg'),fit=function(){var w=sv.getBoundingClientRect().width;if(w)f.classList.toggle('fm-n',w<330)};
   fit();
   if('ResizeObserver' in window)new ResizeObserver(fit).observe(sv);else window.addEventListener('resize',fit);
@@ -3900,7 +3815,6 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
   bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
   set(1);
-  /* 図が小さく出る時(図の幅 330px 未満=スマホ縦)だけ .fe-n を付けて図の中の字を大きく(ほかの図と同じ 330px) */
   var sv=f.querySelector('svg'),fit=function(){var w=sv.getBoundingClientRect().width;if(w)f.classList.toggle('fe-n',w<330)};
   fit();
   if('ResizeObserver' in window)new ResizeObserver(fit).observe(sv);else window.addEventListener('resize',fit);
@@ -4016,7 +3930,6 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   play.addEventListener('click',function(){touched=true;if(tm)stop();else run()});
   bs.forEach(function(b,i){b.addEventListener('click',function(){touched=true;stop();set(i+1)})});
   set(1);
-  /* 図が小さく出る時(図の幅 330px 未満=スマホ縦)だけ .fg-n を付けて図の中の字を大きく(ほかの図と同じ 330px) */
   var sv=f.querySelector('svg'),fit=function(){var w=sv.getBoundingClientRect().width;if(w)f.classList.toggle('fg-n',w<330)};
   fit();
   if('ResizeObserver' in window)new ResizeObserver(fit).observe(sv);else window.addEventListener('resize',fit);
@@ -4067,7 +3980,6 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
   </div></article>
 </section>
 
-<!-- 写真で覚える -->
 <section class="role" id="photo" role="tabpanel" aria-labelledby="t-photo" hidden>
   <div class="rolehead"><h2>写真で覚える現場の細かいところ</h2><p>先輩が横で指さして教えることを、写真で先に。黄色い番号を指で追って、下の同じ番号を読む。</p></div>
   <div class="box safe"><b>SAFETY</b>固定のしかた・重り・吊り・電源の値はここに書きません。型式と仕様が確定するまで決めず、責任者へ相談。</div>
@@ -4179,7 +4091,6 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     b.addEventListener('change',function(){store[b.id]=b.checked;save()});
   });
   if(store._tab&&document.getElementById(store._tab))show(store._tab);
-  // v15：#st7 や #ct3 のような目印で、その章のタブを開いてからそこへ動く
   function goHash(){
     var id=(location.hash||'').slice(1);if(!id)return;
     var el=document.getElementById(id);if(!el)return;
@@ -4189,13 +4100,10 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     setTimeout(function(){el.scrollIntoView({block:'start'});if(el.className==='fig-a'&&el.parentNode.dispatchEvent)setTimeout(function(){el.parentNode.dispatchEvent(new Event('figland'))},60)},60);
   }
   window.addEventListener('hashchange',goHash);
-  // 機材へ飛ぶ前に、今の場面を目印にしておく(「戻る」で同じ場面へ)
   document.querySelectorAll('.kref.kz a').forEach(function(a){a.addEventListener('click',function(){try{history.replaceState(null,'','#'+a.closest('article').id)}catch(e){}})});
-  // 図の一覧から飛ぶ前に、今の場所を一覧の目印にしておく(「戻る」で一覧へ)
   document.querySelectorAll('.zl a').forEach(function(a){a.addEventListener('click',function(){try{history.replaceState(null,'','#'+a.closest('.zl').id)}catch(e){}})});
 
   try{if(window.matchMedia("(min-width:700px)").matches)document.getElementById("base").open=true}catch(e){}
-  // v12：写真の章へのリンク・拡大・「まず3つ」
   document.querySelectorAll('a[data-photo]').forEach(function(a){a.addEventListener('click',function(e){
     e.preventDefault();show('t-photo');var t=document.getElementById(a.getAttribute('href').slice(1));
     if(t){t.scrollIntoView({block:'start'})}
@@ -4211,7 +4119,6 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
     lb.addEventListener('click',function(e){if(e.target===lb&&lb.close)lb.close()});
   }
 
-  // v13：丸を先に隠して「探してからタップ」
   document.querySelectorAll('article.ph.hunt-on').forEach(function(a){
     var b=a.querySelector('button.hunt');if(!b)return;
     var hq=b.querySelector('.hq'),ha=b.querySelector('.ha'),q=hq.textContent;
@@ -4237,21 +4144,15 @@ x.addEventListener('click',pick);if(document.readyState==='loading')document.add
 
 <script>(function(){var n=document.querySelector('nav.roles');if(!n)return;var d=document.documentElement;function f(){var t=parseFloat(getComputedStyle(n).top)||0;d.style.setProperty('--rolem',Math.floor(t+n.getBoundingClientRect().height)+'px')}f();addEventListener('resize',f);if(window.ResizeObserver){new ResizeObserver(f).observe(n)}})();</script>
 <style>#led-kanagu{scroll-margin-top:110px}
-/* 図の箱・手順へ直接飛んだ時、見出しが固定の帯の下に隠れないようにする(帯は 561〜859px で 2 行に折れる) */
 .fj,.fs,.fig-a,.zl{scroll-margin-top:110px}
 .fig-a{display:block;height:0}
 @media (max-width:859px){.step,.scene,article.ph,.fj,.fs,.fig-a,.zl,.ft,.fz,.fh,#sakiyomi,#base,#claim,#led-kanagu{scroll-margin-top:150px}}
-/* くわしくのチェックの 1 行へ直接飛んだ時(ugoki.html#s7m4 など。12/19 16 時の回):上の帯の下に隠れないように空けて、その行だけ薄く色を付ける(行の高さは変えない) */
 ul.chk input{scroll-margin-top:130px}
 ul.chk li:has(>input:target){background:color-mix(in srgb,var(--acc) 18%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 18%,transparent);border-radius:4px}
 @media (max-width:859px){ul.chk input{scroll-margin-top:150px}}
-/* 写真で覚えるの札へ直接飛んだ時(12/25):札の頭を上の帯のすぐ下に。前の札の尻尾がのぞかない。札の上の空き 26px が余白。--rolem は 56) の script。JS なしは前の 120/150px */
 article.ph{scroll-margin-top:var(--rolem,120px)}
 @media (max-width:859px){article.ph{scroll-margin-top:var(--rolem,150px)}}
-/* 行の頭に「ー」や小さい「ッ」「ョ」が来ないように(12/25 13 時の回。日本語の行頭の決まり=line-break:strict。折る所が 1 字前にずれるだけで字は変えない) */
 body{line-break:strict}
-/* 段・場面・図の箱へ直接飛んだ時(12/27 16 時の回):幅 859 以下も、頭を上の帯の下の端から 8px に(幅 860 以上と同じ空き)。前の物の尻尾がのぞかない・幅 561〜859 で箱の頭が帯の下に隠れない。--rolem は 56) の script。JS なしは前の 150px */
 @media (max-width:859px){.step,.scene,.fj,.fs,.fig-a,.zl,.ft,.fz,.fh,#sakiyomi,#base,#claim,#led-kanagu,.box.m2[id],#anken-renraku,#oshiekata,#nimen{scroll-margin-top:calc(var(--rolem,142px) + 8px)}}
-/* くわしくのチェックの 1 行へ直接飛んだ時も(12/27 19 時の回):幅 859 以下で、その行の薄い色の縁(6px)の上の端を上の帯の下の端から 8px に(段・場面・図と同じ空き)。前の行の尻尾がのぞかない。input は行の頭から 9px 下=+23px。JS なしは前の 150px */
 @media (max-width:859px){ul.chk input{scroll-margin-top:calc(var(--rolem,127px) + 23px)}}</style>
 </body></html>
