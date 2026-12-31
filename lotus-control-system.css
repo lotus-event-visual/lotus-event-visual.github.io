@@ -42,3 +42,97 @@ body.page-rental .product-card .product-photo-invite{position:static;justify-con
 @media(max-width:600px){.cp-hero h1,.cp-story-head h2,.fr-record h3{text-wrap:balance}}
 
 @media(max-width:600px){body.page-case-hall-led-handover .cp-hero h1 br{display:none}}
+
+/* ===== 2026-12-31 ボタンと緑の直し ここから ===== */
+/* 2026-12-31 社長の指示:ボタンの緑っぽい色をやめ、形も変える。今のサイトの作り・動画はそのまま。全ページの最後に読む 1 枚 */
+/* 1. 緑がかった黒を、ただの黒にする */
+html body#top{--ink:#1c1f22;--px-ink:#1c1f22;--px-muted:#63625e;--px-line:#cdcfcc;--bt-ink:#1c1f22;--bt-paper:#fff}
+html body#top .site-footer{background:#141618!important}
+html body#top .site-footer :is(.footer-bottom,.footer-bottom *,.visual-disclosure){border-color:#ffffff2e!important;color:#c9cbcc!important}
+html body#top #site-nav{background:#141618!important}
+html body#top #site-nav small{color:#a9adb0!important}
+html body#top .product-flow{background:#1c1f22!important}
+html body#top .jv2{--ink:#1c1f22;color:#1c1f22}
+html body#top .jv2 :is(.jv2-lead,.jv2-toc a,.jv2-ch h2,.jv2-ch p,.jv2-ch li,.jv2-ch b,.jv2-ch strong,.jv2-pull,.jv2-next a,.jv2-fact,h1,th,td,caption){color:#1c1f22}
+html body#top .jv2 .jv2-lotus{background:#1c1f22!important}html body#top .jv2 .jv2-lotus :is(p,li,b,strong){color:#eceae5!important}html body#top .jv2 .jv2-lotus a{color:#fff!important}
+html body#top main p.lead{color:#63625e}
+/* 2. ボタン:四角・細い枠・影なし。明るい所は黒、暗い所は白 */
+html body#top{--b-bg:#1c1f22;--b-fg:#fff;--b-bd:#1c1f22;--b2-bg:transparent;--b2-fg:#1c1f22;--b2-bd:#1c1f22}
+html body#top :is(.home-hero,.sp,.pt,.rc,.rental-dark-band,.rental-scene-visual,.fr-day,.fr-try,.cp-hero,.jp-dark,.jp-future,.jp-market,.jp-end,.estimate-intro,.vs,.est-band,.site-footer,#site-nav,.jv2-lotus,.cx-experience,.sx-demo,.cl-experience,.hf-toolbar,.of-toolbar,.lf-toolbar,.fr-hero){--b-bg:#fff;--b-fg:#1c1f22;--b-bd:#fff;--b2-bg:rgba(12,13,15,.35);--b2-fg:#fff;--b2-bd:rgba(255,255,255,.75)}
+html body#top :is(button,input[type=submit],input[type=button],[role=button],.button,.v2-chapters>a,.cx-cta,.projection-cta,.audience-main,.journey-primary):not(.lotus-control):not(.sbg *):not(.rcg *):not(.lotus-control--surface):not(.lotus-control--spatial):not(.vs-dot):not(.vs-nav):not(.process-controls *):not(.fr-dot):not([class*=dot]){background:var(--b2-bg)!important;color:var(--b2-fg)!important;border:1px solid var(--b2-bd)!important;border-radius:0!important;box-shadow:none!important;transition:background-color .18s,color .18s,border-color .18s!important}
+html body#top :is(.button-dark,.estimate-primary,button[aria-pressed=true],button[aria-selected=true],button.selected,button.is-selected,button.active,button.is-active):not(.lotus-control):not(.sbg *):not(.rcg *):not(.lotus-control--surface):not(.lotus-control--spatial):not(.vs-dot):not(.process-controls *):not([class*=dot]){background:var(--b-bg)!important;color:var(--b-fg)!important;border-color:var(--b-bd)!important}
+html body#top .lotus-control.lotus-control.lotus-control:not(.lotus-control--surface):not(.lotus-control--spatial):not(.lotus-control--secondary):not(.lotus-control--danger):not(.process-controls *){background:var(--b-bg)!important;color:var(--b-fg)!important;border:1px solid var(--b-bd)!important;border-radius:0!important;box-shadow:none!important;letter-spacing:.06em;transition:background-color .18s,color .18s!important}
+html body#top .lotus-control.lotus-control.lotus-control.lotus-control--secondary:not(.lotus-control--spatial):not(.process-controls *){background:var(--b2-bg)!important;color:var(--b2-fg)!important;border:1px solid var(--b2-bd)!important;border-radius:0!important;box-shadow:none!important}
+html body#top .lotus-control.lotus-control:not(.lotus-control--surface):not(.lotus-control--spatial):not(.process-controls *) :is(strong,small,span,b){color:inherit!important}
+html body#top .lotus-control.lotus-control:is([aria-selected=true],[aria-pressed=true]):not(.process-controls *){box-shadow:none!important}
+@media(hover:hover){html body#top .lotus-control.lotus-control.lotus-control:not(.lotus-control--surface):not(.lotus-control--spatial):not(.lotus-control--secondary):not(.lotus-control--danger):not(.process-controls *):not(:disabled):hover{background:var(--b-fg)!important;color:var(--b-bg)!important}
+html body#top .lotus-control.lotus-control.lotus-control.lotus-control--secondary:not(.lotus-control--spatial):not(.process-controls *):hover,html body#top .button:not(.lotus-control):hover{background:var(--b2-fg)!important;color:var(--b-fg)!important}}
+html body#top :is(button,a.button,.lotus-control):disabled{opacity:.45}
+/* トップの2つ:動画の上なので、1つ目は白、2つ目は枠だけ */
+html body#top .home-hero .hero-business-actions a.lotus-control.lotus-control.lotus-control.lotus-control,html body#top .home-hero .hero-business-actions a{background:#fff!important;color:#1c1f22!important;border:1px solid #fff!important;border-radius:0!important;padding:15px 20px!important;box-shadow:none!important;backdrop-filter:none}
+html body#top .home-hero .hero-business-actions a.lotus-control.lotus-control.lotus-control.lotus-control:nth-child(2):nth-child(2),html body#top .home-hero .hero-business-actions a:nth-child(2){background:rgba(12,13,15,.42)!important;color:#fff!important;border-color:rgba(255,255,255,.85)!important;backdrop-filter:blur(6px)}
+html body#top .home-hero .hero-business-actions a.lotus-control :is(small,strong,span,.consultation-arrow){color:inherit!important}
+html body#top .home-hero .hero-business-actions .consultation-copy{padding-left:0!important}html body#top .home-hero .hero-business-actions .consultation-arrow{padding-right:0!important}
+html body#top .site-header .quick-contact{border-radius:0!important}
+/* 3. 機材レンタルの頭:現場で撮った本物の写真 */
+html body#top .rental-dark-band .rental-hero-photo{border-radius:0!important;box-shadow:none!important;overflow:visible!important}
+html body#top .rental-dark-band .rental-hero-photo img{aspect-ratio:16/9;object-fit:cover!important}
+.rental-real{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 0;padding:0;list-style:none}
+.rental-real img{aspect-ratio:3/2!important;width:100%;height:auto;object-fit:cover!important;display:block}
+.rental-real li{margin:0}
+.rental-real small,.rental-hero-photo figcaption{display:block;margin-top:9px;font-size:13px;line-height:1.6;color:#b9b3a6}
+@media(max-width:600px){html body#top .rental-dark-band .rental-hero-photo>img{aspect-ratio:4/3}.rental-real{gap:6px}.rental-real small{font-size:12px}}
+/* 選んでいる物は、塗りで分かるように */
+html body#top .lotus-control.lotus-control.lotus-control.lotus-control--secondary:is([aria-selected=true],[aria-pressed=true]):not(.lotus-control--spatial):not(.process-controls *){background:var(--b-bg)!important;color:var(--b-fg)!important;border-color:var(--b-bd)!important}
+/* 金の丸ボタン(採用・映像会社様へ・概算)も同じ形に */
+html body#top .rc .rc-btn.rc-btn.rc-btn,html body#top .pt .pt-cta.pt-cta.pt-cta,html body#top .pt :is(.pt-inquiry-actions button,.pt-submit).lotus-control.lotus-control,html body#top .pt .pt-inquiry-actions button,html body#top .est-band a.est-go.est-go.est-go{background:#fff!important;color:#1c1f22!important;border:1px solid #fff!important;border-radius:0!important;box-shadow:none!important}
+html body#top .rc .rc-btn.rc-btn.rc-btn.ghost{background:rgba(12,13,15,.35)!important;color:#fff!important;border-color:rgba(255,255,255,.75)!important}
+html body#top :is(a.sp-cta,a.tp-cta).sp-cta,html body#top a.tp-cta.tp-cta{border-radius:0!important}
+/* 薄い緑の面と、緑の字 */
+html body#top main .journal-nav a[aria-current],html body#top main .journal-nav a:is(:hover,.is-current,.active),html body#top main .journal-nav a{background-color:transparent!important}
+html body#top main .journal-nav a[aria-current]{background-color:#e9e7e0!important}
+html body#top main .journal-nav :is(small,strong,span){color:#1c1f22!important}
+html body#top.page-contact main :is(.saved-memos,.draft-save-state,.memo-result){background:#efede7!important;border-color:#cdcfcc!important}
+html body#top.page-contact main .draft-save-state{border-left-color:#1c1f22!important}
+html body#top.page-contact main :is(label,textarea,input,select,fieldset,#brief-form){border-color:#c3c4bf!important}
+html body#top.page-contact main input{accent-color:#1c1f22}
+html body#top:is(.page-rental,.page-products) main :is(h2,h3,h4,.product-card-title){color:inherit}
+html body#top:is(.page-rental,.page-products) main :is(.guide-title,.equipment-guide h2,.guide-hero h2,.guide-hero p){color:#1c1f22!important}
+html body#top main .editorial-note{background:#efede7!important;border-color:#1c1f22!important}
+html body#top[class*="page-journal"] main th{background:#efede7!important}
+html body#top main .product-category-nav a{background:#fff!important;border:1px solid #1c1f22!important;border-radius:0!important;color:#1c1f22!important}
+html body#top main .product-category-nav a:hover{background:#1c1f22!important;color:#fff!important}
+html body#top main :is(.guide-hook,.guide-hook-sub,.guide-kicker){color:#1c1f22!important}
+/* 選ぶボタン:選んでいない物は枠だけ */
+html body#top .lotus-control.lotus-control.lotus-control:is([aria-pressed=false],[aria-selected=false]):not(.lotus-control--surface):not(.lotus-control--spatial):not(.lotus-control--secondary):not(.lotus-control--danger):not(.process-controls *){background:var(--b2-bg)!important;color:var(--b2-fg)!important;border-color:var(--b2-bd)!important}
+@media(hover:hover){html body#top .lotus-control.lotus-control.lotus-control:is([aria-pressed=false],[aria-selected=false]):not(.lotus-control--surface):not(.lotus-control--spatial):not(.lotus-control--secondary):not(.lotus-control--danger):not(.process-controls *):hover{background:var(--b-bg)!important;color:var(--b-fg)!important}}
+html body#top.page-contact #brief-form :is(input[type=checkbox],input[type=radio]){accent-color:#1c1f22!important}
+html body#top.page-contact .checkboxes label:has(input:checked),html body#top.page-contact label:has(input:checked){background:#efede7!important;border-color:#1c1f22!important;box-shadow:inset 0 0 0 1px #1c1f22!important}
+/* 事例ページの中の図:緑の面を黒に */
+html body#top :is(.cl-experience,.cl-selected,.cf-panel,.of-toolbar,.hf-toolbar,.sf-screens article,.projection-scope){background-color:#1c1f22!important}
+html body#top :is(.hf-screen,.projection-subject){background-color:#2a2d31!important}
+html body#top .cl-next a{background:#fff!important;color:#1c1f22!important;border-radius:0!important}
+html body#top .fr-cta :is(h2,p,a){color:#1c1f22!important}
+html body#top main section.cta{border-color:#cdcfcc!important}html body#top main section.cta p{color:#63625e!important}
+html body#top :is(.lf-toolbar,.cx-experience,.sx-demo,.fr-hero){background-color:#1c1f22!important}
+html body#top :is(.cx-insight,.sx-source,.sx-sample,.sx-paths article){background-color:#2a2d31!important}
+html body#top :is(.lf-stream,.of-stream){background-color:#ecebe6!important}
+html body#top .sx-next a{background:#fff!important;color:#1c1f22!important;border-radius:0!important}
+/* ジャービスの確認(4-613)で見つけた所 */
+html body#top main .hero-business-actions.hero-business-actions a:not(.lotus-control){background:var(--b-bg)!important;color:var(--b-fg)!important;border:1px solid var(--b-bd)!important;border-radius:0!important;box-shadow:none!important;padding:15px 20px!important;backdrop-filter:none!important}
+html body#top main .hero-business-actions.hero-business-actions a:not(.lotus-control):nth-child(2){background:var(--b2-bg)!important;color:var(--b2-fg)!important;border-color:var(--b2-bd)!important}
+html body#top main .hero-business-actions.hero-business-actions a:not(.lotus-control) :is(small,strong,span){color:inherit!important}
+html body#top main .hero-business-actions.hero-business-actions a:not(.lotus-control) .consultation-copy{padding-left:0!important}html body#top main .hero-business-actions.hero-business-actions a:not(.lotus-control) .consultation-arrow{padding-right:0!important}
+html body#top a.skip{background:#1c1f22!important;color:#fff!important;outline:2px solid #fff}
+html body#top .fr-day .eyebrow{color:#d9d6cf!important}
+html body#top.page-estimate main :is(.step-number,.estimate-step small,.estimate-step span:first-child){color:#63625e}
+html body#top .jp-market{background-color:#121518!important}
+html body#top :is(.cp-story-head p,.cp-story-grid small,.cp-gear-note,.cx-consult .cx-small){color:#5b5b56!important}
+html body#top main section.cta :is(p,.eyebrow){color:#4d4d48!important}
+html body#top.page-estimate main .estimate-inputs .planner-heading .plan-step{color:#5b5b56!important}
+html body#top.page-rental main ol>li>h3>span{color:#5b5b56!important}
+html body#top .jp-market :is(.mice-grid span,figcaption small){color:#bdb7ab!important}
+html body#top .lotus-control.lotus-control.lotus-control.lotus-control--danger{background:transparent!important;color:#8c2f26!important;border:1px solid #b8837b!important;border-radius:0!important;box-shadow:none!important;padding-inline:10px}
+html body#top.page-estimate main :is(input,select,textarea){border-color:#a9aaa5!important}
+html body#top.page-estimate .estimate-inputs p{color:#5b5b56}
+/* ===== ここまで。この間を消せば元の見た目に戻る ===== */
