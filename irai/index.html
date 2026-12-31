@@ -34,7 +34,7 @@ a{color:var(--brand)}
   <p class="co">LOTUS VISUAL</p>
   <div id="ok" hidden>
     <h1 id="h">LINE を開いています</h1>
-    <p id="lead">開かない時は、下のボタンを押してください。送り先に、いつもやり取りしている LOTUS の担当者を選んで、そのまま送ってください。</p>
+    <p id="lead">開かない時は、下のボタンを押してください。送り先に、LOTUS とのグループを選んで、そのまま送ってください。</p>
     <p id="gop"><a class="b" id="go" rel="noopener">LINE を開く</a></p>
     <p class="s">送る文</p>
     <pre id="tx"></pre>
@@ -74,7 +74,7 @@ a{color:var(--brand)}
   if(!phone){
     moved=true;
     document.getElementById('h').textContent='LINE に貼り付けて送ってください';
-    document.getElementById('lead').textContent='パソコンでは LINE が自動で開きません。「文をコピー」を押して、いつもやり取りしている LOTUS の担当者との LINE に貼り付けて送ってください。';
+    document.getElementById('lead').textContent='パソコンでは LINE が自動で開きません。「文をコピー」を押して、LOTUS とのグループ LINE に貼り付けて送ってください。';
     document.getElementById('gop').hidden=true;document.getElementById('foot').hidden=true;
     cp.className='b2 main';
   }
